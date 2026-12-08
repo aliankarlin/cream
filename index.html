@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Học C++ từ số 0</title>
+<meta name="claude:search" content="Website tự học C++ cho người mới, bằng tiếng Việt, đặc biệt cho người đã biết Python. Có trang chủ, lộ trình 10 bài, mỗi bài có hình minh họa, so sánh code Python với C++, chạy code từng dòng để thấy bộ nhớ thay đổi, lỗi hay gặp, trắc nghiệm và bài tập. Kèm khu luyện tập tính điểm và bảng tra cứu Python sang C++.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday and lively: a friendly course site for a teen who knows a bit of Python
+   IDEA a bridge from Python to C++: Python's yellow cards turning into C++'s blue ones, plus an IDE debugger
+   PICTURE home: animated Python card translating into a C++ card; lessons: a drawn diagram + step debugger
+   COLOUR C++ blue #00599c fields, Python yellow #ffd43b for anything Python, coral #f2542d for actions
+   TYPE Be Vietnam Pro 800 display + 400 text, JetBrains Mono for code
+   LAYOUT sticky nav; home hero = title beside the two cards; lessons = blue head band, sidebar + article; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1420);--ink:light-dark(#0f1a2a,#e6edf5);--mute:light-dark(#4d5b6c,#9fb0c3);--line:light-dark(#dbe3ec,#25364f);--soft:light-dark(#eef4fa,#132235);--card:light-dark(#ffffff,#0f1b2b);--blue:#00599c;--lk:light-dark(#00599c,#6cb6ff);--acc:#f2542d;--ok:light-dark(#127a3e,#4fd18a);--bad:light-dark(#c1271b,#ff7a6e);--py:#ffd43b;--pysoft:light-dark(#fff6cf,#2a2510);--pyline:light-dark(#e5b800,#8a7419);--ed:#0f1b2d;--edink:#dce6f2;--amb:#ffc26b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--lk)}
+main :is(p,td,li) a{color:var(--lk);font-weight:600;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--lk) 35%,transparent);text-decoration-thickness:1.5px;text-underline-offset:4px;border-radius:4px;padding:0 2px;margin:0 -2px;transition:background .15s,text-decoration-color .15s}
+main :is(p,td,li) a:hover{text-decoration-color:currentColor;background:color-mix(in srgb,var(--lk) 10%,transparent)}
+main :is(p,td,li) a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+main :is(p,td,li) a[target=_blank]::after{content:"↗";font-size:.8em;margin-left:2px;display:inline-block;transition:transform .15s}
+main :is(p,td,li) a[target=_blank]:hover::after{transform:translate(2px,-2px)}
+img,svg{max-width:100%}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,42px);line-height:1.08;margin:0 0 12px}
+h3{font-size:21px;margin:40px 0 12px;line-height:1.25}
+.num{color:var(--acc);font-weight:700;font-size:15px}
+.sub{color:var(--mute)}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.9em;overflow-wrap:anywhere}
+p code,li code,td code,.say code,.dif code,.faq code{background:var(--soft);padding:1px 5px;border-radius:4px}
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
+.nav.sc{border-color:var(--line);box-shadow:0 6px 24px rgba(0,30,70,.08)}
+.nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px;padding:0 max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:17px;margin-right:auto}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center;font:700 13px "JetBrains Mono",monospace;position:relative;overflow:hidden;flex:none}
+.logo::after{content:"";position:absolute;right:-6px;bottom:-6px;width:16px;height:16px;border-radius:50%;background:var(--py)}
+.links{display:flex;gap:4px;align-items:center}
+.links a{color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:500;font-size:15px;min-height:40px;display:inline-flex;align-items:center;transition:background .15s}
+.links a:hover{background:var(--soft)}
+.links a.on{background:var(--blue);color:#fff}
+.pill{font-size:14px;color:var(--mute);white-space:nowrap}
+.pill b{color:var(--ink)}
+.burger{display:none;width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:20px}
+.sp{position:absolute;left:0;bottom:-1px;height:3px;background:var(--acc);width:0;transition:width .1s}
+.hero{background:linear-gradient(165deg,#0068b5 0%,#00599c 45%,#003f73 100%);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:32px 32px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.giant{position:absolute;right:-2vw;bottom:-6vw;font:800 clamp(160px,26vw,380px)/1 "JetBrains Mono",monospace;color:#fff;opacity:.06;pointer-events:none;letter-spacing:-.06em}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;position:relative}
+.hero h1{font-size:clamp(38px,5.6vw,64px);line-height:1.02;margin:0 0 16px;font-weight:800}
+.hero h1 .y{color:var(--py)}
+.hero p.lead{font-size:18px;color:#d6e6f5;max-width:34em;margin:0 0 24px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;color:#d6e6f5;font-size:15px}
+.facts b{color:#fff;font-size:20px;margin-right:4px}
+.morph{position:relative;min-height:380px}
+.card{position:absolute;border-radius:16px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.32)}
+.card .win{border:0;border-radius:0}
+.card.pyc{left:0;top:30px;width:68%;transform:rotate(-3deg);animation:bob 6s ease-in-out infinite}
+.card.cpc{right:0;bottom:0;width:78%;transform:rotate(2deg);animation:bob 6s ease-in-out -3s infinite}
+.card pre{min-height:118px}
+@keyframes bob{50%{translate:0 -10px}}
+.arrowB{position:absolute;left:44%;top:45%;width:64px;height:64px;border-radius:50%;background:var(--acc);display:grid;place-items:center;z-index:3;box-shadow:0 10px 24px rgba(0,0,0,.3);font-size:26px;animation:spin 4s linear infinite}
+@keyframes spin{0%,70%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+.mtag{position:absolute;right:4px;top:0;background:rgba(255,255,255,.14);padding:4px 12px;border-radius:999px;font-size:14px;color:#fff}
+.fade{animation:fadein .5s}
+@keyframes fadein{from{opacity:0;filter:blur(3px)}}
+.btn{min-height:46px;padding:11px 20px;border-radius:12px;border:0;background:var(--blue);color:#fff;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform .15s,filter .15s,box-shadow .15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.15)}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.btn.hot{background:var(--acc)}
+.btn.lt{background:#fff;color:#00599c}
+.btn.ol{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.btn:disabled{opacity:.45;cursor:default;transform:none;box-shadow:none}
+.btn:focus-visible,.opts button:focus-visible,.chip:focus-visible,.links a:focus-visible,.lcard:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.feat{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:20px;transition:transform .2s,border-color .2s}
+.feat:hover{transform:translateY(-4px);border-color:var(--blue)}
+.feat svg{width:56px;height:56px;margin-bottom:8px}
+.feat h4{font-size:19px;margin:0 0 6px}
+.feat p{margin:0;color:var(--mute)}
+.pyband{background:var(--pysoft)}
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px;margin-top:20px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);align-items:center;gap:8px;background:var(--card);border-radius:14px;padding:12px;border:1.5px solid var(--line)}
+.pr code{display:block;padding:8px 10px;border-radius:8px;font-size:14px}
+.pr .a{background:var(--py);color:#3b3200}
+.pr .b{background:var(--ed);color:var(--edink)}
+.pr i{font-style:normal;text-align:center;color:var(--acc);font-weight:800}
+.pr small{grid-column:1/-1;color:var(--mute);font-size:14px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px;margin-top:20px}
+.lcard{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;position:relative;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.lcard:hover{transform:translateY(-4px);border-color:var(--blue);box-shadow:0 12px 26px color-mix(in srgb,var(--blue) 16%,transparent)}
+.lcard .no{font:800 34px/1 "JetBrains Mono",monospace;color:var(--lk)}
+.lcard h4{margin:0;font-size:18px;line-height:1.3}
+.lcard p{margin:0;color:var(--mute);font-size:14.5px}
+.lcard .ft{display:flex;justify-content:space-between;font-size:13.5px;color:var(--mute);margin-top:auto;padding-top:8px}
+.lcard.done{border-color:var(--ok)}
+.lcard.done::after{content:"✓ Đã học";position:absolute;right:12px;top:12px;font-size:13px;font-weight:700;color:#fff;background:var(--ok);padding:2px 10px;border-radius:999px}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.hw{background:var(--card);border-radius:16px;padding:16px;border:1.5px solid var(--line)}
+.hw .mock{height:96px;border-radius:10px;background:var(--soft);margin-bottom:12px;padding:10px;display:flex;flex-direction:column;gap:6px;justify-content:center;overflow:hidden}
+.hw h4{margin:0 0 4px;font-size:17px}
+.hw p{margin:0;font-size:14.5px;color:var(--mute)}
+.mk{height:10px;border-radius:5px;background:var(--line)}
+.mk.on{background:var(--amb);animation:scan 2.4s infinite}
+@keyframes scan{0%,100%{opacity:.4}50%{opacity:1}}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{font-weight:700;font-size:17px;padding:12px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--acc);font-size:24px;line-height:1;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 14px;color:var(--mute);max-width:70ch}
+.ctab{background:var(--acc);color:#fff}
+.ctab .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.ctab h2{margin:0;color:#fff}
+footer{background:#0f1b2d;color:#b8c7d9;font-size:15px}
+footer .cols{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr));gap:28px}
+footer h4{color:#fff;margin:0 0 10px;font-size:16px}
+footer a{color:#dce6f2;text-decoration:none;display:block;padding:3px 0}
+footer a:hover{color:#fff;text-decoration:underline}
+footer .brand{color:#fff;margin-bottom:10px;display:inline-flex}
+footer .base{border-top:1px solid #23344d;margin-top:28px;padding-top:16px;font-size:14px;color:#8ea1b8}
+.head{background:linear-gradient(160deg,#0068b5,#003f73);color:#fff;position:relative;overflow:hidden}
+.head .giant{font-size:clamp(120px,18vw,240px);bottom:-3vw}
+.head h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;margin:0 0 10px;font-weight:800;position:relative}
+.head p{margin:0;color:#d6e6f5;max-width:62ch;position:relative}
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:14px;color:#cfe0f2;margin-bottom:14px;position:relative}
+.crumb a{color:#fff;text-decoration:none;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);transition:background .15s,border-color .15s}
+.crumb a:hover{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.4)}
+.crumb a:focus-visible{outline:2px solid var(--py);outline-offset:2px}
+.crumb .sep{opacity:.55;font-size:16px;padding:0 2px}
+.crumb .now{padding:4px 2px;color:#fff;font-weight:700}
+.chipsW{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative}
+.chipsW span{background:rgba(255,255,255,.14);padding:4px 12px;border-radius:999px;font-size:14px}
+.routeW{position:relative;margin-top:24px}
+.route{overflow-x:auto;padding:8px 0 4px;position:relative;scrollbar-width:none;scroll-behavior:smooth}
+.route::-webkit-scrollbar{display:none}
+.routeW.fl .route{-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px);mask-image:linear-gradient(90deg,transparent,#000 56px)}
+.routeW.fr .route{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
+.routeW.fl.fr .route{-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent)}
+.rarr{position:absolute;top:14px;z-index:2;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.16);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .2s,background .15s,transform .15s}
+.rarr:hover{background:rgba(255,255,255,.3);transform:scale(1.08)}
+.rarr.l{left:-6px}.rarr.r{right:-6px}
+.routeW.fl .rarr.l,.routeW.fr .rarr.r{opacity:1;pointer-events:auto}
+*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--mute) 40%,transparent) transparent}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--mute) 40%,transparent);border-radius:8px}::-webkit-scrollbar-track{background:transparent}
+.win pre,.win .code{scrollbar-color:rgba(255,255,255,.2) transparent}
+.rail{display:flex;align-items:flex-start;min-width:880px;position:relative}
+.rail::before,.rail .fill{content:"";position:absolute;left:24px;top:21px;height:6px;border-radius:3px}
+.rail::before{right:24px;background:rgba(255,255,255,.22)}
+.rail .fill{background:linear-gradient(90deg,#fff,var(--py));transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.st{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:#fff;cursor:pointer;font:inherit;font-size:13px;padding:0;position:relative;z-index:1;text-align:center}
+.st b{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#0a4f88;border:3px solid rgba(255,255,255,.5);font-size:16px;transition:transform .25s}
+.st:hover b{transform:translateY(-3px)}
+.st.done b{background:#fff;color:#00599c;border-color:#fff}
+.st.on b{background:var(--acc);border-color:#fff;transform:scale(1.14);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(242,84,45,.6)}70%{box-shadow:0 0 0 14px rgba(242,84,45,0)}100%{box-shadow:0 0 0 0 rgba(242,84,45,0)}}
+.st span{max-width:8.5em;line-height:1.25;color:#d6e6f5}
+.st.on span{color:#fff;font-weight:700}
+.st:focus-visible b{outline:3px solid var(--py);outline-offset:3px}
+.main{display:grid;grid-template-columns:230px minmax(0,1fr);gap:44px;align-items:start}
+nav.side{position:sticky;top:84px;display:flex;flex-direction:column;gap:2px}
+nav.side a{display:flex;gap:10px;align-items:center;padding:7px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:15px;min-height:42px;transition:background .15s,transform .15s}
+nav.side a:hover{background:var(--soft);transform:translateX(3px)}
+nav.side a.on{background:var(--soft);font-weight:700;color:var(--lk)}
+nav.side i{font-style:normal;width:24px;height:24px;flex:none;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;color:var(--mute)}
+nav.side a.done i{background:var(--ok);border-color:var(--ok);color:#fff}
+.side h4{font-size:13px;color:var(--mute);margin:4px 12px;font-weight:500}
+.reset{margin:14px 12px;background:none;border:0;color:var(--mute);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;text-align:left;padding:0}
+.toc{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+.toc button{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:38px;transition:border-color .15s}
+.toc button:hover{border-color:var(--blue);color:var(--lk)}
+article section{scroll-margin-top:84px}
+article p,article li{max-width:72ch}
+.explain{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center}
+.figbox{background:var(--soft);border-radius:18px;padding:16px}
+figure{margin:0}
+svg.ill{width:100%;height:auto;display:block;color:var(--mute)}
+.ill text{font:500 15px "Be Vietnam Pro",sans-serif;fill:var(--ink)}
+.ill .m{font-family:"JetBrains Mono",monospace}
+.ill .w{fill:#fff}.ill .t3b{fill:#3b3200}
+.ill .sm{font-size:14px}
+.ill .bx{fill:var(--card);stroke:var(--blue);stroke-width:2}
+.ill .bb{fill:var(--blue)}
+.ill .yy{fill:var(--py);stroke:var(--pyline);stroke-width:2}
+.ill .aa{fill:var(--acc)}
+.ill .sf{fill:var(--card);stroke:var(--line);stroke-width:2}
+.ill .ok{fill:color-mix(in srgb,var(--ok) 18%,var(--card));stroke:var(--ok);stroke-width:2}
+.ill .ar{stroke:currentColor;stroke-width:2.2;fill:none}
+.ill .flow{stroke-dasharray:7 6;animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-13}}
+.bob2{animation:bob 3s ease-in-out infinite}
+.glow{animation:scan 2s infinite}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.win.py{background:#fffbea;border-color:var(--pyline)}
+.win.py .bar{background:var(--py);color:#3b3200}
+.win.py pre{color:#3b3200}
+.dif{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.dif li{padding:10px 14px 10px 46px;border-radius:10px;background:var(--pysoft);position:relative}
+.dif li::before{content:"≠";position:absolute;left:14px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--py);color:#3b3200;display:grid;place-items:center;font-weight:800;font-size:14px}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19em),1fr));gap:8px;padding:0;list-style:none;margin:0}
+.keys li{padding:10px 14px;background:var(--soft);border-radius:10px}
+.keys li code{background:var(--bg)}
+.errs{display:grid;gap:12px}
+.err{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:var(--card)}
+.err .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.err pre{border-radius:10px;font-size:13.5px;padding:10px 12px;background:var(--ed);color:var(--edink)}
+.err .lb{font-size:13px;font-weight:700;margin-bottom:4px}
+.err .lb.x{color:var(--bad)}.err .lb.v{color:var(--ok)}
+.err pre.x{box-shadow:inset 4px 0 #ff5f57}.err pre.v{box-shadow:inset 4px 0 #28c840}
+.err p{margin:10px 2px 0;font-size:15px}
+.win{background:var(--ed);color:var(--edink);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;border:1px solid #1e3150}
+.bar{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 14px;background:#16263d;font-size:13px;color:#9fb3cb}
+.dots{display:flex;gap:6px}.dots s{width:10px;height:10px;border-radius:50%;text-decoration:none}
+.dots s:nth-child(1){background:#ff5f57}.dots s:nth-child(2){background:#febc2e}.dots s:nth-child(3){background:#28c840}
+.bar .nm{flex:1}
+.copy{background:#22364f;color:#dce6f2;border:0;border-radius:6px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;min-height:32px}
+.copy:hover{background:#2c4566}
+.py .copy{background:rgba(0,0,0,.12);color:#3b3200}
+pre{margin:0;padding:14px 16px;overflow-x:auto;font:14px/1.65 "JetBrains Mono",ui-monospace,monospace;tab-size:4}
+pre code{font-size:inherit;overflow-wrap:normal}
+pre .k{color:#ff8fb1}pre .t{color:#7cc7ff}pre .s{color:#b5e48c}pre .n{color:#ffc26b}pre .c{color:#7d8fa6;font-style:italic}pre .p{color:#c9a7ff}pre .f{color:#ffe08a}
+.py pre .k{color:#a1155a}.py pre .t{color:#1d5fa0}.py pre .s{color:#2f7a12}.py pre .n{color:#b34a00}.py pre .c{color:#857a4a}.py pre .f{color:#7a4b00}
+.inp{color:var(--amb);background:rgba(255,194,107,.12);border-radius:3px}
+.blank{color:#0f1b2d;background:var(--amb);border-radius:4px;padding:0 4px}
+.cur::after{content:"";display:inline-block;width:8px;height:1.1em;background:var(--amb);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.stp{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;margin-top:12px}
+.code{padding:12px 0;flex:1}
+.ln{display:block;padding:0 14px 0 46px;position:relative;transition:background .25s}
+.ln::before{content:attr(data-n);position:absolute;left:8px;width:24px;text-align:right;color:#4d6280}
+.ln.on{background:rgba(255,194,107,.16);box-shadow:inset 3px 0 var(--amb)}
+.ln.on::before{content:"▶";color:var(--amb)}
+.rt{display:flex;flex-direction:column;gap:12px}
+.say{background:color-mix(in srgb,var(--acc) 10%,var(--card));border:1.5px solid color-mix(in srgb,var(--acc) 45%,transparent);border-radius:12px;padding:12px 14px;min-height:76px;font-size:15.5px}
+.say b{color:var(--acc);display:block;font-size:13px;margin-bottom:2px}
+.say.pop{animation:pop .35s}
+.panel{background:var(--soft);border-radius:12px;padding:12px}
+.ph{font-size:13px;color:var(--mute);margin-bottom:8px;font-weight:700}
+.mem{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5em,1fr));gap:8px;min-height:64px}
+.mem .empty{grid-column:1/-1;color:var(--mute);font-size:14px;align-self:center}
+.var{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:7px 10px}
+.var.wide{grid-column:1/-1}
+.var.chg{border-color:var(--acc);animation:pop .45s}
+@keyframes pop{40%{transform:scale(1.06)}}
+.vt{font-size:13px;color:var(--mute);font-family:"JetBrains Mono",monospace}
+.vn{font-weight:700;font-family:"JetBrains Mono",monospace;font-size:15px}
+.vv{font-family:"JetBrains Mono",monospace;font-size:18px;color:var(--lk);font-weight:600}
+.vv.q{color:var(--mute)}
+.ad{font-size:13px;color:var(--mute);font-family:"JetBrains Mono",monospace}
+.cells{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.cell{text-align:center;width:34px}
+.cell b{display:block;border:1.5px solid var(--line);border-radius:6px;padding:3px 0;font:600 15px "JetBrains Mono",monospace;background:var(--bg);transition:all .25s}
+.cell small{font-size:13px;color:var(--mute)}
+.cell.hi b{background:var(--amb);border-color:var(--amb);color:#0f1b2d;transform:translateY(-3px)}
+.con{min-height:96px;white-space:pre-wrap}
+.con .nw{animation:fadein .5s}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;border-radius:12px;background:var(--soft)}
+.ctl .grow{flex:1;min-width:120px;display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute)}
+.sbar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.sbar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.ana{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:start;background:var(--soft);border-radius:16px;padding:18px 20px}
+.ana.solo{grid-template-columns:minmax(0,1fr)}
+.ana p{margin:0}
+.wg{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px}
+.wg label{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:15px;margin-bottom:8px}
+.wg label b{font-family:"JetBrains Mono",monospace;color:var(--acc);min-width:2.5ch}
+input[type=range]{flex:1;min-width:140px;accent-color:var(--acc);height:28px}
+input[type=text],input[type=search]{font:16px "Be Vietnam Pro",sans-serif;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px}
+input.mono{font-family:"JetBrains Mono",monospace}
+input[type=text]:focus,input[type=search]:focus{outline:3px solid color-mix(in srgb,var(--acc) 45%,transparent);border-color:var(--acc)}
+.res{font:600 17px "JetBrains Mono",monospace;margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 20px}
+.res span{color:var(--acc)}
+.kid{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:14px;flex-wrap:wrap}
+.kid em{font-style:normal;width:4.5em;color:var(--mute)}
+.cd{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd28a,#f2542d);display:inline-block;animation:drop .35s backwards}
+.cd.l{background:radial-gradient(circle at 35% 30%,#bfe3ff,#00599c)}
+@keyframes drop{from{transform:translateY(-10px);opacity:0}}
+.br{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;margin:4px 0;font-size:15px;border:1.5px solid var(--line);transition:all .25s;flex-wrap:wrap}
+.br small{margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap}
+.br.yes{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.br.skip{opacity:.4}
+.quiz{display:grid;gap:14px}
+.q{border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card)}
+.q>p{margin:0 0 10px;font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:8px}
+.opts button{min-height:46px;text-align:left;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer;transition:border-color .15s,transform .12s}
+.opts button:hover:not(:disabled){border-color:var(--blue);transform:translateY(-2px)}
+.opts button:disabled{cursor:default}
+.opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg));animation:pop .4s}
+.opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--bg));animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{margin-top:10px;font-size:15px;min-height:1.5em}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.ex{background:var(--soft);border-radius:14px;padding:18px 20px}
+.ex>p{margin:0 0 10px}
+.ex summary{cursor:pointer;font-weight:700;color:var(--lk);min-height:32px}
+details .win{margin-top:10px}
+.nav2{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:36px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
+.mark{margin-top:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--mute);font-size:14px}
+td.pyc2 code{background:var(--pysoft)}
+td code{font-size:13.5px}
+nav.side i{font-size:13px}
+input[type=range]{height:36px;cursor:pointer}
+@media(max-width:600px){.figbox{overflow-x:auto;padding:12px}.figbox svg.ill{min-width:440px}.figbox::after{content:"Vuốt ngang để xem hết hình";display:block;font-size:13px;color:var(--mute);margin-top:6px;position:sticky;left:0}}
+.grp td{background:var(--soft);font-weight:700;color:var(--lk);font-size:14px}
+.pz{max-width:840px;margin:0 auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.chip{min-height:42px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;cursor:pointer;transition:all .15s}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin:18px 0}
+.stat{background:var(--soft);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:14px;color:var(--mute)}
+.qhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px;font-size:15px;color:var(--mute)}
+.qhead .sbar{flex:1;min-width:120px;height:8px}
+.streak{color:var(--acc);font-weight:700}
+.streak.bump{animation:pop .4s}
+.qcard{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px);box-shadow:0 10px 30px color-mix(in srgb,var(--blue) 10%,transparent);animation:rise .4s}
+.tag{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--lk);font-weight:700;margin-bottom:8px}
+.qcard h4{font-size:21px;margin:0 0 12px;line-height:1.35}
+.qcard .win{margin-bottom:14px}
+.fill{display:flex;gap:8px;flex-wrap:wrap}
+.fill input{flex:1;min-width:160px}
+.fill input.ok{border-color:var(--ok)}.fill input.no{border-color:var(--bad);animation:shake .4s}
+.ring{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin:10px 0 20px}
+.ring svg{width:150px;height:150px;flex:none}
+.ring circle{fill:none;stroke-width:12}
+.ring .fg{stroke:var(--acc);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)}
+.ring text{font:800 30px "Be Vietnam Pro",sans-serif;fill:var(--ink)}
+.rev{display:grid;gap:10px}
+.rev .q p{margin:4px 0}
+.nf{text-align:center;padding-block:clamp(60px,10vw,120px)}
+.nf .big{font:800 clamp(90px,16vw,160px)/1 "JetBrains Mono",monospace;color:var(--lk)}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50;width:100%;height:100%}
+#app.in{animation:rise .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.rv.go{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+@media(max-width:1100px){.stp,.ana,.explain{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}.morph{min-height:350px;max-width:560px}.grid3{grid-template-columns:minmax(0,1fr)}footer .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .cols>div:first-child{grid-column:1/-1}}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}nav.side{display:none}.ctl{position:sticky;bottom:8px;z-index:5;box-shadow:0 6px 24px rgba(0,0,0,.18);background:var(--card);border:1.5px solid var(--line)}
+.burger{display:block}.links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--bg);padding:10px 16px 16px;border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.12)}.links.open{display:flex;animation:rise .25s}.links a{min-height:46px}.pill{display:none}}
+@media(max-width:600px){pre{font-size:13px}.ln{padding-left:40px}.st b{width:40px;height:40px}.rail::before,.rail .fill{top:17px}table{font-size:13.5px}th,td{padding:7px 5px}.cmp,.err .two{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:minmax(0,1fr)}.morph{min-height:340px}.card.pyc{width:84%}.card.cpc{width:92%}.arrowB{left:auto;right:8%;top:38%;width:52px;height:52px}
+.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0 3px 6.5em;display:block;position:relative}.stack td::before{content:attr(data-l);position:absolute;left:0;top:5px;width:6em;color:var(--mute);font-size:13px}.stack .grp td{display:block}.stack .grp td::before{content:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<header class="nav" id="nav"><div class="wrap">
+<a class="brand" href="#trang-chu"><span class="logo">C++</span>Học C++ từ số 0</a>
+<nav class="links" id="links" aria-label="Điều hướng chính"><a href="#trang-chu" data-r="home">Trang chủ</a><a href="#bai-hoc" data-r="learn">Bài học</a><a href="#luyen-tap" data-r="pz">Luyện tập</a><a href="#tra-cuu" data-r="cheat">Tra cứu Python → C++</a></nav>
+<span class="pill" id="pill"></span>
+<button class="burger" id="burger" aria-label="Mở menu" aria-expanded="false">☰</button>
+</div><div class="sp" id="sp"></div></header>
+
+<main id="app"></main>
+
+<footer class="band"><div class="wrap">
+<div class="cols">
+<div><a class="brand" href="#trang-chu"><span class="logo">C++</span>Học C++ từ số 0</a><p style="margin:0;max-width:40ch">Khóa tự học C++ miễn phí cho người mới, đặc biệt cho ai đã biết chút Python. Mọi ví dụ đều chạy được với g++.</p></div>
+<div><h4>Học</h4><a href="#chuan-bi">Chuẩn bị công cụ</a><a href="#bai-hoc">Lộ trình 10 bài</a><a href="#luyen-tap">Luyện tập</a><a href="#tra-cuu">Tra cứu Python → C++</a></div>
+<div><h4>Tài nguyên ngoài</h4><a href="https://en.cppreference.com/w/cpp" target="_blank" rel="noopener">cppreference.com</a><a href="https://www.onlinegdb.com/online_c++_compiler" target="_blank" rel="noopener">OnlineGDB (chạy code online)</a><a href="https://oj.vnoi.info" target="_blank" rel="noopener">VNOJ (luyện bài)</a><a href="https://codeforces.com" target="_blank" rel="noopener">Codeforces</a></div>
+</div>
+<div class="base">Tiến độ học và điểm luyện tập được lưu ngay trên trình duyệt bạn đang dùng, không gửi đi đâu.</div>
+</div></footer>
+
+<script>
+{
+const R=String.raw;
+const D=h=>["int[5]",{arr:[7,9,6,8,10],hi:h}];
+const AH=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>`;
+const bx=(x,y,w,h,c,a,b,tc="")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" class="${c}"/><text x="${x+w/2}" y="${y+h/2+(b?-4:6)}" text-anchor="middle" class="${tc}" font-weight="700">${a}</text>${b?`<text x="${x+w/2}" y="${y+h/2+16}" text-anchor="middle" class="sm ${tc}">${b}</text>`:""}`;
+const ar=(d,f=1)=>`<path d="${d}" class="ar ${f?"flow":""}" marker-end="url(#ah)"/>`;
+const dia=(cx,cy,w,h,t,c="sf")=>`<polygon points="${cx},${cy-h/2} ${cx+w/2},${cy} ${cx},${cy+h/2} ${cx-w/2},${cy}" class="${c}"/><text x="${cx}" y="${cy+5}" text-anchor="middle" class="m" font-weight="700">${t}</text>`;
+const tx=(x,y,t,o="")=>`<text x="${x}" y="${y}" ${o}>${t}</text>`;
+const svg=(h,body,label)=>`<svg class="ill" viewBox="0 0 520 ${h}" role="img" aria-label="${label}">${AH}${body}</svg>`;
+
+const FIG={
+f1:()=>svg(220,tx(0,16,"C++: dịch toàn bộ một lần, rồi mới chạy",'font-weight="700"')+bx(0,28,112,66,"bx","main.cpp","code bạn viết")+bx(136,28,112,66,"bb","g++","trình biên dịch","w")+bx(272,28,112,66,"bx","main.exe","chương trình")+bx(408,28,112,66,"ok","Màn hình","Xin chao!")+ar("M113 61H134")+ar("M249 61H270")+ar("M385 61H406")+tx(0,136,"Python: đọc dòng nào chạy dòng đó",'font-weight="700"')+bx(0,148,112,56,"yy","main.py","","t3b")+bx(136,148,248,56,"yy","python","đọc dòng 1, chạy, đọc dòng 2…","t3b")+bx(408,148,112,56,"ok","Màn hình","")+ar("M113 176H134")+ar("M385 176H406"),"Sơ đồ biên dịch C++ so với Python"),
+f2:()=>{const rows=[["int","tuoi",4,"15"],["double","chieuCao",8,"1.65"],["char","xepLoai",1,"'A'"],["bool","laHocSinh",1,"true"]];return svg(230,rows.map((r,i)=>{const y=10+i*50;let s=tx(0,y+23,`<tspan class="m" fill="var(--lk)">${r[0]}</tspan> ${r[1]}`);for(let k=0;k<r[2];k++)s+=`<rect x="${168+k*30}" y="${y}" width="28" height="34" rx="5" class="bx"/>`;s+=tx(168+r[2]*15,y+23,r[3],'text-anchor="middle" class="m" font-weight="700"')+tx(420,y+23,r[2]+" byte",'class="sm" fill="var(--mute)"');return s}).join("")+tx(0,222,"Mỗi ô vuông là 1 byte. Kiểu càng lớn thì hộp càng nhiều ô.",'class="sm"'),"Kích thước bộ nhớ của từng kiểu")},
+f3:()=>svg(190,tx(0,14,"Người dùng gõ 7, Enter",'class="sm" fill="var(--mute)"')+bx(0,24,130,56,"yy","Bàn phím","","t3b")+bx(185,24,130,56,"bb","cin >>","","w")+bx(370,24,130,56,"bx","a","giờ bằng 7")+ar("M131 52H183")+ar("M316 52H368")+tx(0,114,"In giá trị của a ra",'class="sm" fill="var(--mute)"')+bx(0,124,130,56,"bx","a = 7","")+bx(185,124,130,56,"bb","cout <<","","w")+bx(370,124,130,56,"ok","Màn hình","7")+ar("M131 152H183")+ar("M316 152H368"),"Dữ liệu chảy qua cin và cout"),
+f4:()=>{let s=tx(0,18,"7 cái kẹo chia cho 2 bạn",'font-weight="700"');for(let g=0;g<3;g++){const x=20+g*110;s+=`<rect x="${x-24}" y="34" width="88" height="52" rx="14" fill="none" stroke="var(--blue)" stroke-dasharray="5 4" stroke-width="2"/>`+[0,40].map(d=>`<circle cx="${x+d}" cy="60" r="16" class="bb"/>`).join("")+tx(x+20,106,"bạn "+(g+1),'text-anchor="middle" class="sm"')}
+s+=`<circle cx="372" cy="60" r="16" class="aa glow"/>`+tx(372,106,"dư 1",'text-anchor="middle" class="sm" fill="var(--acc)" font-weight="700"');
+return svg(200,s+`<rect x="0" y="128" width="520" height="30" rx="8" class="sf"/>`+tx(10,148,'<tspan font-weight="700">C++</tspan>     7 / 2 = 3     7 % 2 = 1    7.0 / 2 = 3.5','class="m sm" xml:space="preserve"')+`<rect x="0" y="166" width="520" height="30" rx="8" class="yy"/>`+tx(10,186,'<tspan font-weight="700">Python</tspan>  7 // 2 = 3    7 % 2 = 1    7 / 2 = 3.5','class="m sm t3b" xml:space="preserve"'),"Chia nguyên và chia dư bằng kẹo")},
+f5:()=>svg(390,dia(170,50,240,76,"diem >= 8 ?")+bx(370,25,140,50,"sf","in Gioi","")+ar("M290 50H368",0)+tx(318,42,"đúng",'class="sm" fill="var(--ok)"')+ar("M170 88V120",0)+tx(180,108,"sai",'class="sm" fill="var(--bad)"')+dia(170,160,240,76,"diem >= 6.5 ?","ok")+bx(370,135,140,50,"aa","in Kha","","w")+ar("M290 160H368")+tx(318,152,"đúng",'class="sm" fill="var(--ok)"')+ar("M170 198V230",0)+tx(180,218,"sai",'class="sm" fill="var(--bad)"')+dia(170,270,240,76,"diem >= 5 ?")+bx(370,245,140,50,"sf","in Trung binh","")+ar("M290 270H368",0)+ar("M170 308V328",0)+tx(180,322,"sai",'class="sm" fill="var(--bad)"')+bx(100,330,140,46,"sf","in Yeu","")+tx(290,358,"Với diem = 7.2: dừng ở Kha",'class="sm" fill="var(--acc)" font-weight="700"'),"Sơ đồ if else if"),
+f6:()=>svg(240,bx(0,92,118,56,"yy","int i = 1","chạy 1 lần","t3b")+ar("M119 120H149",0)+dia(205,120,110,80,"i <= 3?","bx")+ar("M205 80V50H298")+tx(214,68,"đúng",'class="sm" fill="var(--ok)"')+bx(300,22,210,56,"bb","Thân vòng lặp","cout << ...","w")+ar("M405 79V160")+bx(300,162,210,56,"sf","i++","tăng i, kiểm tra lại")+ar("M299 190H205V162")+ar("M261 120H515",0)+tx(420,112,"sai: thoát",'class="sm" fill="var(--bad)" font-weight="700"'),"Vòng quay của vòng lặp for"),
+f7:()=>{const v=[7,9,6,8,10];return svg(210,v.map((x,i)=>{const X=10+i*102;return `<rect x="${X}" y="20" width="90" height="120" rx="8" class="bx"/><rect x="${X+20}" y="30" width="50" height="26" rx="6" class="${i===3?"aa":"bb"}"/>${tx(X+45,49,"["+i+"]",'text-anchor="middle" class="m w" font-weight="700"')}${tx(X+45,104,x,'text-anchor="middle" class="m" font-size="28" font-weight="700"')}<circle cx="${X+78}" cy="90" r="4" fill="var(--mute)"/>`+tx(X+45,164,"0x61fe"+(i*4).toString(16).padStart(2,"0"),'text-anchor="middle" class="m sm" fill="var(--mute)"')}).join("")+tx(0,200,"Các ô nằm sát nhau, mỗi ô cách nhau 4 byte (kích thước một int).",'class="sm"'),"Mảng như dãy tủ đồ đánh số từ 0")},
+f8:()=>svg(210,`<circle cx="50" cy="105" r="34" class="yy"/>`+tx(50,114,"7",'text-anchor="middle" class="m t3b" font-size="26" font-weight="700"')+tx(50,166,"tham số",'text-anchor="middle" class="sm"')+ar("M86 105H148")+`<polygon points="205,18 315,18 290,50 230,50" class="sf"/><rect x="150" y="50" width="220" height="120" rx="16" class="bb"/>`+tx(260,96,"binhPhuong(x)",'text-anchor="middle" class="m w" font-weight="700"')+tx(260,124,"return x * x;",'text-anchor="middle" class="m w sm"')+`<circle cx="180" cy="150" r="9" fill="none" stroke="#fff" stroke-width="3" class="flow" style="stroke-dasharray:4 3"/><circle cx="340" cy="150" r="9" fill="none" stroke="#fff" stroke-width="3" class="flow" style="stroke-dasharray:4 3"/>`+ar("M371 105H432")+`<circle cx="470" cy="105" r="34" class="aa"/>`+tx(470,114,"49",'text-anchor="middle" class="m w" font-size="24" font-weight="700"')+tx(470,166,"giá trị trả về",'text-anchor="middle" class="sm"'),"Hàm như cỗ máy"),
+f9:()=>{const s="Hello C++";return svg(150,`<path d="M10 70Q260 92 510 70" class="ar"/>`+`<path d="M344 42V34H500V42" class="ar"/>`+tx(422,24,"substr(6, 3)",'text-anchor="middle" class="m sm" fill="var(--acc)" font-weight="700"')+[...s].map((c,i)=>{const x=30+i*56,h=i>=6;return `<circle cx="${x}" cy="70" r="22" class="${h?"aa":i===5?"sf":"bx"}"/>`+tx(x,77,c===" "?"␣":c,`text-anchor="middle" class="m ${h?"w":""}" font-weight="700" font-size="18"`)+tx(x,115,i,'text-anchor="middle" class="m sm" fill="var(--mute)"')}).join("")+tx(0,142,"Dấu cách cũng là một ký tự (ô số 5).",'class="sm"'),"Chuỗi như chuỗi hạt có số thứ tự")},
+f10:()=>svg(240,`<polygon points="30,92 115,36 200,92" class="bb"/>`+tx(115,80,"a",'text-anchor="middle" class="m w" font-weight="700" font-size="20"')+`<rect x="44" y="92" width="142" height="92" rx="4" class="bx"/>`+tx(115,150,"5",'text-anchor="middle" class="m" font-size="34" font-weight="700"')+tx(115,206,"số nhà 0x61fe1c",'text-anchor="middle" class="m sm" fill="var(--mute)"')+`<g transform="rotate(-4 390 100)"><rect x="300" y="60" width="180" height="80" rx="6" class="yy"/>`+tx(316,88,"p (tờ giấy)",'class="sm t3b" font-weight="700"')+tx(316,120,"0x61fe1c",'class="m t3b" font-size="20" font-weight="700"')+`</g>`+ar("M298 110C260 110 240 130 192 132")+tx(300,172,"int *p = &amp;a;",'class="m sm" font-weight="700"')+tx(300,194,"p ghi số nhà của a",'class="sm"')+tx(0,232,"int &amp;x = a;  → x là biệt danh của a, cùng một ngôi nhà",'class="m sm"'),"Địa chỉ, con trỏ và tham chiếu như nhà và số nhà")
+};
+
+const L=[
+{id:"chuan-bi",t:"Chuẩn bị",min:10,desc:"Cài công cụ, chạy chương trình đầu tiên"},
+{id:"bai-1",t:"Chương trình đầu tiên",min:15,desc:"Bộ khung chương trình, cout, biên dịch",fig:"f1",
+intro:"Mọi chương trình C++ đều có cùng một bộ khung. Thuộc khung này rồi thì mọi thứ khác chỉ là viết thêm vào bên trong hàm main.",
+more:["Máy tính không hiểu trực tiếp chữ <code>cout</code>. Trước khi chạy, <b>trình biên dịch</b> (như g++) đọc toàn bộ file và dịch sang mã máy, tạo ra file chương trình. Chỉ cần sai một dòng, nó từ chối dịch và không có gì chạy cả.","Python thì khác: dòng nào được đọc thì chạy luôn dòng đó, nên lỗi ở dòng 10 chỉ lộ ra khi chạy tới dòng 10. Bù lại, chương trình C++ đã dịch xong chạy nhanh hơn Python nhiều lần, đó là lý do C++ được dùng nhiều trong thi lập trình và làm game."],
+py:R`print("Xin chao C++!")
+print("Minh dang hoc lap trinh.")`,
+cpp:R`#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Xin chao C++!" << endl;
+    cout << "Minh dang hoc lap trinh." << endl;
+    return 0;
+}`,
+dif:["Python viết thẳng lệnh ra là chạy. C++ bắt buộc mọi lệnh nằm trong <code>int main() { }</code>.","<code>print()</code> tự xuống dòng; <code>cout</code> chỉ xuống dòng khi có <code>endl</code> hoặc <code>\"\\n\"</code>.","Mỗi câu lệnh C++ kết thúc bằng <code>;</code>, Python thì không.","Python dùng thụt lề để nhóm lệnh, C++ dùng ngoặc nhọn <code>{ }</code>."],
+ana:"Viết chương trình giống viết công thức nấu ăn cho một người cực kỳ cẩn thận nhưng không biết đoán ý: làm đúng từng bước, đúng thứ tự từ trên xuống. Viết thiếu một dấu <code>;</code> giống viết thiếu một bước, người đó sẽ từ chối nấu.",
+keys:["<code>#include &lt;iostream&gt;</code> nạp thư viện nhập/xuất.","<code>using namespace std;</code> cho phép viết <code>cout</code> thay vì <code>std::cout</code>.","<code>int main()</code> là nơi chương trình bắt đầu chạy.","<code>cout &lt;&lt;</code> in ra màn hình; <code>endl</code> xuống dòng."],
+err:[[R`cout << "Hi"`,R`cout << "Hi";`,"Thiếu dấu ; nên g++ báo lỗi expected ';'."],[R`Cout << "Hi";`,R`cout << "Hi";`,"C++ phân biệt chữ hoa và chữ thường."]],
+code:R`#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Xin chao C++!" << endl;
+    cout << "Minh dang hoc lap trinh." << endl;
+    return 0;
+}`,
+steps:[{l:1,d:"#include nạp thư viện iostream, nhờ đó mới dùng được cout."},{l:4,d:"Chương trình luôn bắt đầu chạy từ hàm main()."},{l:5,d:"cout in chữ trong ngoặc kép ra màn hình, endl xuống dòng.",o:"Xin chao C++!\n"},{l:6,d:"Câu lệnh tiếp theo chạy ngay sau, đúng thứ tự từ trên xuống.",o:"Minh dang hoc lap trinh.\n"},{l:7,d:"return 0 kết thúc chương trình và báo là chạy thành công."}],
+qz:[["Mỗi câu lệnh trong C++ kết thúc bằng ký tự gì?",["Dấu chấm .","Dấu chấm phẩy ;","Dấu hai chấm :","Không cần gì"],1,"Dấu ; báo cho trình biên dịch biết câu lệnh đã kết thúc."],["Chương trình bắt đầu chạy từ đâu?",["Dòng đầu tiên của file","Hàm main()","Lệnh #include","Lệnh cout đầu tiên"],1,"Hàm main() luôn là điểm bắt đầu."]],
+ex:"In ra tên của bạn ở dòng 1 và tuổi của bạn ở dòng 2.",
+sol:R`#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Ten: Minh" << endl;
+    cout << "Tuoi: 15" << endl;
+    return 0;
+}`},
+{id:"bai-2",t:"Biến và kiểu dữ liệu",min:20,desc:"int, double, char, bool, string",fig:"f2",
+intro:"Biến là một chiếc hộp có tên để cất dữ liệu. Khác Python, C++ bắt bạn nói trước hộp đựng loại gì.",
+more:["Trong C++, mỗi biến là một vùng nhớ có kích thước cố định. Viết <code>int tuoi</code> là máy dành ra 4 byte cho tuoi và từ đó chỉ cho cất số nguyên vào, suốt đời biến.","Vì kiểu đã cố định, trình biên dịch bắt lỗi giúp bạn từ trước khi chạy: gán chữ vào biến int sẽ bị báo lỗi ngay. Kiểu lớn hơn thì chứa được số lớn hơn nhưng tốn nhiều ô nhớ hơn, như hình bên."],
+py:R`tuoi = 15
+chieu_cao = 1.65
+ten = "Nam"
+la_hoc_sinh = True
+tuoi = "muoi lam"   # Python cho phep`,
+cpp:R`int tuoi = 15;
+double chieuCao = 1.65;
+string ten = "Nam";
+bool laHocSinh = true;
+tuoi = "muoi lam";  // LOI: tuoi la int`,
+dif:["Python tự đoán kiểu; C++ phải ghi kiểu trước tên biến: <code>int</code>, <code>double</code>, <code>string</code>…","Kiểu trong C++ không đổi được: biến int mãi là int.","<code>True/False</code> của Python viết thường trong C++: <code>true/false</code>.","C++ có kiểu <code>char</code> cho một ký tự, viết trong nháy đơn <code>'A'</code>. <code>\"A\"</code> là string, khác hẳn."],
+ana:"Biến giống những chiếc hộp dán nhãn trong tủ: nhãn là tên biến, loại hộp là kiểu dữ liệu. Hộp <code>int</code> chỉ đựng số nguyên, giống khay trứng chỉ để trứng. Muốn đựng 1.65 thì phải lấy hộp <code>double</code>.",
+keys:["Cú pháp: <code>kiểu tênBiến = giáTrị;</code>","Tên biến không có dấu cách, không bắt đầu bằng số.","Ký tự dùng nháy đơn <code>'A'</code>, chuỗi dùng nháy kép.","<code>bool</code> in ra thành <code>1</code> hoặc <code>0</code>."],
+table:[["int","Số nguyên","khoảng ±2,1 tỷ","15, -3"],["long long","Số nguyên lớn","khoảng ±9,2 × 10¹⁸","10000000000"],["double","Số thực","khoảng 15 chữ số","1.65, 3.14"],["char","Một ký tự","1 ký tự","'A', '7'"],["bool","Đúng / sai","true, false","true"],["string","Chuỗi chữ","tùy độ dài","\"Xin chao\""]],
+err:[[R`int diem = 8.5;`,R`double diem = 8.5;`,"int cắt mất phần .5, diem chỉ còn 8 mà không báo lỗi."],[R`string ten = 'Nam';`,R`string ten = "Nam";`,"Nháy đơn chỉ dành cho đúng một ký tự."]],
+code:R`#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    int tuoi = 15;            // so nguyen
+    double chieuCao = 1.65;   // so thuc
+    char xepLoai = 'A';       // mot ky tu
+    bool laHocSinh = true;    // dung / sai
+    string ten = "Nam";       // chuoi ky tu
+
+    cout << "Ten: " << ten << endl;
+    cout << "Tuoi: " << tuoi << endl;
+    cout << "Chieu cao: " << chieuCao << " m" << endl;
+    cout << "Xep loai: " << xepLoai << endl;
+    cout << "La hoc sinh: " << laHocSinh << endl;
+    return 0;
+}`,
+steps:[{l:5,d:"Bắt đầu main(). Bộ nhớ đang trống."},{l:6,d:"Tạo hộp tên tuoi, loại int, cất số 15 vào.",s:{tuoi:["int","15"]}},{l:7,d:"double cất được số có phần thập phân.",s:{chieuCao:["double","1.65"]}},{l:8,d:"char cất đúng một ký tự, viết trong nháy đơn.",s:{xepLoai:["char","'A'"]}},{l:9,d:"bool chỉ có hai giá trị: true hoặc false.",s:{laHocSinh:["bool","true"]}},{l:10,d:"string cất cả một chuỗi chữ, viết trong nháy kép.",s:{ten:["string","\"Nam\""]}},{l:12,d:"cout mở hộp ten, lấy giá trị ra để in.",o:"Ten: Nam\n"},{l:13,d:"Lấy giá trị trong hộp tuoi.",o:"Tuoi: 15\n"},{l:14,d:"Nối nhiều thứ liền nhau bằng nhiều dấu <<.",o:"Chieu cao: 1.65 m\n"},{l:15,d:"Ký tự được in ra không kèm dấu nháy.",o:"Xep loai: A\n"},{l:16,d:"Chú ý: true được in thành 1, không phải True như Python.",o:"La hoc sinh: 1\n"},{l:17,d:"Kết thúc chương trình."}],
+qz:[["Muốn lưu điểm trung bình 8.5 thì dùng kiểu nào?",["int","double","char","bool"],1,"double lưu được phần thập phân, int sẽ cắt mất .5."],["cout << true; in ra gì?",["True","1","true","Báo lỗi"],1,"bool được in thành 1 hoặc 0."]],
+ex:"Khai báo biến lưu tên, năm sinh và điểm toán của bạn, rồi in cả ba ra.",
+sol:R`#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string ten = "Minh";
+    int namSinh = 2010;
+    double diemToan = 8.75;
+    cout << ten << " - " << namSinh << " - " << diemToan << endl;
+    return 0;
+}`},
+{id:"bai-3",t:"Nhập dữ liệu với cin",min:20,desc:"cin, getline, đọc nhiều số",fig:"f3",
+intro:"cin đọc thứ người dùng gõ vào và cất vào biến. Mũi tên chỉ hướng dữ liệu chảy.",
+more:["<code>cin</code> và <code>cout</code> giống hai đường ống: một ống chảy từ bàn phím vào biến, ống kia chảy từ biến ra màn hình. Mũi tên <code>&gt;&gt;</code> và <code>&lt;&lt;</code> chỉ chiều dữ liệu chảy.","cin tự hiểu kiểu của biến: đọc vào biến int thì lấy một số nguyên, vào string thì lấy một từ. Nó cũng tự bỏ qua dấu cách và xuống dòng giữa các giá trị, nên <code>cin &gt;&gt; a &gt;&gt; b</code> đọc được cả \"7 3\" trên một dòng lẫn 7 và 3 trên hai dòng."],
+py:R`a, b = map(int, input().split())
+print("Tong =", a + b)`,
+cpp:R`int a, b;
+cin >> a >> b;
+cout << "Tong = " << a + b << endl;`,
+dif:["<code>input()</code> luôn trả về chuỗi nên Python phải <code>int(...)</code>. cin tự chuyển theo kiểu của biến.","Không cần <code>split()</code>: cin tự tách các giá trị theo dấu cách.","Muốn đọc cả dòng như <code>input()</code> thì dùng <code>getline(cin, s);</code>","<code>print(a, b)</code> tự chèn dấu cách; với cout bạn phải tự viết <code>&lt;&lt; \" \" &lt;&lt;</code>."],
+ana:"cin giống cô thu ngân hỏi “Bạn mua mấy món?”: chương trình đứng yên chờ bạn trả lời, ghi câu trả lời vào sổ (biến) rồi mới làm tiếp.",
+keys:["<code>cin &gt;&gt; a &gt;&gt; b;</code> đọc liên tiếp hai giá trị.","<code>cin &gt;&gt;</code> với string chỉ đọc đến dấu cách đầu tiên.","Đọc cả dòng có dấu cách: <code>getline(cin, s);</code>"],
+err:[[R`cin << a;`,R`cin >> a;`,"cin dùng >>, mũi tên chỉ vào biến."],[R`string s;
+cin >> s;  // go "Ha Noi"`,R`string s;
+getline(cin, s);`,"cin >> chỉ lấy được \"Ha\"."]],
+code:R`#include <iostream>
+using namespace std;
+
+int main() {
+    int a, b;
+    cout << "Nhap hai so: ";
+    cin >> a >> b;
+    cout << "Tong = " << a + b << endl;
+    cout << "Hieu = " << a - b << endl;
+    return 0;
+}`,
+steps:[{l:4,d:"Bắt đầu main()."},{l:5,d:"Tạo hai hộp a, b nhưng chưa cất gì: bên trong là giá trị rác, chưa dùng được.",s:{a:["int","?"],b:["int","?"]}},{l:6,d:"In lời nhắc để người dùng biết cần nhập gì.",o:"Nhap hai so: "},{l:7,d:"Chương trình dừng chờ gõ. Người dùng gõ 7 3 rồi Enter: 7 vào a, 3 vào b.",s:{a:["int","7"],b:["int","3"]},o:"[[7 3]]\n"},{l:8,d:"a + b được tính trước (10) rồi mới in.",o:"Tong = 10\n"},{l:9,d:"7 - 3 = 4.",o:"Hieu = 4\n"},{l:10,d:"Kết thúc."}],
+qz:[["string ten; gõ \"Nguyen Van A\" vào cin >> ten; thì ten bằng?",["Nguyen Van A","Nguyen","A","Báo lỗi"],1,"cin >> dừng ở dấu cách. Dùng getline để lấy cả dòng."],["Toán tử đi cùng cin là?",[">>","<<","=","->"],0,"cin dùng >>, cout dùng <<."]],
+ex:"Nhập chiều dài và chiều rộng hình chữ nhật, in ra chu vi và diện tích.",
+sol:R`#include <iostream>
+using namespace std;
+
+int main() {
+    double dai, rong;
+    cin >> dai >> rong;
+    cout << "Chu vi: " << 2 * (dai + rong) << endl;
+    cout << "Dien tich: " << dai * rong << endl;
+    return 0;
+}`},
+{id:"bai-4",t:"Toán tử và phép tính",min:25,desc:"Chia nguyên, chia dư, ép kiểu",fig:"f4",wg:"candy",
+intro:"C++ tính toán gần giống Python, trừ một bẫy lớn: dấu / giữa hai số nguyên là phép chia nguyên.",
+more:["Khi cả hai số đều nguyên, C++ chỉ giữ phần thương và bỏ phần dư. Đây chính là phép <code>//</code> của Python. Muốn có kết quả thập phân, ít nhất một số phải là số thực: <code>7.0 / 2</code> hoặc <code>(double)7 / 2</code>.","Phép <code>%</code> cho phần dư và cực kỳ hay dùng: kiểm tra chẵn lẻ (<code>n % 2</code>), lấy chữ số cuối (<code>n % 10</code>), kiểm tra chia hết. Một khác biệt nhỏ: với số âm, C++ cho <code>-7 / 2 = -3</code> còn Python <code>-7 // 2 = -4</code>."],
+py:R`print(7 // 2)   # 3
+print(7 / 2)    # 3.5
+print(2 ** 3)   # 8
+x = 5
+x += 1          # khong co x++`,
+cpp:R`cout << 7 / 2;       // 3
+cout << 7.0 / 2;     // 3.5
+cout << pow(2, 3);   // 8, can <cmath>
+int x = 5;
+x++;                 // tang 1`,
+dif:["<code>/</code> giữa hai int trong C++ giống <code>//</code> của Python.","C++ không có <code>**</code>: dùng <code>pow(a, b)</code> trong <code>&lt;cmath&gt;</code> hoặc tự nhân.","<code>and / or / not</code> viết thành <code>&amp;&amp; / || / !</code>.","C++ có <code>x++</code> và <code>x--</code> để tăng, giảm 1."],
+ana:"Chia 17 cái kẹo cho 5 bạn: mỗi bạn được 3 cái, đó là <code>17 / 5</code>. Còn thừa 2 cái không chia được, đó là <code>17 % 5</code>. Kéo thanh trượt để thử với số khác.",
+keys:["<code>+ - * /</code>; <code>%</code> lấy phần dư.","<code>17 / 5 = 3</code> vì cả hai là int.","<code>x += 3</code> nghĩa là <code>x = x + 3</code>.","So sánh <code>== != &lt; &gt; &lt;= &gt;=</code>; logic <code>&amp;&amp; || !</code>."],
+err:[[R`double tb = (7 + 8) / 2;`,R`double tb = (7 + 8) / 2.0;`,"15 / 2 chia nguyên ra 7 rồi mới gán, tb = 7 chứ không phải 7.5."],[R`int x = 2 ** 3;`,R`int x = 2 * 2 * 2;`,"C++ không có **."]],
+code:R`#include <iostream>
+using namespace std;
+
+int main() {
+    int a = 17, b = 5;
+    cout << a / b << endl;          // chia nguyen
+    cout << a % b << endl;          // chia lay du
+    cout << 17.0 / 5 << endl;       // chia so thuc
+    cout << (double)a / b << endl;  // ep kieu
+
+    int x = 10;
+    x += 3;   // x = 13
+    x++;      // x = 14
+    cout << x << endl;
+    cout << (a > b && b > 0) << endl;
+    return 0;
+}`,
+steps:[{l:5,d:"Tạo hai biến nguyên a và b.",s:{a:["int","17"],b:["int","5"]}},{l:6,d:"Hai số int chia nhau: 17 / 5 = 3, phần thập phân bị bỏ (giống 17 // 5 trong Python).",o:"3\n"},{l:7,d:"% lấy phần dư: 17 = 5 × 3 + 2.",o:"2\n"},{l:8,d:"17.0 là số thực nên kết quả là số thực.",o:"3.4\n"},{l:9,d:"(double)a đổi a sang số thực trước khi chia.",o:"3.4\n"},{l:11,d:"Tạo x = 10.",s:{x:["int","10"]}},{l:12,d:"x += 3 nghĩa là x = x + 3.",s:{x:["int","13"]}},{l:13,d:"x++ tăng x thêm 1.",s:{x:["int","14"]}},{l:14,d:"In x.",o:"14\n"},{l:15,d:"17 > 5 đúng VÀ 5 > 0 đúng, nên cả biểu thức đúng, in 1.",o:"1\n"},{l:16,d:"Kết thúc."}],
+qz:[["7 / 2 (hai số int) bằng bao nhiêu?",["3.5","3","4","2"],1,"Chia nguyên bỏ phần thập phân, còn 3."],["Số nguyên n là số chẵn khi nào?",["n / 2 == 0","n % 2 == 0","n % 2 == 1","n = 2"],1,"Chia 2 dư 0 nghĩa là chẵn."]],
+ex:"Nhập một số giây (ví dụ 3725), đổi ra dạng giờ:phút:giây (1:2:5).",
+sol:R`#include <iostream>
+using namespace std;
+
+int main() {
+    int s;
+    cin >> s;
+    int gio = s / 3600;
+    int phut = s % 3600 / 60;
+    int giay = s % 60;
+    cout << gio << ":" << phut << ":" << giay << endl;
+    return 0;
+}`},
+{id:"bai-5",t:"Rẽ nhánh if / else",min:20,desc:"if, else if, else, so sánh",fig:"f5",wg:"score",
+intro:"if giúp chương trình lựa chọn. Các nhánh được kiểm tra từ trên xuống, gặp nhánh đúng đầu tiên là vào, các nhánh sau bỏ qua hết.",
+more:["Máy tính đi theo sơ đồ bên: kiểm tra điều kiện thứ nhất, sai thì đi xuống kiểm tra điều kiện tiếp theo. Gặp điều kiện đúng đầu tiên thì làm việc của nhánh đó rồi nhảy ra khỏi cả khối if.","Vì vậy thứ tự các nhánh rất quan trọng: nếu đặt <code>diem &gt;= 5</code> lên đầu thì điểm 9 cũng bị xếp Trung bình. Luôn đặt điều kiện chặt nhất lên trước."],
+py:R`if diem >= 8:
+    print("Gioi")
+elif diem >= 6.5:
+    print("Kha")
+else:
+    print("Yeu")`,
+cpp:R`if (diem >= 8) {
+    cout << "Gioi";
+} else if (diem >= 6.5) {
+    cout << "Kha";
+} else {
+    cout << "Yeu";
+}`,
+dif:["<code>elif</code> trong C++ viết là <code>else if</code>.","Điều kiện bắt buộc nằm trong ngoặc tròn <code>( )</code>, không có dấu hai chấm.","Khối lệnh dùng <code>{ }</code>; thụt lề chỉ để dễ đọc, máy không quan tâm.","<code>x == 5</code> để so sánh; lỡ viết <code>x = 5</code> thì C++ không báo lỗi mà gán luôn."],
+ana:"if giống biển chỉ đường ở ngã tư: kiểm tra điều kiện rồi đi đúng một ngả. Kéo thanh điểm để xem máy kiểm tra từng điều kiện và dừng ở nhánh nào.",
+keys:["Điều kiện nằm trong ngoặc tròn: <code>if (diem &gt;= 8)</code>.","<code>=</code> là gán, <code>==</code> là so sánh.","Nhánh cuối <code>else</code> bắt mọi trường hợp còn lại."],
+err:[[R`if (x = 5)`,R`if (x == 5)`,"Một dấu = là gán, điều kiện luôn đúng."],[R`if (x > 0);
+    cout << "Duong";`,R`if (x > 0)
+    cout << "Duong";`,"Dấu ; sau if làm thân if rỗng, dòng cout luôn chạy."]],
+code:R`#include <iostream>
+using namespace std;
+
+int main() {
+    double diem;
+    cout << "Nhap diem: ";
+    cin >> diem;
+
+    if (diem >= 8) {
+        cout << "Gioi" << endl;
+    } else if (diem >= 6.5) {
+        cout << "Kha" << endl;
+    } else if (diem >= 5) {
+        cout << "Trung binh" << endl;
+    } else {
+        cout << "Yeu" << endl;
+    }
+    return 0;
+}`,
+steps:[{l:5,d:"Tạo biến diem, chưa có giá trị.",s:{diem:["double","?"]}},{l:6,d:"In lời nhắc.",o:"Nhap diem: "},{l:7,d:"Người dùng nhập 7.2.",s:{diem:["double","7.2"]},o:"[[7.2]]\n"},{l:9,d:"Kiểm tra 7.2 >= 8: sai, nhảy qua khối này."},{l:11,d:"Kiểm tra 7.2 >= 6.5: đúng, vào khối này."},{l:12,d:"In Kha.",o:"Kha\n"},{l:18,d:"Đã vào một nhánh nên các nhánh còn lại bị bỏ qua hết."}],
+qz:[["if (x = 5) có vấn đề gì?",["Không sao cả","Gán 5 cho x nên điều kiện luôn đúng","Luôn báo lỗi biên dịch","Đang so sánh x với 5"],1,"Đây là phép gán. Phải viết x == 5."],["Với diem = 8, chương trình trên in gì?",["Gioi","Kha","Gioi rồi Kha","Không in gì"],0,"Nhánh đầu đúng, các nhánh sau bị bỏ qua."]],
+ex:"Nhập một năm, cho biết có phải năm nhuận không. Năm nhuận chia hết cho 400, hoặc chia hết cho 4 nhưng không chia hết cho 100.",
+sol:R`#include <iostream>
+using namespace std;
+
+int main() {
+    int nam;
+    cin >> nam;
+    if (nam % 400 == 0 || (nam % 4 == 0 && nam % 100 != 0)) {
+        cout << "Nam nhuan" << endl;
+    } else {
+        cout << "Khong phai nam nhuan" << endl;
+    }
+    return 0;
+}`},
+{id:"bai-6",t:"Vòng lặp for và while",min:25,desc:"for, while, break, continue",fig:"f6",
+intro:"Vòng lặp làm một việc nhiều lần. Dùng for khi biết trước số lần, while khi lặp đến lúc điều kiện sai.",
+more:["Vòng for có ba phần trong ngoặc, cách nhau bằng dấu chấm phẩy: <b>khởi tạo</b> chạy đúng một lần lúc đầu, <b>điều kiện</b> được kiểm tra trước mỗi vòng, <b>bước nhảy</b> chạy sau mỗi vòng. Sơ đồ bên cho thấy vòng quay đó.","<code>for (int i = 0; i &lt; n; i++)</code> chính là <code>for i in range(n)</code> của Python. Bạn sẽ viết mẫu này hàng trăm lần: bắt đầu từ 0, dùng dấu &lt; chứ không phải &lt;=."],
+py:R`for i in range(1, 4):
+    print(i)
+
+n = 2024
+while n > 0:
+    n //= 10`,
+cpp:R`for (int i = 1; i < 4; i++) {
+    cout << i << endl;
+}
+
+int n = 2024;
+while (n > 0) {
+    n /= 10;
+}`,
+dif:["<code>range(a, b)</code> ↔ <code>for (int i = a; i &lt; b; i++)</code>.","<code>range(a, b, 2)</code> ↔ bước nhảy <code>i += 2</code>.","Duyệt list <code>for x in a</code> ↔ <code>for (int x : a)</code>.","while giống hệt Python, chỉ thêm ngoặc tròn và ngoặc nhọn."],
+ana:"for giống chạy 3 vòng sân: đếm 1, 2, 3, đủ thì dừng. while giống ăn bánh trong hộp: còn bánh thì ăn tiếp, hết bánh thì thôi, không cần biết trước có mấy cái.",
+keys:["<code>for (khởi tạo; điều kiện; bước nhảy)</code>.","<code>while (điều kiện)</code> lặp khi điều kiện còn đúng.","<code>break</code> thoát ngay; <code>continue</code> bỏ qua lượt hiện tại.","Quên thay đổi biến trong while sẽ lặp vô hạn."],
+err:[[R`for (int i = 0; i <= 5; i++) // muon 5 lan`,R`for (int i = 0; i < 5; i++)`,"<= 5 chạy 6 lần (0 đến 5)."],[R`while (n > 0) {
+    tong += n % 10;
+}`,R`while (n > 0) {
+    tong += n % 10;
+    n /= 10;
+}`,"Quên giảm n nên vòng lặp không bao giờ dừng."]],
+code:R`#include <iostream>
+using namespace std;
+
+int main() {
+    for (int i = 1; i <= 3; i++) {
+        cout << "3 x " << i << " = " << 3 * i << endl;
+    }
+
+    int n = 2024, tong = 0;
+    while (n > 0) {
+        tong += n % 10;   // lay chu so cuoi
+        n /= 10;          // bo chu so cuoi
+    }
+    cout << "Tong chu so: " << tong << endl;
+    return 0;
+}`,
+steps:[{l:5,d:"Khởi tạo i = 1. Kiểm tra 1 <= 3: đúng, vào vòng lặp.",s:{i:["int","1"]}},{l:6,d:"Lượt 1.",o:"3 x 1 = 3\n"},{l:5,d:"i++ thành 2. Kiểm tra 2 <= 3: đúng.",s:{i:["int","2"]}},{l:6,d:"Lượt 2.",o:"3 x 2 = 6\n"},{l:5,d:"i thành 3. 3 <= 3: vẫn đúng.",s:{i:["int","3"]}},{l:6,d:"Lượt 3.",o:"3 x 3 = 9\n"},{l:5,d:"i thành 4. 4 <= 3: sai, thoát vòng lặp.",s:{i:["int","4"]}},{l:9,d:"i chỉ sống bên trong vòng for nên biến mất. Tạo n và tong.",x:["i"],s:{n:["int","2024"],tong:["int","0"]}},{l:11,d:"2024 > 0 đúng. n % 10 = 4 là chữ số cuối, cộng vào tong.",s:{tong:["int","4"]}},{l:12,d:"n /= 10 bỏ chữ số cuối: 2024 thành 202.",s:{n:["int","202"]}},{l:11,d:"Chữ số cuối là 2, tong = 6.",s:{tong:["int","6"]}},{l:12,d:"202 thành 20.",s:{n:["int","20"]}},{l:11,d:"Chữ số cuối là 0, tong vẫn là 6.",s:{tong:["int","6"]}},{l:12,d:"20 thành 2.",s:{n:["int","2"]}},{l:11,d:"Chữ số cuối là 2, tong = 8.",s:{tong:["int","8"]}},{l:12,d:"2 thành 0.",s:{n:["int","0"]}},{l:10,d:"Kiểm tra 0 > 0: sai, thoát while."},{l:14,d:"2 + 0 + 2 + 4 = 8.",o:"Tong chu so: 8\n"}],
+qz:[["for (int i = 0; i < 5; i++) chạy bao nhiêu lần?",["4","5","6","Vô hạn"],1,"i lần lượt là 0, 1, 2, 3, 4: năm lần."],["Vòng for nào giống for i in range(2, 6) của Python?",["for (int i = 2; i <= 6; i++)","for (int i = 2; i < 6; i++)","for (int i = 0; i < 6; i++)","for (int i = 2; i < 6; i += 2)"],1,"range(2, 6) gồm 2, 3, 4, 5: dừng trước 6."]],
+ex:"In ra tất cả các số nguyên tố nhỏ hơn 50.",
+sol:R`#include <iostream>
+using namespace std;
+
+int main() {
+    for (int n = 2; n < 50; n++) {
+        bool nguyenTo = true;
+        for (int i = 2; i * i <= n; i++) {
+            if (n % i == 0) { nguyenTo = false; break; }
+        }
+        if (nguyenTo) cout << n << " ";
+    }
+    cout << endl;
+    return 0;
+}`},
+{id:"bai-7",t:"Mảng và vector",min:30,desc:"Mảng tĩnh, vector, duyệt phần tử",fig:"f7",
+intro:"Mảng lưu nhiều giá trị cùng kiểu dưới một tên, xếp thành dãy ô liền nhau. vector là phiên bản tự co giãn, giống list của Python.",
+more:["Mảng là một dãy ô nhớ nằm sát nhau. Vì các ô cách đều nhau, máy tính tính ngay ra vị trí của <code>diem[3]</code>: địa chỉ ô đầu cộng 3 lần kích thước một ô. Đó cũng là lý do chỉ số bắt đầu từ 0: ô đầu tiên cách chính nó 0 bước.","Mảng tĩnh có kích thước cố định từ lúc khai báo. <code>vector</code> giống list của Python: thêm bớt thoải mái, biết độ dài của mình. Khi mới học, cứ dùng vector cho tiện. Khác list ở chỗ mọi phần tử phải cùng kiểu."],
+py:R`a = [4, 2, 7]
+a.append(9)
+print(len(a))     # 4
+print(a[-1])      # 9
+a.sort()`,
+cpp:R`vector<int> a = {4, 2, 7};
+a.push_back(9);
+cout << a.size();   // 4
+cout << a.back();   // 9
+sort(a.begin(), a.end());`,
+dif:["<code>append</code> ↔ <code>push_back</code>, <code>len(a)</code> ↔ <code>a.size()</code>.","Không có chỉ số âm: <code>a[-1]</code> viết thành <code>a.back()</code> hoặc <code>a[a.size() - 1]</code>.","Mọi phần tử cùng một kiểu, không trộn số với chữ như list Python.","Truy cập ngoài phạm vi không báo IndexError mà trả về rác, rất khó tìm lỗi."],
+ana:"Mảng giống dãy tủ đồ ở trường được đánh số, tủ đầu tiên là số 0. Muốn lấy đồ chỉ cần biết số tủ: <code>diem[3]</code> là tủ số 3. vector giống dãy tủ lắp thêm được tủ mới vào cuối bất cứ lúc nào.",
+keys:["Chỉ số bắt đầu từ <code>0</code>: 5 phần tử có chỉ số 0 đến 4.","Cần <code>#include &lt;vector&gt;</code>.","<code>v.push_back(x)</code> thêm vào cuối, <code>v.size()</code> lấy độ dài.","<code>for (int x : v)</code> duyệt từng phần tử."],
+err:[[R`int a[5];
+a[5] = 1;`,R`int a[5];
+a[4] = 1;`,"Chỉ số lớn nhất là 4. Ghi vào a[5] làm hỏng bộ nhớ."],[R`vector<int> v;
+v[0] = 3;`,R`vector<int> v;
+v.push_back(3);`,"vector rỗng chưa có ô số 0 để gán."]],
+code:R`#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    int diem[5] = {7, 9, 6, 8, 10};
+    int lonNhat = diem[0];
+    for (int i = 1; i < 5; i++) {
+        if (diem[i] > lonNhat) lonNhat = diem[i];
+    }
+    cout << "Diem cao nhat: " << lonNhat << endl;
+
+    vector<int> v;
+    v.push_back(4);
+    v.push_back(2);
+    v.push_back(7);
+    cout << "So phan tu: " << v.size() << endl;
+    for (int x : v) cout << x << " ";
+    cout << endl;
+    return 0;
+}`,
+steps:[{l:6,d:"Mảng 5 ô liền nhau, đánh số từ 0 đến 4.",s:{diem:D(-1)}},{l:7,d:"Tạm coi ô đầu tiên diem[0] = 7 là lớn nhất.",s:{diem:D(0),lonNhat:["int","7"]}},{l:9,d:"i = 1: diem[1] = 9 > 7, cập nhật lonNhat = 9.",s:{i:["int","1"],diem:D(1),lonNhat:["int","9"]}},{l:9,d:"i = 2: diem[2] = 6 không lớn hơn 9, giữ nguyên.",s:{i:["int","2"],diem:D(2)}},{l:9,d:"i = 3: diem[3] = 8 không lớn hơn 9.",s:{i:["int","3"],diem:D(3)}},{l:9,d:"i = 4: diem[4] = 10 > 9, cập nhật lonNhat = 10.",s:{i:["int","4"],diem:D(4),lonNhat:["int","10"]}},{l:11,d:"i = 5 thì 5 < 5 sai, thoát vòng lặp. In kết quả.",x:["i"],s:{diem:D(-1)},o:"Diem cao nhat: 10\n"},{l:13,d:"vector rỗng, giống a = [] trong Python.",s:{v:["vector<int>",{arr:[]}]}},{l:14,d:"push_back thêm 4 vào cuối, giống append.",s:{v:["vector<int>",{arr:[4],hi:0}]}},{l:15,d:"Thêm 2, vector tự dài ra.",s:{v:["vector<int>",{arr:[4,2],hi:1}]}},{l:16,d:"Thêm 7.",s:{v:["vector<int>",{arr:[4,2,7],hi:2}]}},{l:17,d:"size() cho biết số phần tử, giống len().",o:"So phan tu: 3\n"},{l:18,d:"Duyệt lần lượt từng phần tử x trong v.",o:"4 2 7 "},{l:19,d:"Xuống dòng. Xong.",o:"\n"}],
+qz:[["int a[5]; phần tử cuối cùng là?",["a[5]","a[4]","a[-1]","a[6]"],1,"Chỉ số chạy từ 0 đến 4, và C++ không có chỉ số âm."],["a.append(x) của Python viết trong C++ là?",["a.add(x)","a.push_back(x)","a.append(x)","a[a.size()] = x"],1,"push_back thêm vào cuối vector."]],
+ex:"Nhập n, rồi nhập n số nguyên. In ra trung bình cộng và số lượng số chẵn.",
+sol:R`#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    vector<int> a(n);
+    long long tong = 0;
+    int soChan = 0;
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+        tong += a[i];
+        if (a[i] % 2 == 0) soChan++;
+    }
+    cout << "Trung binh: " << (double)tong / n << endl;
+    cout << "So chan: " << soChan << endl;
+    return 0;
+}`},
+{id:"bai-8",t:"Hàm",min:25,desc:"Tham số, return, void",fig:"f8",
+intro:"Hàm gói một đoạn code thành một khối có tên, gọi lại bao nhiêu lần cũng được. Giống def trong Python, nhưng phải ghi rõ kiểu.",
+more:["Hàm nhận đầu vào (tham số), xử lý, rồi trả ra kết quả bằng <code>return</code>. Trong C++, bạn ghi rõ kiểu của từng tham số và kiểu của kết quả, như dán nhãn trên cửa vào và cửa ra của cỗ máy.","Khi gọi hàm, giá trị được <b>chép</b> vào tham số. Hàm làm việc với bản chép đó, nên sửa tham số bên trong hàm không ảnh hưởng biến bên ngoài. Bài 10 sẽ chỉ cách thay đổi điều này."],
+py:R`def binh_phuong(x):
+    return x * x
+
+def chao(ten):
+    print("Chao", ten)`,
+cpp:R`int binhPhuong(int x) {
+    return x * x;
+}
+
+void chao(string ten) {
+    cout << "Chao " << ten << endl;
+}`,
+dif:["<code>def</code> được thay bằng kiểu trả về: <code>int</code>, <code>double</code>, <code>string</code>…","Hàm không trả về gì có kiểu <code>void</code>.","Mỗi tham số phải có kiểu riêng: <code>(int a, int b)</code>.","Hàm phải được viết phía trên chỗ gọi nó (hoặc khai báo trước)."],
+ana:"Hàm giống máy xay sinh tố: bỏ nguyên liệu vào (tham số), bấm nút (gọi hàm), nhận về ly sinh tố (giá trị trả về). Dùng máy không cần biết bên trong nó chạy thế nào.",
+keys:["Cú pháp: <code>kiểuTrảVề tênHàm(tham số) { ... }</code>","<code>return</code> trả kết quả và kết thúc hàm ngay.","Hàm không trả về gì có kiểu <code>void</code>.","Biến bên trong hàm biến mất khi hàm chạy xong."],
+err:[[R`int tong(int a, b)`,R`int tong(int a, int b)`,"Mỗi tham số phải có kiểu riêng."],[R`int gapDoi(int x) {
+    x * 2;
+}`,R`int gapDoi(int x) {
+    return x * 2;
+}`,"Quên return thì kết quả là rác."]],
+code:R`#include <iostream>
+#include <string>
+using namespace std;
+
+int binhPhuong(int x) {
+    return x * x;
+}
+
+void chao(string ten) {
+    cout << "Chao " << ten << "!" << endl;
+}
+
+int main() {
+    int k = binhPhuong(7);
+    cout << k << endl;
+    chao("Lan");
+    return 0;
+}`,
+steps:[{l:13,d:"Chương trình vẫn bắt đầu từ main(). Các hàm phía trên chỉ chạy khi được gọi."},{l:14,d:"Gọi binhPhuong(7): nhảy lên hàm, mang theo số 7."},{l:5,d:"Tham số x nhận giá trị 7.",s:{x:["int · tham số","7"]}},{l:6,d:"Tính x * x = 49 rồi trả về chỗ gọi."},{l:14,d:"Hàm xong thì x biến mất. Giá trị 49 được cất vào k.",x:["x"],s:{k:["int","49"]}},{l:15,d:"In k.",o:"49\n"},{l:16,d:"Gọi chao(\"Lan\")."},{l:9,d:"Tham số ten nhận \"Lan\".",s:{ten:["string · tham số","\"Lan\""]}},{l:10,d:"Hàm void chỉ làm việc, không trả về gì.",o:"Chao Lan!\n"},{l:17,d:"Quay về main và kết thúc.",x:["ten"]}],
+qz:[["Hàm không trả về giá trị nào có kiểu gì?",["int","void","None","empty"],1,"void nghĩa là không trả về gì, giống hàm Python không có return."],["binhPhuong(3) + binhPhuong(4) bằng bao nhiêu?",["7","25","49","12"],1,"9 + 16 = 25."]],
+ex:"Viết hàm ucln(a, b) tìm ước chung lớn nhất bằng thuật toán Euclid, rồi in ucln(12, 18).",
+sol:R`#include <iostream>
+using namespace std;
+
+int ucln(int a, int b) {
+    while (b != 0) {
+        int r = a % b;
+        a = b;
+        b = r;
+    }
+    return a;
+}
+
+int main() {
+    cout << ucln(12, 18) << endl;   // 6
+    return 0;
+}`},
+{id:"bai-9",t:"Chuỗi string",min:25,desc:"length, substr, nối chuỗi",fig:"f9",wg:"str",
+intro:"string lưu một đoạn văn bản, giống một mảng ký tự kèm nhiều hàm tiện lợi. Mỗi ký tự, kể cả dấu cách, chiếm một ô có số thứ tự.",
+more:["string là một dãy ký tự, mỗi ký tự là một <code>char</code> nằm trong một ô có số thứ tự từ 0. Bạn lấy từng ký tự bằng <code>s[i]</code>, giống hệt Python.","Điểm hay nhầm: <code>substr(vị trí, số ký tự)</code> nhận <b>số lượng</b> ký tự cần lấy, không phải vị trí kết thúc như <code>s[6:9]</code> của Python. Ngoài ra string trong C++ sửa được trực tiếp: <code>s[0] = 'h';</code> là hợp lệ, còn Python thì báo lỗi."],
+py:R`s = "Hello C++"
+print(len(s))     # 9
+print(s[6:9])     # C++
+s = s + " World"`,
+cpp:R`string s = "Hello C++";
+cout << s.length();     // 9
+cout << s.substr(6, 3); // C++
+s += " World";`,
+dif:["<code>len(s)</code> ↔ <code>s.length()</code> hoặc <code>s.size()</code>.","<code>s[i:j]</code> ↔ <code>s.substr(i, j - i)</code>: tham số thứ hai là độ dài.","<code>s[i]</code> trả về <code>char</code>, so sánh với nháy đơn: <code>s[0] == 'H'</code>.","String C++ sửa được từng ký tự: <code>s[0] = 'h';</code>"],
+ana:"Chuỗi giống một chuỗi hạt: mỗi hạt là một ký tự, đánh số từ 0. <code>substr</code> giống cắt ra một đoạn hạt. Gõ chữ của bạn và kéo thanh trượt để thử.",
+keys:["<code>s.length()</code> cho độ dài.","<code>s[i]</code> lấy ký tự thứ i (từ 0).","<code>s.substr(vịTrí, sốKýTự)</code> cắt một đoạn.","<code>+</code> hoặc <code>+=</code> để nối chuỗi."],
+err:[[R`s.substr(6, 9) // muon "C++"`,R`s.substr(6, 3)`,"Tham số thứ hai là SỐ ký tự, không phải vị trí kết thúc."],[R`if (s[0] == "H")`,R`if (s[0] == 'H')`,"s[0] là char nên so với nháy đơn."]],
+code:R`#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string s = "Hello C++";
+    cout << s.length() << endl;
+    cout << s[0] << endl;
+    cout << s.substr(6, 3) << endl;
+    s += " World";
+    cout << s << endl;
+    return 0;
+}`,
+steps:[{l:6,d:"Chuỗi là dãy ký tự, mỗi ký tự có số thứ tự từ 0. Dấu cách cũng là một ký tự.",s:{s:["string",{str:"Hello C++"}]}},{l:7,d:"Có 9 ký tự: H e l l o, dấu cách, C + +.",o:"9\n"},{l:8,d:"s[0] là ký tự đầu tiên.",s:{s:["string",{str:"Hello C++",hi:[0,1]}]},o:"H\n"},{l:9,d:"substr(6, 3): bắt đầu ở ô 6, lấy 3 ký tự. Python sẽ viết s[6:9].",s:{s:["string",{str:"Hello C++",hi:[6,9]}]},o:"C++\n"},{l:10,d:"+= nối thêm \" World\" vào cuối.",s:{s:["string",{str:"Hello C++ World",hi:[9,15]}]}},{l:11,d:"In cả chuỗi.",s:{s:["string",{str:"Hello C++ World"}]},o:"Hello C++ World\n"},{l:12,d:"Kết thúc."}],
+qz:[["s[2:5] của Python viết trong C++ là?",["s.substr(2, 5)","s.substr(2, 3)","s.substr(5, 2)","s[2, 5]"],1,"Lấy từ ô 2, độ dài 5 - 2 = 3."],["Đọc cả một dòng có dấu cách vào s dùng lệnh nào?",["cin >> s;","getline(cin, s);","s = input();","read(s);"],1,"getline đọc đến hết dòng."]],
+ex:"Nhập một chuỗi (không dấu cách), cho biết nó có đối xứng không, ví dụ \"level\" là đối xứng.",
+sol:R`#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string s;
+    cin >> s;
+    bool doiXung = true;
+    int n = s.length();
+    for (int i = 0; i < n / 2; i++) {
+        if (s[i] != s[n - 1 - i]) { doiXung = false; break; }
+    }
+    cout << (doiXung ? "Doi xung" : "Khong doi xung") << endl;
+    return 0;
+}`},
+{id:"bai-10",t:"Tham chiếu và con trỏ",min:30,desc:"&, *, địa chỉ bộ nhớ",fig:"f10",addr:{a:"0x61fe1c",x:"0x61fdf0",p:"0x61fe10"},
+intro:"Thường thì hàm nhận bản sao của biến. Tham chiếu & và con trỏ * cho phép làm việc thẳng với biến gốc. Đây là phần Python giấu đi, còn C++ cho bạn tự điều khiển.",
+more:["Mỗi biến nằm ở một địa chỉ trong bộ nhớ, giống mỗi ngôi nhà có một số nhà. <code>&amp;a</code> cho biết số nhà của a. <b>Con trỏ</b> là biến chuyên cất số nhà: <code>int *p = &amp;a;</code>, và <code>*p</code> nghĩa là đi tới ngôi nhà đó.","Tham chiếu đơn giản hơn: <code>int &amp;x = a;</code> chỉ đặt thêm một biệt danh cho a. Dùng làm tham số hàm, tham chiếu giúp hàm sửa được biến gốc mà không phải chép, rất hay dùng với vector lớn."],
+py:R`def tang(x):
+    x += 1
+
+a = 5
+tang(a)
+print(a)   # van 5`,
+cpp:R`void tang(int &x) {
+    x += 1;
+}
+
+int a = 5;
+tang(a);
+cout << a;  // 6`,
+dif:["Python không cho bạn chọn: số thì không sửa được qua hàm, list thì sửa được. C++ để bạn tự chọn bằng dấu <code>&amp;</code>.","Không có <code>&amp;</code>: hàm nhận bản sao. Có <code>&amp;</code>: hàm làm việc trên biến gốc.","Python không có con trỏ; C++ có <code>*</code> và <code>&amp;</code> để làm việc với địa chỉ.","Truyền vector lớn bằng <code>&amp;</code> giúp chương trình khỏi tốn thời gian chép."],
+ana:"Biến là một ngôi nhà, <code>&amp;a</code> là số nhà. Con trỏ là tờ giấy ghi số nhà: cầm tờ giấy là tìm tới được nhà và sửa đồ trong đó. Tham chiếu là biệt danh: gọi “Bin” hay gọi “Nam” thì vẫn là cùng một người.",
+keys:["<code>void f(int &amp;x)</code>: truyền tham chiếu, sửa được biến gốc.","<code>&amp;a</code> là địa chỉ của a.","<code>int *p = &amp;a;</code> p giữ địa chỉ của a.","<code>*p</code> là giá trị ở địa chỉ p trỏ tới."],
+err:[[R`int *p;
+*p = 5;`,R`int a;
+int *p = &a;
+*p = 5;`,"p chưa trỏ vào đâu, ghi vào là chương trình có thể sập."],[R`void doiCho(int a, int b)`,R`void doiCho(int &a, int &b)`,"Không có & thì chỉ đổi bản sao, biến gốc giữ nguyên."]],
+code:R`#include <iostream>
+using namespace std;
+
+void tangBanSao(int x) { x++; }
+void tangThat(int &x)  { x++; }
+
+int main() {
+    int a = 5;
+    tangBanSao(a);
+    cout << a << endl;
+    tangThat(a);
+    cout << a << endl;
+
+    int *p = &a;
+    *p = 100;
+    cout << a << endl;
+    return 0;
+}`,
+steps:[{l:8,d:"Biến a nằm ở một địa chỉ trong bộ nhớ, giống một số nhà.",s:{a:["int","5"]}},{l:9,d:"Gọi tangBanSao(a)."},{l:4,d:"x là một hộp MỚI ở địa chỉ khác, chép số 5 từ a rồi tăng lên 6. Hộp a không đổi.",s:{x:["int · bản sao","6"]}},{l:10,d:"Hàm xong, bản sao x bị xóa. a vẫn là 5, giống hệt Python.",x:["x"],o:"5\n"},{l:11,d:"Gọi tangThat(a)."},{l:5,d:"int &x: x chỉ là tên khác của a, chung một hộp. Tăng x chính là tăng a.",s:{x:["int& · tham chiếu",{ref:"a"}],a:["int","6"]}},{l:12,d:"a đã thành 6.",x:["x"],o:"6\n"},{l:14,d:"p là con trỏ: nó cất địa chỉ của a.",s:{p:["int*",{ptr:"a"}]}},{l:15,d:"*p là “hộp mà p trỏ tới”. Gán 100 vào đó chính là sửa a.",s:{a:["int","100"]}},{l:16,d:"a đã thành 100.",o:"100\n"}],
+qz:[["Trong void f(int &x), dấu & nghĩa là gì?",["Lấy địa chỉ","Truyền tham chiếu, sửa được biến gốc","Phép AND","Con trỏ rỗng"],1,"Ở vị trí tham số, & nghĩa là tham chiếu."],["int a = 3; int *p = &a; thì *p bằng?",["Địa chỉ của a","3","Địa chỉ của p","Báo lỗi"],1,"*p là giá trị tại nơi p trỏ tới, tức là a."]],
+ex:"Viết hàm doiCho(int &a, int &b) đổi giá trị hai biến cho nhau (Python viết a, b = b, a, C++ thì phải tự làm).",
+sol:R`#include <iostream>
+using namespace std;
+
+void doiCho(int &a, int &b) {
+    int tam = a;
+    a = b;
+    b = tam;
+}
+
+int main() {
+    int x = 3, y = 8;
+    doiCho(x, y);
+    cout << x << " " << y << endl;   // 8 3
+    return 0;
+}`}
+];
+
+const P=[
+{b:1,k:"mc",q:"Cần #include thư viện nào để dùng cout?",o:["<iostream>","<string>","<vector>","<cmath>"],a:0,w:"cout và cin nằm trong iostream."},
+{b:1,k:"fill",q:"Điền lệnh để in chữ Hi ra màn hình (giống print của Python).",c:R`___ << "Hi" << endl;`,ans:["cout","std::cout"],w:"cout << in ra màn hình."},
+{b:1,k:"out",q:"Đoạn code in ra gì?",c:R`cout << "A";
+cout << "B" << endl;`,o:["A B","AB","A rồi xuống dòng B","BA"],a:1,w:"cout không tự xuống dòng như print, nên B in liền sau A."},
+{b:2,k:"mc",q:"Kiểu nào lưu được số 10000000000 (10 tỷ)?",o:["int","long long","char","bool"],a:1,w:"int chỉ tới khoảng 2,1 tỷ."},
+{b:2,k:"out",q:"Đoạn code in ra gì?",c:R`int a = 7;
+double b = a;
+cout << b / 2;`,o:["3","3.5","4","Báo lỗi"],a:1,w:"b là double nên chia ra số thực."},
+{b:2,k:"mc",q:"Khai báo nào SAI?",o:["int soLuong = 3;","double 2pi = 6.28;","char c = 'x';","bool ok = false;"],a:1,w:"Tên biến không được bắt đầu bằng chữ số."},
+{b:2,k:"mc",q:"Python viết la_hoc_sinh = True. C++ viết thế nào?",o:["bool laHocSinh = True;","bool laHocSinh = true;","laHocSinh = true;","boolean laHocSinh = 1;"],a:1,w:"Phải có kiểu bool và true viết thường."},
+{b:3,k:"fill",q:"Điền vào chỗ trống để nhập số n từ bàn phím.",c:R`int n;
+___ >> n;`,ans:["cin","std::cin"],w:"cin >> đọc dữ liệu vào biến."},
+{b:3,k:"mc",q:"Muốn đọc cả dòng \"Nguyen Van A\" vào string s, dùng?",o:["cin >> s;","getline(cin, s);","s = input();","cout >> s;"],a:1,w:"getline đọc cả dòng, kể cả dấu cách."},
+{b:4,k:"out",q:"Đoạn code in ra gì?",c:R`cout << 20 % 6;`,o:["3","2","3.33","0"],a:1,w:"20 = 6 × 3 + 2, dư 2."},
+{b:4,k:"out",q:"Đoạn code in ra gì?",c:R`int x = 5;
+x += 2;
+x *= 3;
+cout << x;`,o:["21","17","15","10"],a:0,w:"x thành 7, rồi 7 × 3 = 21."},
+{b:4,k:"out",q:"Đoạn code in ra gì?",c:R`cout << 9 / 2 * 2;`,o:["9","8","9.0","4"],a:1,w:"9 / 2 = 4 (chia nguyên), 4 × 2 = 8."},
+{b:4,k:"fill",q:"Điền toán tử để kiểm tra n chia hết cho 3.",c:R`if (n ___ 3 == 0)`,ans:["%"],w:"% lấy phần dư, dư 0 là chia hết."},
+{b:4,k:"mc",q:"Python viết x > 0 and y > 0. C++ viết?",o:["x > 0 and y > 0","x > 0 && y > 0","x > 0 & y > 0","x > 0, y > 0"],a:1,w:"and trong C++ là &&."},
+{b:5,k:"out",q:"Đoạn code in ra gì?",c:R`int x = 4;
+if (x > 5) cout << "A";
+else if (x > 3) cout << "B";
+else cout << "C";`,o:["A","B","C","BC"],a:1,w:"4 > 5 sai, 4 > 3 đúng nên in B và dừng."},
+{b:5,k:"out",q:"Đoạn code in ra gì?",c:R`int t = 10;
+if (t > 5) cout << "X";
+if (t > 8) cout << "Y";`,o:["X","Y","XY","Không in gì"],a:2,w:"Hai if riêng biệt nên cả hai đều được kiểm tra."},
+{b:5,k:"fill",q:"elif của Python viết trong C++ là gì?",c:R`if (x > 0) { ... }
+___ (x < 0) { ... }`,ans:["else if"],w:"elif ↔ else if."},
+{b:6,k:"out",q:"Đoạn code in ra gì?",c:R`for (int i = 0; i < 3; i++)
+    cout << i;`,o:["123","012","0123","3"],a:1,w:"i chạy 0, 1, 2, giống range(3)."},
+{b:6,k:"out",q:"Đoạn code in ra gì?",c:R`int i = 10;
+while (i > 0) i -= 3;
+cout << i;`,o:["-2","1","0","-1"],a:0,w:"10 → 7 → 4 → 1 → -2 thì điều kiện sai."},
+{b:6,k:"out",q:"Đoạn code in ra gì?",c:R`for (int i = 1; i <= 5; i++) {
+    if (i == 3) continue;
+    cout << i;
+}`,o:["12345","12","1245","45"],a:2,w:"continue bỏ qua lượt i = 3."},
+{b:6,k:"out",q:"Đoạn code in ra gì?",c:R`int s = 0;
+for (int i = 1; i <= 4; i++) s += i;
+cout << s;`,o:["4","10","24","9"],a:1,w:"1 + 2 + 3 + 4 = 10."},
+{b:6,k:"fill",q:"Lệnh nào thoát khỏi vòng lặp ngay lập tức?",c:R`while (true) {
+    if (x == 0) ___;
+}`,ans:["break"],w:"break thoát vòng lặp, giống Python."},
+{b:7,k:"out",q:"Đoạn code in ra gì?",c:R`int a[4] = {3, 1, 4, 1};
+cout << a[2];`,o:["1","4","3","Báo lỗi"],a:1,w:"Chỉ số 0, 1, 2: a[2] là ô thứ ba, bằng 4."},
+{b:7,k:"out",q:"Đoạn code in ra gì?",c:R`vector<int> v = {5, 6};
+v.push_back(7);
+cout << v.size();`,o:["2","3","7","18"],a:1,w:"Có 3 phần tử: 5, 6, 7."},
+{b:7,k:"fill",q:"len(a) của Python viết trong C++ là gì?",c:R`vector<int> a = {1, 2, 3};
+cout << a.___();`,ans:["size"],w:"a.size() cho số phần tử."},
+{b:8,k:"out",q:"Đoạn code in ra gì?",c:R`int f(int x) { return x + 1; }
+
+int main() {
+    cout << f(f(3));
+}`,o:["4","5","6","3"],a:1,w:"f(3) = 4, f(4) = 5."},
+{b:8,k:"mc",q:"Hàm tính trung bình hai số nên khai báo thế nào?",o:["void tb(int a, int b)","double tb(double a, double b)","def tb(a, b)","string tb(double a)"],a:1,w:"Cần trả về số thực và nhận hai tham số có kiểu."},
+{b:8,k:"fill",q:"Điền kiểu của hàm không trả về giá trị.",c:R`___ inLoiChao() {
+    cout << "Xin chao";
+}`,ans:["void"],w:"void là không trả về gì."},
+{b:9,k:"out",q:"Đoạn code in ra gì?",c:R`string s = "abc";
+s += "de";
+cout << s.length();`,o:["3","5","2","abcde"],a:1,w:"abcde có 5 ký tự."},
+{b:9,k:"out",q:"Đoạn code in ra gì?",c:R`string s = "Ha Noi";
+cout << s[3];`,o:["N","(dấu cách)","o","a"],a:0,w:"H=0, a=1, dấu cách=2, N=3."},
+{b:9,k:"out",q:"Đoạn code in ra gì?",c:R`string s = "laptrinh";
+cout << s.substr(3, 4);`,o:["trin","ptri","trinh","tri"],a:0,w:"Bắt đầu ở ô 3 (chữ t), lấy 4 ký tự."},
+{b:10,k:"out",q:"Đoạn code in ra gì?",c:R`int a = 2;
+int &r = a;
+r = 9;
+cout << a;`,o:["2","9","11","Báo lỗi"],a:1,w:"r là tên khác của a."},
+{b:10,k:"out",q:"Đoạn code in ra gì?",c:R`int a = 4;
+int *p = &a;
+*p += 1;
+cout << a;`,o:["4","5","Địa chỉ của a","1"],a:1,w:"*p chính là a, cộng thêm 1."},
+{b:10,k:"fill",q:"Điền ký hiệu lấy địa chỉ của biến a.",c:R`int *p = ___a;`,ans:["&"],w:"&a là địa chỉ của a."}
+];
+
+const CHEAT=[["Cơ bản"],["In ra","print(\"Hi\")","cout << \"Hi\" << endl;","Cần #include <iostream>"],["In nhiều giá trị","print(a, b)","cout << a << \" \" << b;","Tự chèn dấu cách"],["Nhập một số","n = int(input())","int n; cin >> n;","cin tự chuyển kiểu"],["Nhập cả dòng","s = input()","getline(cin, s);",""],["Ghi chú","# ghi chú","// ghi chú",""],["Khối lệnh","thụt lề","{ ... }","Mỗi lệnh kết thúc bằng ;"],
+["Biến và phép tính"],["Số nguyên","x = 5","int x = 5;","long long cho số lớn"],["Số thực","y = 1.5","double y = 1.5;",""],["Đúng / sai","True / False","true / false","Viết thường"],["Chia lấy nguyên","a // b","a / b","Khi a, b đều là int"],["Chia số thực","a / b","(double)a / b",""],["Lũy thừa","a ** b","pow(a, b)","#include <cmath>"],["Và / hoặc / không","and, or, not","&&, ||, !",""],["Tăng 1","x += 1","x++;",""],
+["Điều khiển"],["Rẽ nhánh","if / elif / else","if / else if / else","Điều kiện trong ( )"],["Lặp n lần","for i in range(n):","for (int i = 0; i < n; i++)",""],["Lặp từ a đến b-1","for i in range(a, b):","for (int i = a; i < b; i++)",""],["Duyệt danh sách","for x in a:","for (int x : a)",""],["Lặp có điều kiện","while n > 0:","while (n > 0) { }",""],
+["Danh sách và chuỗi"],["Tạo danh sách","a = []","vector<int> a;","#include <vector>"],["Thêm vào cuối","a.append(x)","a.push_back(x);",""],["Độ dài","len(a)","a.size()","Chuỗi: s.length()"],["Phần tử cuối","a[-1]","a.back()","Không có chỉ số âm"],["Sắp xếp","a.sort()","sort(a.begin(), a.end());","#include <algorithm>"],["Lớn nhất của hai số","max(a, b)","max(a, b)","#include <algorithm>"],["Cắt chuỗi","s[i:j]","s.substr(i, j - i)","Tham số 2 là độ dài"],
+["Hàm"],["Hàm trả về","def f(x): return x * 2","int f(int x) { return x * 2; }","Ghi rõ kiểu"],["Hàm không trả về","def chao(): print(\"Hi\")","void chao() { cout << \"Hi\"; }",""],["Sửa biến qua hàm","(không làm được với số)","void f(int &x)","Dùng tham chiếu"]];
+
+const KW=new Set("if else for while do return break continue switch case default using namespace true false new delete const auto struct class public private void".split(" "));
+const TY=new Set("int double float char bool long short unsigned string vector".split(" "));
+const KWP=new Set("def return if elif else for in while break continue and or not True False None import from as pass".split(" "));
+const BIP=new Set("print input len range int str float list map sorted max min".split(" "));
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const hl=(src,py)=>{const re=py?/(#.*$)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(\b\d+(?:\.\d+)?\b)|(\b[A-Za-z_]\w*\b)(\s*\()?/gm:/(\/\/.*$)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(^\s*#\w+[^\n]*)|(\b\d+(?:\.\d+)?\b)|(\b[A-Za-z_]\w*\b)(\s*\()?/gm;let o="",i=0,m;
+while((m=re.exec(src))){o+=esc(src.slice(i,m.index));i=re.lastIndex;let cm,st,pp,nu,w,par;
+if(py){[,cm,st,nu,w,par]=m}else{[,cm,st,pp,nu,w,par]=m}par=par||"";
+if(cm)o+=`<span class="c">${esc(cm)}</span>`;else if(st)o+=`<span class="s">${esc(st)}</span>`;else if(pp)o+=`<span class="p">${esc(pp)}</span>`;else if(nu)o+=`<span class="n">${nu}</span>`;
+else o+=(w==="___"?`<span class="blank">___</span>`:(py?KWP:KW).has(w)?`<span class="k">${w}</span>`:(py?BIP:TY).has(w)?`<span class="t">${w}</span>`:par?`<span class="f">${w}</span>`:w)+par}
+return o+esc(src.slice(i))};
+const outHtml=s=>esc(s).replace(/\[\[(.*?)\]\]/g,'<span class="inp">$1</span>');
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let done=store.get("cpp-done",{}),best=store.get("cpp-best",0);
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const nDone=()=>L.slice(1).filter(l=>done[l.id]).length;
+const nextL=()=>L.slice(1).find(l=>!done[l.id]);
+
+const fx=document.getElementById("fx"),cx=fx.getContext("2d");let parts=[],raf=0;
+const COL=["#00599c","#f2542d","#ffd43b","#4fd18a","#6cb6ff","#ff8fb1"];
+const tick=()=>{const dpr=devicePixelRatio||1;if(fx.width!==innerWidth*dpr||fx.height!==innerHeight*dpr){fx.width=innerWidth*dpr;fx.height=innerHeight*dpr}
+cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,innerWidth,innerHeight);
+parts=parts.filter(p=>p.t<p.life);for(const p of parts){p.t++;p.vy+=.18;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.globalAlpha=1-p.t/p.life;cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-4,-2.5,8,5);cx.restore()}
+raf=parts.length?requestAnimationFrame(tick):0};
+const burst=(x,y,n=26)=>{if(RM)return;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=3+Math.random()*5;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:COL[i%COL.length],t:0,life:60+Math.random()*40})}if(!raf)raf=requestAnimationFrame(tick)};
+const burstEl=(el,n)=>{const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,n)};
+const rain=()=>{for(let i=0;i<5;i++)setTimeout(()=>burst(innerWidth*(.15+.7*Math.random()),innerHeight*.3,40),i*180)};
+
+const win=(name,src,copy,body,cls="")=>`<div class="win ${cls}"><div class="bar"><span class="dots"><s></s><s></s><s></s></span><span class="nm">${name}</span>${copy?`<button class="copy" data-src="${esc(src)}">Sao chép</button>`:""}</div>${body||`<pre><code>${hl(src,cls==="py")}</code></pre>`}</div>`;
+
+const W={
+candy:{h:`<div class="wg"><label>Số kẹo a = <b id="wa">17</b><input type="range" id="wA" min="0" max="30" value="17" aria-label="Số kẹo"></label><label>Số bạn b = <b id="wb">5</b><input type="range" id="wB" min="1" max="6" value="5" aria-label="Số bạn"></label><div id="wOut"></div><div class="res" id="wRes"></div></div>`,
+init(){const A=document.getElementById("wA"),B=document.getElementById("wB");const f=()=>{const a=+A.value,b=+B.value,q=Math.floor(a/b),r=a%b;document.getElementById("wa").textContent=a;document.getElementById("wb").textContent=b;
+document.getElementById("wOut").innerHTML=Array.from({length:b},(_,i)=>`<div class="kid"><em>Bạn ${i+1}</em>${'<i class="cd l"></i>'.repeat(q)}</div>`).join("")+`<div class="kid"><em>Còn dư</em>${'<i class="cd"></i>'.repeat(r)||"<span>0</span>"}</div>`;
+document.getElementById("wRes").innerHTML=`<div>${a} / ${b} = <span>${q}</span></div><div>${a} % ${b} = <span>${r}</span></div>`};A.oninput=f;B.oninput=f;f()}},
+score:{h:`<div class="wg"><label>diem = <b id="wd">7.2</b><input type="range" id="wD" min="0" max="10" step="0.1" value="7.2" aria-label="Điểm"></label><div id="wBr"></div></div>`,
+init(){const Dd=document.getElementById("wD"),C=[["diem >= 8","Gioi",8],["diem >= 6.5","Kha",6.5],["diem >= 5","Trung binh",5],["else","Yeu",-1]];
+const f=()=>{const d=+Dd.value;document.getElementById("wd").textContent=d.toFixed(1);let hit=false;
+document.getElementById("wBr").innerHTML=C.map(c=>{let cls,msg;if(hit){cls="skip";msg="bỏ qua"}else if(d>=c[2]){cls="yes";hit=true;msg=c[2]<0?"vào nhánh này":`${d.toFixed(1)} ≥ ${c[2]}: đúng`}else{cls="no";msg=`${d.toFixed(1)} ≥ ${c[2]}: sai`}
+return `<div class="br ${cls}"><code>${c[0]==="else"?"else":"if ("+c[0]+")"}</code> → in <b>${c[1]}</b><small>${msg}</small></div>`}).join("")};Dd.oninput=f;f()}},
+str:{h:`<div class="wg"><label>s = <input type="text" class="mono" id="wS" value="Hello C++" maxlength="14" aria-label="Chuỗi"></label><div class="cells" id="wC"></div><label style="margin-top:10px">vị trí = <b id="wp">6</b><input type="range" id="wP" min="0" max="8" value="6" aria-label="Vị trí"></label><label>số ký tự = <b id="wn">3</b><input type="range" id="wN" min="0" max="9" value="3" aria-label="Số ký tự"></label><div class="res" id="wR"></div></div>`,
+init(){const S=document.getElementById("wS"),Pp=document.getElementById("wP"),N=document.getElementById("wN");const f=()=>{const s=S.value;Pp.max=Math.max(0,s.length-1);N.max=s.length;const p=Math.min(+Pp.value,Math.max(0,s.length-1)),n=+N.value;
+document.getElementById("wp").textContent=p;document.getElementById("wn").textContent=n;
+document.getElementById("wC").innerHTML=[...s].map((c,i)=>`<div class="cell ${i>=p&&i<p+n?"hi":""}"><b>${c===" "?"␣":esc(c)}</b><small>${i}</small></div>`).join("")||'<span class="sub">Chuỗi rỗng</span>';
+document.getElementById("wR").innerHTML=`<div>C++: s.substr(${p}, ${n}) = <span>"${esc(s.substr(p,n))}"</span></div><div>Python: s[${p}:${p+n}]</div>`};S.oninput=f;Pp.oninput=f;N.oninput=f;f()}}
+};
+
+const vHtml=(n,[t,v],chg,addr)=>{let body,wide=false;
+if(v&&v.arr){wide=true;body=`<div class="cells">${v.arr.length?v.arr.map((x,i)=>`<div class="cell ${i===v.hi?"hi":""}"><b>${x}</b><small>[${i}]</small></div>`).join(""):'<span class="sub">(rỗng)</span>'}</div>`}
+else if(v&&v.str!==undefined){wide=true;body=`<div class="cells">${[...v.str].map((c,i)=>`<div class="cell ${v.hi&&i>=v.hi[0]&&i<v.hi[1]?"hi":""}"><b>${c===" "?"␣":esc(c)}</b><small>${i}</small></div>`).join("")}</div>`}
+else if(v&&v.ptr)body=`<div class="vv">${addr[v.ptr]}</div><div class="ad">trỏ tới → ${v.ptr}</div>`;
+else if(v&&v.ref)body=`<div class="vv">= ${v.ref}</div><div class="ad">cùng hộp với ${v.ref}</div>`;
+else body=`<div class="vv ${v==="?"?"q":""}">${v==="?"?"? (rác)":esc(v)}</div>`;
+const ad=addr&&addr[n]&&!(v&&v.ref)?`<div class="ad">địa chỉ ${addr[n]}</div>`:"";
+return `<div class="var ${wide?"wide":""} ${chg?"chg":""}"><div class="vt">${esc(t)}</div><div class="vn">${n}</div>${body}${ad}</div>`};
+
+let stp=null,timers=[];
+const mountStepper=l=>{const S=l.steps;let i=0,timer=0;const q=id=>document.getElementById(id);const lines=[...q("codeBox").querySelectorAll(".ln")];
+const draw=()=>{const mem={};let out="",last="";S.slice(0,i+1).forEach((s,j)=>{(s.x||[]).forEach(k=>delete mem[k]);Object.assign(mem,s.s||{});if(s.o){if(j===i)last=s.o;else out+=s.o}});
+const st=S[i];lines.forEach((ln,j)=>ln.classList.toggle("on",j+1===st.l));
+const say=q("say");say.innerHTML=`<b>Dòng ${st.l}</b>${esc(st.d)}`;say.classList.remove("pop");void say.offsetWidth;say.classList.add("pop");
+const ks=Object.keys(mem);q("mem").innerHTML=ks.length?ks.map(k=>vHtml(k,mem[k],st.s&&k in st.s,l.addr)).join(""):'<div class="empty">Chưa có biến nào.</div>';
+q("con").innerHTML=outHtml(out)+(last?`<span class="nw">${outHtml(last)}</span>`:"");
+q("sCnt").textContent=`Bước ${i+1}/${S.length}`;q("sFill").style.width=((i+1)/S.length*100)+"%";
+q("sPrev").disabled=i===0;q("sNext").disabled=i===S.length-1;if(i===S.length-1&&timer)stop()};
+const stop=()=>{clearInterval(timer);timer=0;const b=q("sPlay");if(b)b.textContent="▶ Tự chạy"};
+const go=d=>{i=Math.max(0,Math.min(S.length-1,i+d));draw()};
+q("sNext").onclick=()=>{stop();go(1)};q("sPrev").onclick=()=>{stop();go(-1)};q("sFirst").onclick=()=>{stop();i=0;draw()};
+q("sPlay").onclick=()=>{if(timer){stop();return}if(i===S.length-1)i=-1;q("sPlay").textContent="❚❚ Dừng";go(1);timer=setInterval(()=>go(1),1500)};
+draw();stp={go,stop}};
+
+const lcards=()=>`<div class="lgrid">${L.map((l,i)=>`<a class="lcard rv ${done[l.id]?"done":""}" href="#${l.id}"><span class="no">${i?String(i).padStart(2,"0"):"▶"}</span><h4>${l.t}</h4><p>${l.desc}</p><span class="ft"><span>${i?"Bài "+i:"Bắt đầu"}</span><span>${l.min} phút</span></span></a>`).join("")}</div>`;
+const IC={fast:`<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="30" r="22" fill="none" stroke="var(--line)" stroke-width="6"/><path d="M8 34A22 22 0 0 1 44 16" fill="none" stroke="var(--acc)" stroke-width="6" stroke-linecap="round"/><path d="M28 30L42 18" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" class="glow"/><circle cx="28" cy="30" r="4" fill="var(--ink)"/></svg>`,
+cup:`<svg viewBox="0 0 56 56" aria-hidden="true"><path d="M16 8h24v14a12 12 0 0 1-24 0z" fill="var(--py)"/><path d="M16 12H8a8 8 0 0 0 8 10M40 12h8a8 8 0 0 1-8 10" fill="none" stroke="var(--pyline)" stroke-width="3"/><rect x="25" y="33" width="6" height="9" fill="var(--pyline)"/><rect x="17" y="42" width="22" height="6" rx="2" fill="var(--blue)"/></svg>`,
+chip:`<svg viewBox="0 0 56 56" aria-hidden="true"><rect x="14" y="14" width="28" height="28" rx="5" fill="var(--blue)"/><rect x="21" y="21" width="14" height="14" rx="2" fill="var(--py)" class="glow"/>${[18,28,38].map(v=>`<path d="M${v} 6v8M${v} 42v8M6 ${v}h8M42 ${v}h8" stroke="var(--mute)" stroke-width="3"/>`).join("")}</svg>`};
+const MORPH=[[R`print("Xin chao!")`,R`cout << "Xin chao!" << endl;`],[R`n = int(input())`,R`int n;
+cin >> n;`],[R`for i in range(3):
+    print(i)`,R`for (int i = 0; i < 3; i++)
+    cout << i << endl;`],[R`a = [4, 2, 7]
+a.append(9)`,R`vector<int> a = {4, 2, 7};
+a.push_back(9);`],[R`def bp(x):
+    return x * x`,R`int bp(int x) {
+    return x * x;
+}`]];
+
+const home=()=>{const nx=nextL(),n=nDone();return `
+<section class="band hero"><div class="giant" aria-hidden="true">C++</div><div class="wrap hgrid">
+<div><h1>Đã biết <span class="y">Python</span>? Giờ học C++, từng dòng một.</h1>
+<p class="lead">10 bài ngắn có hình vẽ minh họa, so sánh từng câu lệnh với Python, xem code chạy từng bước trong bộ nhớ, rồi ôn lại bằng bài luyện tập có tính điểm.</p>
+<div class="cta">${n&&nx?`<a class="btn hot" href="#${nx.id}">Học tiếp: ${nx.t} →</a>`:`<a class="btn hot" href="#chuan-bi">Bắt đầu học ngay →</a>`}<a class="btn ol" href="#bai-hoc">Xem lộ trình</a></div>
+<div class="facts"><span><b>10</b>bài học</span><span><b>${P.length}</b>câu luyện tập</span><span><b>${n}</b>bài bạn đã xong</span></div></div>
+<div class="morph" aria-label="Ví dụ chuyển code Python sang C++"><span class="mtag" id="mTag">Ví dụ 1/${MORPH.length}</span>
+<div class="card pyc">${win("vi_du.py","",0,'<pre id="mPy"></pre>',"py")}</div>
+<div class="arrowB" aria-hidden="true">→</div>
+<div class="card cpc">${win("vi_du.cpp","",0,'<pre id="mCpp"></pre>')}</div></div>
+</div></section>
+<section class="band"><div class="wrap"><span class="num">Vì sao nên học</span><h2>C++ mở ra những gì Python chưa cho bạn thấy</h2>
+<div class="grid3" style="margin-top:20px">
+<div class="feat rv">${IC.fast}<h4>Chạy rất nhanh</h4><p>Code C++ được dịch thẳng sang mã máy, thường nhanh hơn Python hàng chục lần. Đó là lý do game, trình duyệt và phần mềm đồ họa hay viết bằng C++.</p></div>
+<div class="feat rv">${IC.cup}<h4>Ngôn ngữ của các kỳ thi</h4><p>Đa số bạn thi học sinh giỏi tin học và lập trình thi đấu dùng C++, vì nó nhanh và có sẵn thư viện thuật toán mạnh.</p></div>
+<div class="feat rv">${IC.chip}<h4>Hiểu máy tính sâu hơn</h4><p>Bạn sẽ thấy biến nằm ở đâu trong bộ nhớ, mỗi kiểu chiếm bao nhiêu byte, điều mà Python làm hộ và giấu đi.</p></div>
+</div></div></section>
+<section class="band pyband"><div class="wrap"><span class="num">Từ Python sang C++</span><h2>Bạn đã đi được nửa đường rồi</h2><p class="sub" style="max-width:62ch">Tư duy lập trình (biến, điều kiện, vòng lặp, hàm) giống nhau. Phần khác chủ yếu là cách viết. Đây là những cặp bạn sẽ gặp nhiều nhất:</p>
+<div class="pairs">${[["print(x)","cout << x;","In ra màn hình"],["n = int(input())","cin >> n;","cin tự chuyển kiểu"],["x = 5","int x = 5;","Phải ghi kiểu"],["elif","else if","Và điều kiện nằm trong ( )"],["for i in range(n):","for (int i = 0; i < n; i++)","Mẫu lặp dùng nhiều nhất"],["a.append(x)","a.push_back(x);","list ↔ vector"]].map(p=>`<div class="pr rv"><code class="a">${esc(p[0])}</code><i>→</i><code class="b">${esc(p[1])}</code><small>${p[2]}</small></div>`).join("")}</div>
+<p style="margin-top:18px"><a class="btn" href="#tra-cuu">Xem bảng tra cứu đầy đủ →</a></p></div></section>
+<section class="band"><div class="wrap"><span class="num">Lộ trình</span><h2>10 bài, từ Hello World đến con trỏ</h2><p class="sub">Mỗi bài khoảng 15–30 phút. Học theo thứ tự, bài sau dùng kiến thức bài trước.</p>${lcards()}</div></section>
+<section class="band" style="background:var(--soft)"><div class="wrap"><span class="num">Mỗi bài học có gì</span><h2>Đọc, nhìn, chạy thử, rồi tự làm</h2>
+<div class="how">
+<div class="hw rv"><div class="mock"><svg viewBox="0 0 120 70" style="height:70px;width:100%"><rect x="4" y="22" width="30" height="26" rx="5" fill="var(--blue)"/><rect x="46" y="22" width="30" height="26" rx="5" fill="var(--py)"/><rect x="88" y="22" width="28" height="26" rx="5" fill="var(--acc)"/><path d="M35 35H44M77 35H86" stroke="var(--mute)" stroke-width="2.5" class="flow" style="stroke-dasharray:4 3;animation:flow 1s linear infinite"/></svg></div><h4>Hình minh họa</h4><p>Mỗi khái niệm có một sơ đồ vẽ riêng, kèm giải thích bằng ví dụ đời thường.</p></div>
+<div class="hw rv"><div class="mock" style="flex-direction:row;gap:6px"><div style="flex:1;background:var(--py);border-radius:6px;height:60px"></div><div style="flex:1;background:var(--ed);border-radius:6px;height:60px"></div></div><h4>So với Python</h4><p>Code Python và C++ đặt cạnh nhau, chỉ rõ chỗ nào khác.</p></div>
+<div class="hw rv"><div class="mock"><div class="mk"></div><div class="mk on"></div><div class="mk" style="width:70%"></div><div class="mk" style="width:85%"></div></div><h4>Chạy từng dòng</h4><p>Thấy dòng nào đang chạy, biến nào thay đổi, màn hình in ra gì.</p></div>
+<div class="hw rv"><div class="mock"><div style="display:flex;gap:6px"><span class="mk" style="flex:1;height:22px;border-radius:6px"></span><span class="mk" style="flex:1;height:22px;border-radius:6px;background:var(--ok)"></span></div><div style="display:flex;gap:6px"><span class="mk" style="flex:1;height:22px;border-radius:6px"></span><span class="mk" style="flex:1;height:22px;border-radius:6px"></span></div></div><h4>Kiểm tra và luyện tập</h4><p>Trắc nghiệm, bài tập có lời giải, và khu luyện tập ${P.length} câu.</p></div>
+</div></div></section>
+<section class="band"><div class="wrap faq" style="max-width:860px"><span class="num">Câu hỏi thường gặp</span><h2>Trước khi bắt đầu</h2>
+<details><summary>Mình cần cài gì để học?</summary><p>Không bắt buộc. Bạn có thể chạy code ngay trên OnlineGDB. Nếu muốn cài, Code::Blocks trên Windows là dễ nhất. Bài Chuẩn bị có hướng dẫn cả ba cách.</p></details>
+<details><summary>Chưa học Python thì có học được không?</summary><p>Được. Phần so sánh với Python chỉ là phần thêm cho ai đã biết; mọi giải thích chính đều viết cho người mới hoàn toàn.</p></details>
+<details><summary>Học hết mất bao lâu?</summary><p>Khoảng 4 tiếng đọc và làm bài, nên chia ra mỗi ngày 1–2 bài. Tự gõ lại code và làm bài tập quan trọng hơn đọc nhanh.</p></details>
+<details><summary>Tiến độ của mình được lưu ở đâu?</summary><p>Ngay trên trình duyệt bạn đang dùng. Đổi máy hoặc xóa dữ liệu trình duyệt thì tiến độ sẽ bắt đầu lại từ đầu.</p></details>
+<details><summary>Học xong 10 bài thì học gì tiếp?</summary><p>Luyện giải bài trên VNOJ hoặc Codeforces, rồi học tiếp <code>struct</code>, <code>sort</code>, <code>map</code>, <code>set</code> và các thuật toán cơ bản như tìm kiếm nhị phân.</p></details>
+</div></section>
+<section class="band ctab"><div class="wrap"><h2>Sẵn sàng viết dòng C++ đầu tiên?</h2><a class="btn lt" href="#${nx?(n?nx.id:"chuan-bi"):"luyen-tap"}">${nx?(n?"Học tiếp →":"Bắt đầu ngay →"):"Vào luyện tập →"}</a></div></section>`};
+
+const mountHome=()=>{let k=0;const py=document.getElementById("mPy"),cp=document.getElementById("mCpp"),tag=document.getElementById("mTag");if(!py)return;
+const run=()=>{if(!document.body.contains(py))return;const [a,b]=MORPH[k%MORPH.length];tag.textContent=`Ví dụ ${k%MORPH.length+1}/${MORPH.length}`;k++;py.innerHTML=`<code class="fade">${hl(a,1)}</code>`;
+if(RM){cp.innerHTML=hl(b);timers.push(setTimeout(run,4000));return}let n=0;cp.innerHTML='<span class="cur"></span>';
+const step=()=>{if(!document.body.contains(cp))return;n++;cp.innerHTML=hl(b.slice(0,n))+'<span class="cur"></span>';if(n<b.length)timers.push(setTimeout(step,35+Math.random()*45));else timers.push(setTimeout(run,2600))};timers.push(setTimeout(step,700))};run()};
+
+const head=(crumb,title,sub,extra="")=>`<section class="band head"><div class="giant" aria-hidden="true">C++</div><div class="wrap"><nav class="crumb" aria-label="Đường dẫn">${crumb.split(" / ").map((c,i,a)=>i===a.length-1?`<span class="now" aria-current="page">${c}</span>`:c).join('<span class="sep" aria-hidden="true">›</span>')}</nav><h1>${title}</h1><p>${sub}</p>${extra}</div></section>`;
+const railHtml=cur=>{const st=[...L.map(l=>[l.t,done[l.id]]),["Luyện tập",best>=80]];return `<div class="routeW"><button class="rarr l" aria-label="Xem các bài trước">‹</button><div class="route"><div class="rail"><div class="fill" style="width:calc((100% - 48px) * ${Math.max(0,cur)/11})"></div>${st.map((s,i)=>`<button class="st ${s[1]?"done":""} ${i===cur?"on":""}" data-i="${i}" aria-label="${i&&i<11?"Bài "+i+": ":""}${s[0]}"><b>${i===0?"▶":i===11?"★":s[1]?"✓":i}</b><span>${s[0]}</span></button>`).join("")}</div></div><button class="rarr r" aria-label="Xem các bài sau">›</button></div>`};
+const fitRail=()=>document.querySelectorAll(".routeW").forEach(w=>{const r=w.querySelector(".route"),on=r.querySelector(".st.on");
+const upd=()=>{w.classList.toggle("fl",r.scrollLeft>4);w.classList.toggle("fr",r.scrollLeft+r.clientWidth<r.scrollWidth-4)};
+if(on){r.style.scrollBehavior="auto";r.scrollLeft=on.offsetLeft-r.clientWidth/2+on.offsetWidth/2;r.style.scrollBehavior=""}
+upd();r.onscroll=upd;w.querySelector(".l").onclick=()=>r.scrollBy({left:-r.clientWidth*.7});w.querySelector(".r").onclick=()=>r.scrollBy({left:r.clientWidth*.7})});
+addEventListener("resize",fitRail);
+const sideHtml=cur=>`<nav class="side" aria-label="Danh sách bài học"><h4>Bài học</h4>${L.map((l,i)=>`<a href="#${l.id}" class="${i===cur?"on":""} ${done[l.id]?"done":""}"><i>${done[l.id]?"✓":i||"•"}</i>${l.t}</a>`).join("")}<a href="#luyen-tap"><i>★</i>Luyện tập</a><a href="#tra-cuu"><i>⇄</i>Tra cứu</a><button class="reset" id="reset">Xóa tiến độ</button></nav>`;
+
+const learn=()=>head(`<a href="#trang-chu">Trang chủ</a> / Bài học`,"Lộ trình 10 bài",`Bạn đã học xong ${nDone()}/10 bài. Bấm vào một bài để bắt đầu, hoặc đi theo đường ray bên dưới.`,railHtml(-1))+`<section class="band"><div class="wrap">${lcards()}<div class="cta" style="margin-top:24px"><a class="btn hot" href="#luyen-tap">Luyện tập tổng hợp</a><a class="btn ghost" href="#tra-cuu">Bảng tra cứu Python → C++</a></div></div></section>`;
+
+const setupPg=()=>head(`<a href="#trang-chu">Trang chủ</a> / <a href="#bai-hoc">Bài học</a> / Chuẩn bị`,"Chuẩn bị công cụ","Để chạy code C++ cần một trình biên dịch: nó dịch file .cpp thành chương trình máy tính chạy được. Python cài xong là chạy được; C++ cần thêm bước này.",`<div class="chipsW"><span>10 phút</span><span>Không cần kiến thức trước</span></div>`+railHtml(0))+`<section class="band"><div class="wrap main">${sideHtml(0)}<article>
+<h3 style="margin-top:0">Chọn một trong ba cách</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>Cách</th><th>Phù hợp khi</th><th>Làm thế nào</th></tr></thead><tbody>
+<tr><td data-l="Cách"><b>Chạy online</b></td><td data-l="Phù hợp">Muốn thử ngay, không cài gì</td><td data-l="Làm sao">Mở <a href="https://www.onlinegdb.com/online_c++_compiler" target="_blank" rel="noopener">OnlineGDB</a>, dán code, bấm Run.</td></tr>
+<tr><td data-l="Cách"><b>Code::Blocks</b></td><td data-l="Phù hợp">Dùng Windows, cài một lần là xong</td><td data-l="Làm sao">Tải bản có chữ <code>mingw-setup</code> ở codeblocks.org, tạo file mới, bấm F9.</td></tr>
+<tr><td data-l="Cách"><b>VS Code + g++</b></td><td data-l="Phù hợp">Đã quen VS Code khi học Python</td><td data-l="Làm sao">Cài MinGW-w64 (có <code>g++</code>), thêm extension C/C++ của Microsoft.</td></tr></tbody></table></div>
+<h3>Lệnh biên dịch và chạy</h3><p>Python chỉ cần <code>python main.py</code>. Với C++ là hai bước: dịch, rồi chạy file vừa tạo ra.</p>
+<div class="cmp">${win("Python","python main.py",1,0,"py")}${win("C++",R`g++ main.cpp -o main
+./main`,1)}</div>
+<h3>Cách dùng trang này</h3>
+<ul class="keys"><li><b>Hình minh họa:</b> đọc sơ đồ trước, rồi mới đọc code.</li><li><b>So với Python:</b> nếu đã biết Python, xem chỗ nào khác là học nhanh gấp đôi.</li><li><b>Chạy từng dòng:</b> bấm Bước tiếp (hoặc phím →) để xem bộ nhớ thay đổi.</li><li><b>Lỗi hay gặp:</b> đọc trước để khỏi mất công tìm lỗi sau này.</li></ul>
+<div class="nav2"><a class="btn ghost" href="#bai-hoc">← Lộ trình</a><a class="btn hot" href="#bai-1">Vào bài 1 →</a></div></article></div></section>`;
+
+const lessonPg=i=>{const l=L[i];return head(`<a href="#trang-chu">Trang chủ</a> / <a href="#bai-hoc">Bài học</a> / Bài ${i}`,l.t,l.intro,`<div class="chipsW"><span>Bài ${i}/10</span><span>${l.min} phút</span><span>${l.steps.length} bước chạy thử</span><span>${l.qz.length} câu hỏi</span></div>`+railHtml(i))+`<section class="band"><div class="wrap main">${sideHtml(i)}<article>
+<div class="toc">${[["s-hinh","Hình dung"],["s-py","So với Python"],["s-chay","Chạy từng dòng"],["s-vd","Ví dụ"],["s-loi","Lỗi hay gặp"],["s-kt","Kiểm tra"],["s-bt","Bài tập"]].map(s=>`<button data-go="${s[0]}">${s[1]}</button>`).join("")}</div>
+<section id="s-hinh"><h3 style="margin-top:8px">Hình dung</h3><div class="explain"><div>${l.more.map(p=>`<p>${p}</p>`).join("")}</div><figure class="figbox rv">${FIG[l.fig]()}</figure></div></section>
+<section id="s-py"><h3>Nếu bạn đã biết Python</h3><div class="cmp rv">${win("python.py",l.py,1,0,"py")}${win("cpp.cpp",l.cpp,1)}</div><ul class="dif">${l.dif.map(d=>`<li>${d}</li>`).join("")}</ul></section>
+<section id="s-chay"><h3>Chạy thử từng dòng</h3><p class="sub">Bấm <b>Bước tiếp</b> hoặc phím → để chạy một dòng. Theo dõi khung Bộ nhớ và Màn hình.</p>
+<div class="ctl"><button class="btn ghost" id="sFirst">↺ Từ đầu</button><button class="btn ghost" id="sPrev">← Lùi</button><button class="btn ghost" id="sPlay">▶ Tự chạy</button><button class="btn hot" id="sNext">Bước tiếp →</button><div class="grow"><span id="sCnt"></span><div class="sbar"><i id="sFill"></i></div></div></div>
+<div class="stp">${win("main.cpp",l.code,1,`<pre class="code" id="codeBox">${l.code.split("\n").map((ln,j)=>`<span class="ln" data-n="${j+1}">${hl(ln)||" "}</span>`).join("")}</pre>`)}
+<div class="rt"><div class="say" id="say"></div><div class="panel"><div class="ph">Bộ nhớ</div><div class="mem" id="mem"></div></div>${win("Màn hình","",0,'<pre class="con" id="con"></pre>')}</div></div></section>
+<section id="s-vd"><h3>Ví dụ đời thường</h3><div class="ana rv ${l.wg?"":"solo"}"><p>${l.ana}</p>${l.wg?W[l.wg].h:""}</div>
+<h3>Cần nhớ</h3><ul class="keys">${l.keys.map(k=>`<li>${k}</li>`).join("")}</ul>
+${l.table?`<div class="tbl" style="margin-top:14px"><table class="stack"><thead><tr><th>Kiểu</th><th>Dùng cho</th><th>Phạm vi</th><th>Ví dụ</th></tr></thead><tbody>${l.table.map(r=>`<tr><td data-l="Kiểu"><code>${r[0]}</code></td><td data-l="Dùng cho">${r[1]}</td><td data-l="Phạm vi">${r[2]}</td><td data-l="Ví dụ"><code>${esc(r[3])}</code></td></tr>`).join("")}</tbody></table></div>`:""}</section>
+<section id="s-loi"><h3>Lỗi hay gặp</h3><div class="errs">${l.err.map(e=>`<div class="err rv"><div class="two"><div><div class="lb x">✗ Sai</div><pre class="x"><code>${hl(e[0])}</code></pre></div><div><div class="lb v">✓ Đúng</div><pre class="v"><code>${hl(e[1])}</code></pre></div></div><p>${esc(e[2])}</p></div>`).join("")}</div></section>
+<section id="s-kt"><h3>Kiểm tra nhanh</h3><div class="quiz">${l.qz.map((q,j)=>`<div class="q" data-a="${q[2]}" data-w="${esc(q[3])}"><p>${j+1}. ${esc(q[0])}</p><div class="opts">${q[1].map((o,k)=>`<button data-k="${k}">${esc(o)}</button>`).join("")}</div><div class="fb"></div></div>`).join("")}</div></section>
+<section id="s-bt"><h3>Bài tập tự làm</h3><div class="ex"><p>${esc(l.ex)}</p><details><summary>Xem lời giải gợi ý</summary>${win("loigiai.cpp",l.sol,1)}</details></div>
+<div class="mark"><button class="btn ${done[l.id]?"ghost":""}" id="markBtn">${done[l.id]?"✓ Đã học xong bài này":"Đánh dấu đã học xong"}</button><a class="btn ghost" href="#luyen-tap-${i}">Luyện tập bài này</a></div></section>
+<div class="nav2"><a class="btn ghost" href="#${L[i-1].id}">← ${i>1?"Bài "+(i-1):"Chuẩn bị"}</a>${i<10?`<a class="btn hot" href="#${L[i+1].id}">Bài ${i+1}: ${L[i+1].t} →</a>`:`<a class="btn hot" href="#luyen-tap">Sang luyện tập →</a>`}</div>
+</article></div></section>`};
+
+const cheat=()=>head(`<a href="#trang-chu">Trang chủ</a> / Tra cứu`,"Tra cứu Python → C++","Quên cách viết một lệnh? Tìm theo tên hoặc gõ thẳng lệnh Python bạn đã biết.")+`<section class="band"><div class="wrap">
+<input type="search" id="cq" placeholder="Ví dụ: append, range, input, chia…" aria-label="Tìm lệnh" style="width:100%;max-width:520px">
+<div class="tbl" style="margin-top:18px"><table class="stack" id="ct"><thead><tr><th>Việc cần làm</th><th>Python</th><th>C++</th><th>Ghi chú</th></tr></thead><tbody>${CHEAT.map(r=>r.length===1?`<tr class="grp"><td colspan="4">${r[0]}</td></tr>`:`<tr data-s="${esc((r.join(" ")).toLowerCase())}"><td data-l="Việc">${r[0]}</td><td data-l="Python" class="pyc2"><code>${esc(r[1])}</code></td><td data-l="C++"><code>${esc(r[2])}</code></td><td data-l="Ghi chú">${esc(r[3])}</td></tr>`).join("")}</tbody></table></div>
+<p class="sub" id="cn" hidden>Không tìm thấy lệnh nào. Thử từ khóa khác, ví dụ “lặp” hoặc “len”.</p>
+<h3>Khung chương trình mẫu</h3><p>Chép khung này mỗi khi bắt đầu một bài mới. Dòng <code>#include &lt;bits/stdc++.h&gt;</code> nạp hầu hết thư viện một lần, rất hay dùng khi luyện thi (chạy được với g++).</p>
+${win("khung.cpp",R`#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    // viet code o day
+
+    return 0;
+}`,1)}
+</div></section>`;
+
+const notFound=()=>`<section class="band nf"><div class="big">404</div><h2>Không tìm thấy trang này</h2><p class="sub">Có thể đường dẫn bị gõ nhầm. Quay về trang chủ hoặc vào thẳng lộ trình học.</p><div class="cta" style="justify-content:center"><a class="btn hot" href="#trang-chu">Về trang chủ</a><a class="btn ghost" href="#bai-hoc">Xem lộ trình</a></div></section>`;
+
+let pz={sel:new Set(L.slice(1).map((_,i)=>i+1)),n:10,qs:[],i:0,score:0,streak:0,top:0,wrong:[],ans:false},pzStage="setup";
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const practicePg=()=>head(`<a href="#trang-chu">Trang chủ</a> / Luyện tập`,"Luyện tập","Câu hỏi trộn ngẫu nhiên: đoán kết quả của code, chọn đáp án, điền vào chỗ trống. Trả lời đúng liên tiếp để tăng chuỗi.",railHtml(11))+`<section class="band"><div class="wrap" id="pz"></div></section>`;
+const pzSetup=()=>{const n=P.filter(p=>pz.sel.has(p.b)).length;return `<div class="pz">
+<div class="stats"><div class="stat"><b>${P.length}</b><span>câu trong ngân hàng</span></div><div class="stat"><b>${best}%</b><span>điểm cao nhất của bạn</span></div><div class="stat"><b>${nDone()}/10</b><span>bài đã học</span></div></div>
+<h3 style="margin-top:8px">Chọn bài muốn ôn</h3><div class="chips" id="tops">${L.slice(1).map((l,i)=>`<button class="chip" data-b="${i+1}" aria-pressed="${pz.sel.has(i+1)}">${i+1}. ${l.t}</button>`).join("")}</div>
+<div class="chips"><button class="chip" id="allT" aria-pressed="false">Chọn tất cả</button></div>
+<h3>Số câu mỗi lượt</h3><div class="chips" id="cnt">${[5,10,20].map(c=>`<button class="chip" data-c="${c}" aria-pressed="${pz.n===c}">${c} câu</button>`).join("")}</div>
+<p class="sub" style="margin-top:14px">${n?`Có ${n} câu phù hợp với lựa chọn này.`:"Hãy chọn ít nhất một bài."}</p>
+<button class="btn hot" id="start" ${n?"":"disabled"} style="margin-top:6px">Bắt đầu luyện tập →</button></div>`};
+const pzQ=()=>{const q=pz.qs[pz.i],tot=pz.qs.length;return `<div class="pz"><div class="qhead"><span>Câu ${pz.i+1}/${tot}</span><div class="sbar"><i style="width:${pz.i/tot*100}%"></i></div><span>Điểm ${pz.score}</span><span class="streak" id="stk">Chuỗi đúng ${pz.streak}</span></div>
+<div class="qcard"><span class="tag">Bài ${q.b} · ${L[q.b].t}</span><h4>${esc(q.q)}</h4>${q.c?win(q.k==="fill"?"dien_cho_trong.cpp":"doan_ket_qua.cpp",q.c,0):""}
+${q.k==="fill"?`<form class="fill" id="fillF"><input type="text" class="mono" id="fillI" autocomplete="off" spellcheck="false" placeholder="Gõ phần còn thiếu" aria-label="Câu trả lời"><button class="btn" type="submit">Kiểm tra</button></form>`:`<div class="opts" id="pOpts">${q.o.map((o,k)=>`<button data-k="${k}"><b>${"ABCD"[k]}.</b> ${esc(o)}</button>`).join("")}</div>`}
+<div class="fb" id="pFb"></div><div style="margin-top:12px"><button class="btn hot" id="pNext" hidden>${pz.i+1<tot?"Câu tiếp →":"Xem kết quả →"}</button></div></div>
+<p class="sub" style="margin-top:12px">Mẹo: phím 1–4 để chọn, Enter để sang câu tiếp.</p></div>`};
+const pzEnd=()=>{const tot=pz.qs.length,pc=Math.round(pz.score/tot*100),C=2*Math.PI*58;const msg=pc===100?"Xuất sắc, đúng hết!":pc>=80?"Rất tốt, sắp thành thạo rồi.":pc>=50?"Khá ổn. Xem lại các câu sai bên dưới nhé.":"Cần ôn thêm. Quay lại bài học và chạy thử từng dòng sẽ dễ hiểu hơn.";
+return `<div class="pz"><span class="num">Kết quả</span><h2>${msg}</h2><div class="ring"><svg viewBox="0 0 140 140" role="img" aria-label="Đúng ${pz.score} trên ${tot}"><circle cx="70" cy="70" r="58" stroke="var(--line)"/><circle class="fg" id="ringFg" cx="70" cy="70" r="58" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-to="${C*(1-pc/100)}"/><text x="70" y="80" text-anchor="middle">${pc}%</text></svg>
+<div class="stats" style="flex:1;margin:0"><div class="stat"><b>${pz.score}/${tot}</b><span>câu đúng</span></div><div class="stat"><b>${pz.top}</b><span>chuỗi đúng dài nhất</span></div><div class="stat"><b>${best}%</b><span>điểm cao nhất</span></div></div></div>
+<div class="chips">${pz.wrong.length?`<button class="btn hot" id="redo">Làm lại ${pz.wrong.length} câu sai</button>`:""}<button class="btn" id="again">Lượt mới</button><button class="btn ghost" id="back">Đổi bài ôn</button></div>
+${pz.wrong.length?`<h3>Xem lại câu sai</h3><div class="rev">${pz.wrong.map(q=>`<div class="q"><span class="tag">Bài ${q.b}</span><p><b>${esc(q.q)}</b></p>${q.c?win("code.cpp",q.c,0):""}<p>Đáp án: <b>${esc(q.k==="fill"?q.ans[0]:q.o[q.a])}</b>. ${esc(q.w)} <a href="#${L[q.b].id}">Xem lại bài ${q.b}</a></p></div>`).join("")}</div>`:""}</div>`};
+const pzRender=()=>{const box=document.getElementById("pz");if(!box)return;box.innerHTML=pzStage==="setup"?pzSetup():pzStage==="q"?pzQ():pzEnd();
+if(pzStage==="q"){const f=document.getElementById("fillF");if(f){const inp=document.getElementById("fillI");inp.focus({preventScroll:true});f.onsubmit=e=>{e.preventDefault();if(pz.ans){next();return}if(!inp.value.trim())return;const nrm=s=>s.toLowerCase().replace(/\s+/g,"").replace(/;$/,"");answer(pz.qs[pz.i].ans.some(a=>nrm(a)===nrm(inp.value)),inp)}}}
+if(pzStage==="end"){const fg=document.getElementById("ringFg");requestAnimationFrame(()=>requestAnimationFrame(()=>fg.style.strokeDashoffset=fg.dataset.to));if(pz.score/pz.qs.length>=.8)setTimeout(rain,500)}};
+const startPz=qs=>{pz.qs=qs;pz.i=0;pz.score=0;pz.streak=0;pz.top=0;pz.wrong=[];pz.ans=false;pzStage="q";pzRender();document.getElementById("pz").scrollIntoView({block:"start",behavior:RM?"auto":"smooth"})};
+const answer=(ok,el)=>{pz.ans=true;const q=pz.qs[pz.i],fb=document.getElementById("pFb");
+if(ok){pz.score++;pz.streak++;pz.top=Math.max(pz.top,pz.streak);fb.className="fb ok";fb.textContent=(pz.streak>=3?`Chuỗi ${pz.streak} câu đúng! `:"Chính xác! ")+q.w;burstEl(el,pz.streak>=3?50:26);const s=document.getElementById("stk");s.textContent="Chuỗi đúng "+pz.streak;s.classList.add("bump")}
+else{pz.streak=0;pz.wrong.push(q);fb.className="fb no";fb.textContent=`Chưa đúng. Đáp án: ${q.k==="fill"?q.ans[0]:q.o[q.a]}. ${q.w}`;document.getElementById("stk").textContent="Chuỗi đúng 0"}
+if(el.tagName==="INPUT"){el.classList.add(ok?"ok":"no");el.readOnly=true}
+const nb=document.getElementById("pNext");nb.hidden=false;nb.focus({preventScroll:true})};
+const next=()=>{pz.i++;pz.ans=false;if(pz.i>=pz.qs.length){const pc=Math.round(pz.score/pz.qs.length*100);if(pc>best){best=pc;store.set("cpp-best",best)}pzStage="end";chrome()}pzRender()};
+
+const app=document.getElementById("app"),links=document.getElementById("links"),burger=document.getElementById("burger");
+let cur={r:"home",i:-1};
+const chrome=()=>{document.getElementById("pill").innerHTML=`Đã xong <b>${nDone()}/10</b> bài`;links.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.dataset.r===cur.r))};
+let io=null;
+const reveal=()=>{if(io)io.disconnect();if(RM||!("IntersectionObserver" in window))return;io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("go");io.unobserve(e.target)}}),{rootMargin:"0px 0px -40px 0px"});
+document.querySelectorAll(".rv").forEach(el=>{if(el.getBoundingClientRect().top>innerHeight)io.observe(el)})};
+const route=()=>{if(stp)stp.stop();stp=null;timers.forEach(clearTimeout);timers=[];links.classList.remove("open");burger.setAttribute("aria-expanded","false");
+const h=location.hash.slice(1)||"trang-chu";const pm=h.match(/^luyen-tap(?:-(\d+))?$/);const li=L.findIndex(l=>l.id===h);
+if(h==="trang-chu"){cur={r:"home",i:-1};app.innerHTML=home();mountHome()}
+else if(h==="bai-hoc"){cur={r:"learn",i:-1};app.innerHTML=learn()}
+else if(h==="tra-cuu"){cur={r:"cheat",i:-1};app.innerHTML=cheat()}
+else if(pm){cur={r:"pz",i:-1};if(pm[1]&&L[+pm[1]])pz.sel=new Set([+pm[1]]);pzStage="setup";app.innerHTML=practicePg();pzRender()}
+else if(li===0){cur={r:"learn",i:0};app.innerHTML=setupPg()}
+else if(li>0){cur={r:"learn",i:li};const l=L[li];app.innerHTML=lessonPg(li);mountStepper(l);if(l.wg)W[l.wg].init()}
+else{cur={r:"",i:-1};app.innerHTML=notFound()}
+document.title=li>0?`Bài ${li}: ${L[li].t} · Học C++`:"Học C++ từ số 0";
+app.classList.remove("in");void app.offsetWidth;app.classList.add("in");chrome();scrollTo(0,0);fitRail();requestAnimationFrame(reveal)};
+
+burger.onclick=()=>{const o=links.classList.toggle("open");burger.setAttribute("aria-expanded",o)};
+addEventListener("scroll",()=>{document.getElementById("nav").classList.toggle("sc",scrollY>8);const sp=document.getElementById("sp");if(cur.i>0){const m=document.documentElement.scrollHeight-innerHeight;sp.style.width=(m>0?scrollY/m*100:0)+"%"}else sp.style.width="0"},{passive:true});
+document.addEventListener("input",e=>{if(e.target.id==="cq"){const v=e.target.value.trim().toLowerCase();let any=0;document.querySelectorAll("#ct tbody tr").forEach(tr=>{if(tr.classList.contains("grp")){tr.hidden=!!v;return}const ok=!v||tr.dataset.s.includes(v);tr.hidden=!ok;if(ok)any++});document.getElementById("cn").hidden=!!any}});
+app.addEventListener("click",e=>{const t=e.target;
+const c=t.closest(".copy");if(c){navigator.clipboard.writeText(c.dataset.src).then(()=>{c.textContent="Đã chép ✓"},()=>{c.textContent="Không chép được"});setTimeout(()=>c.textContent="Sao chép",1600);return}
+const st=t.closest(".st");if(st){const i=+st.dataset.i;location.hash=i===11?"luyen-tap":L[i].id;return}
+const g=t.closest("[data-go]");if(g){document.getElementById(g.dataset.go).scrollIntoView({behavior:RM?"auto":"smooth"});return}
+if(t.id==="reset"){done={};store.set("cpp-done",done);best=0;store.set("cpp-best",0);route();return}
+if(t.id==="markBtn"){const id=L[cur.i].id;if(done[id])delete done[id];else{done[id]=true;burstEl(t,40)}store.set("cpp-done",done);t.textContent=done[id]?"✓ Đã học xong bài này":"Đánh dấu đã học xong";t.classList.toggle("ghost",!!done[id]);chrome();return}
+if(cur.r==="pz"){
+const ch=t.closest("#tops .chip");if(ch){const b=+ch.dataset.b;pz.sel.has(b)?pz.sel.delete(b):pz.sel.add(b);pzRender();return}
+if(t.id==="allT"){pz.sel=new Set(L.slice(1).map((_,i)=>i+1));pzRender();return}
+const cn=t.closest("#cnt .chip");if(cn){pz.n=+cn.dataset.c;pzRender();return}
+if(t.id==="start"||t.id==="again"){startPz(shuffle(P.filter(p=>pz.sel.has(p.b))).slice(0,pz.n));return}
+if(t.id==="redo"){startPz(shuffle(pz.wrong));return}
+if(t.id==="back"){pzStage="setup";pzRender();return}
+if(t.id==="pNext"){next();return}
+const ob=t.closest("#pOpts button");if(ob&&!pz.ans){const q=pz.qs[pz.i],k=+ob.dataset.k;document.querySelectorAll("#pOpts button").forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add("right")});if(k!==q.a)ob.classList.add("wrong");answer(k===q.a,ob)}
+return}
+const b=t.closest(".quiz .opts button");if(!b)return;const q=b.closest(".q"),a=+q.dataset.a,k=+b.dataset.k,fb=q.querySelector(".fb");
+q.querySelectorAll("button").forEach(x=>x.classList.remove("wrong"));
+if(k===a){b.classList.add("right");q.dataset.ok="1";fb.className="fb ok";fb.textContent="Chính xác! "+q.dataset.w;burstEl(b);
+if([...app.querySelectorAll(".quiz .q")].every(x=>x.dataset.ok)&&!done[L[cur.i].id]){done[L[cur.i].id]=true;store.set("cpp-done",done);const m=document.getElementById("markBtn");m.textContent="✓ Đã học xong bài này";m.classList.add("ghost");setTimeout(()=>burstEl(m,50),300);chrome()}}
+else{b.classList.add("wrong");fb.className="fb no";fb.textContent="Chưa đúng, thử lại nhé."}});
+addEventListener("keydown",e=>{if(e.target.matches("input,textarea")||e.altKey||e.ctrlKey||e.metaKey)return;
+if(stp&&e.key==="ArrowRight"){stp.stop();stp.go(1);e.preventDefault()}else if(stp&&e.key==="ArrowLeft"){stp.stop();stp.go(-1);e.preventDefault()}
+else if(cur.r==="pz"&&pzStage==="q"){if(/^[1-4]$/.test(e.key)&&!pz.ans){const bs=document.querySelectorAll("#pOpts button");if(bs[+e.key-1])bs[+e.key-1].click()}else if(e.key==="Enter"&&pz.ans&&e.target.id!=="pNext"){e.preventDefault();next()}}});
+addEventListener("hashchange",route);
+route();
+}
+</script>
+</body>
+</html>
