@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Học C++ từ số 0</title>
+<title>Mạch · Học C++ từng dòng một</title>
 <meta name="claude:search" content="Website tự học C++ cho người mới, bằng tiếng Việt, đặc biệt cho người đã biết Python. Có trang chủ, lộ trình 10 bài, mỗi bài có hình minh họa, so sánh code Python với C++, chạy code từng dòng để thấy bộ nhớ thay đổi, lỗi hay gặp, trắc nghiệm và bài tập. Kèm khu luyện tập tính điểm và bảng tra cứu Python sang C++.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -353,13 +353,69 @@ input[type=range]{height:36px;cursor:pointer}
 .burger{display:block}.links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--bg);padding:10px 16px 16px;border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.12)}.links.open{display:flex;animation:rise .25s}.links a{min-height:46px}.pill{display:none}}
 @media(max-width:600px){pre{font-size:13px}.ln{padding-left:40px}.st b{width:40px;height:40px}.rail::before,.rail .fill{top:17px}table{font-size:13.5px}th,td{padding:7px 5px}.cmp,.err .two{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:minmax(0,1fr)}.morph{min-height:340px}.card.pyc{width:84%}.card.cpc{width:92%}.arrowB{left:auto;right:8%;top:38%;width:52px;height:52px}
 .stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0 3px 6.5em;display:block;position:relative}.stack td::before{content:attr(data-l);position:absolute;left:0;top:5px;width:6em;color:var(--mute);font-size:13px}.stack .grp td{display:block}.stack .grp td::before{content:none}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ===== Mạch: colour + motion layer ===== */
+.bt{display:flex;flex-direction:column;line-height:1.05;font-size:21px;letter-spacing:-.02em}
+.bt small{font-size:11.5px;font-weight:500;color:var(--mute);letter-spacing:0;margin-top:2px}
+footer .bt small{color:#8ea1b8}
+.logo{background:linear-gradient(135deg,#7c3aed,#0068b5 50%,#06b6d4);background-size:220% 220%;transition:background-position .7s,transform .45s cubic-bezier(.3,1.6,.5,1)}
+.brand:hover .logo{background-position:100% 100%;transform:rotate(-10deg) scale(1.08)}
+@media(max-width:420px){.bt small{display:none}}
+.grad{background:linear-gradient(90deg,#ffd43b,#ff8fb1,#c4b5fd,#67e8f9,#ffd43b);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradx 7s linear infinite}
+@keyframes gradx{to{background-position:300% 0}}
+.num{background:linear-gradient(90deg,var(--acc),#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+.aur{position:absolute;inset:-20%;pointer-events:none;translate:calc(var(--px,0) * -26px) calc(var(--py,0) * -26px);transition:translate .8s ease-out}
+.aur i{position:absolute;width:46vmax;height:46vmax;border-radius:50%;background:radial-gradient(circle,var(--c) 0%,transparent 62%);opacity:.5;mix-blend-mode:screen;animation:drift 22s ease-in-out infinite alternate}
+.aur i:nth-child(1){--c:#8b5cf6;left:-6%;top:-12%}
+.aur i:nth-child(2){--c:#ec4899;right:-6%;top:4%;animation-duration:27s;animation-delay:-9s;opacity:.42}
+.aur i:nth-child(3){--c:#22d3ee;left:26%;bottom:-20%;animation-duration:31s;animation-delay:-15s;opacity:.38}
+.aur i:nth-child(4){--c:#ffd43b;right:26%;bottom:12%;width:22vmax;height:22vmax;opacity:.2;animation-duration:19s}
+.head .aur i:nth-child(1){--c:var(--acc);opacity:.75}
+@keyframes drift{33%{transform:translate(8vw,6vh) scale(1.15)}66%{transform:translate(-6vw,10vh) scale(.9)}100%{transform:translate(4vw,-6vh) scale(1.08)}}
+.hero>.wrap,.head>.wrap{position:relative;z-index:1}
+.circ{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.7}
+.circ .tr{fill:none;stroke:rgba(255,255,255,.1);stroke-width:1.5}
+.circ .pl{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:70 890;animation:zap 7s linear infinite;filter:drop-shadow(0 0 5px currentColor)}
+.circ circle{fill:rgba(255,255,255,.28)}
+@keyframes zap{from{stroke-dashoffset:960}to{stroke-dashoffset:0}}
+.head{background:linear-gradient(135deg,color-mix(in oklab,var(--acc) 68%,#0b2a55) 0%,#0b3768 55%,#071c38 100%)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 60%,transparent)}70%{box-shadow:0 0 0 14px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.st b{transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .2s}
+.st:hover b{transform:scale(1.1) rotate(-8deg)}
+.st.done b{background:var(--h);color:#fff;border-color:#fff}
+.lcard{--h:var(--blue);--ht:color-mix(in oklab,var(--h) 78%,var(--ink));box-shadow:inset 0 4px 0 var(--h)}
+.lcard .no{color:var(--ht);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.lcard:hover{border-color:var(--h);box-shadow:inset 0 4px 0 var(--h),0 16px 34px color-mix(in srgb,var(--h) 28%,transparent)}
+.lcard:hover .no{transform:translateX(4px) scale(1.08)}
+:is(.lcard,.feat,.hw,.pr){position:relative;isolation:isolate}
+:is(.lcard,.feat,.hw,.pr)::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--h,var(--acc)) 22%,transparent),transparent 65%);opacity:0;transition:opacity .3s;pointer-events:none;z-index:-1}
+:is(.lcard,.feat,.hw,.pr):hover::before{opacity:1}
+.grid3 .feat:nth-child(1){--h:#f2542d}.grid3 .feat:nth-child(2){--h:#8b5cf6}.grid3 .feat:nth-child(3){--h:#0891b2}
+.feat{--acc:var(--h,#f2542d)}
+.feat:hover{border-color:var(--h)}
+.feat svg{transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.feat:hover svg{transform:rotate(-8deg) scale(1.12)}
+.how .hw:nth-child(1){--h:#0284c7}.how .hw:nth-child(2){--h:#e5b800}.how .hw:nth-child(3){--h:#8b5cf6}.how .hw:nth-child(4){--h:#059669}
+.hw{transition:transform .2s,border-color .2s}
+.hw:hover{transform:translateY(-4px);border-color:var(--h)}
+.pr{--h:#e5b800;transition:transform .2s,border-color .2s}
+.pr:hover{transform:translateY(-3px);border-color:var(--pyline)}
+.pr:hover i{animation:nudge .5s ease-in-out infinite alternate}
+@keyframes nudge{to{transform:translateX(5px)}}
+.sp{background:linear-gradient(90deg,#f2542d,#f59e0b,#22c55e,#06b6d4,#7c3aed,#ec4899);box-shadow:0 0 10px rgba(124,58,237,.45)}
+.ctab{background:linear-gradient(120deg,#f2542d,#db2777,#7c3aed,#0284c7,#f2542d);background-size:300% 300%;animation:bgm 14s ease infinite;position:relative;overflow:hidden}
+@keyframes bgm{50%{background-position:100% 50%}}
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%);translate:-120% 0;transition:translate .65s;pointer-events:none}
+.btn:hover::after{translate:120% 0}
+.btn.hot{background:linear-gradient(135deg,var(--acc),color-mix(in oklab,var(--acc) 55%,#c026d3))}
+.tilt{transition:transform .2s,border-color .2s,box-shadow .2s}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.aur{translate:none}}
 </style>
 </head>
 <body>
 <canvas id="fx"></canvas>
 <header class="nav" id="nav"><div class="wrap">
-<a class="brand" href="#trang-chu"><span class="logo">C++</span>Học C++ từ số 0</a>
+<a class="brand" href="#trang-chu"><span class="logo">C++</span><span class="bt">Mạch<small>học C++ từng dòng</small></span></a>
 <nav class="links" id="links" aria-label="Điều hướng chính"><a href="#trang-chu" data-r="home">Trang chủ</a><a href="#bai-hoc" data-r="learn">Bài học</a><a href="#luyen-tap" data-r="pz">Luyện tập</a><a href="#tra-cuu" data-r="cheat">Tra cứu Python → C++</a></nav>
 <span class="pill" id="pill"></span>
 <button class="burger" id="burger" aria-label="Mở menu" aria-expanded="false">☰</button>
@@ -369,7 +425,7 @@ input[type=range]{height:36px;cursor:pointer}
 
 <footer class="band"><div class="wrap">
 <div class="cols">
-<div><a class="brand" href="#trang-chu"><span class="logo">C++</span>Học C++ từ số 0</a><p style="margin:0;max-width:40ch">Khóa tự học C++ miễn phí cho người mới, đặc biệt cho ai đã biết chút Python. Mọi ví dụ đều chạy được với g++.</p></div>
+<div><a class="brand" href="#trang-chu"><span class="logo">C++</span><span class="bt">Mạch<small>học C++ từng dòng</small></span></a><p style="margin:0;max-width:40ch">Khóa tự học C++ miễn phí cho người mới, đặc biệt cho ai đã biết chút Python. Mọi ví dụ đều chạy được với g++.</p></div>
 <div><h4>Học</h4><a href="#chuan-bi">Chuẩn bị công cụ</a><a href="#bai-hoc">Lộ trình 10 bài</a><a href="#luyen-tap">Luyện tập</a><a href="#tra-cuu">Tra cứu Python → C++</a></div>
 <div><h4>Tài nguyên ngoài</h4><a href="https://en.cppreference.com/w/cpp" target="_blank" rel="noopener">cppreference.com</a><a href="https://www.onlinegdb.com/online_c++_compiler" target="_blank" rel="noopener">OnlineGDB (chạy code online)</a><a href="https://oj.vnoi.info" target="_blank" rel="noopener">VNOJ (luyện bài)</a><a href="https://codeforces.com" target="_blank" rel="noopener">Codeforces</a></div>
 </div>
@@ -1029,7 +1085,10 @@ const nDone=()=>L.slice(1).filter(l=>done[l.id]).length;
 const nextL=()=>L.slice(1).find(l=>!done[l.id]);
 
 const fx=document.getElementById("fx"),cx=fx.getContext("2d");let parts=[],raf=0;
-const COL=["#00599c","#f2542d","#ffd43b","#4fd18a","#6cb6ff","#ff8fb1"];
+const COL=["#f2542d","#ffd43b","#22c55e","#06b6d4","#8b5cf6","#ec4899","#f59e0b","#0284c7"];
+const HUE=["#f2542d","#7c3aed","#0284c7","#db2777","#ea580c","#059669","#4f46e5","#c026d3","#0d9488","#b45309","#e11d48","#0ea5e9"];
+const AUR=`<div class="aur" aria-hidden="true"><i></i><i></i><i></i><i></i></div>`;
+const CIRC=(()=>{const P=["M0 120H260L320 180H620L660 140H900L940 100H1200","M1200 70H980L920 130V250L860 310H700L660 270H520","M0 430H180L240 370H420L470 420H760L820 480H1200","M520 600V530L580 470H660","M1200 360H1040L990 410V600","M90 0V60L150 120","M0 260H90L140 310H330"],C=["#ffd43b","#ff8fb1","#67e8f9","#c4b5fd","#86efac","#fdba74","#ffd43b"];return `<svg class="circ" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${P.map(d=>`<path class="tr" d="${d}"/>`).join("")}${P.map((d,i)=>`<path class="pl" d="${d}" style="color:${C[i]};animation-duration:${5+i*1.3}s;animation-delay:-${i*1.7}s"/>`).join("")}</svg>`})();
 const tick=()=>{const dpr=devicePixelRatio||1;if(fx.width!==innerWidth*dpr||fx.height!==innerHeight*dpr){fx.width=innerWidth*dpr;fx.height=innerHeight*dpr}
 cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,innerWidth,innerHeight);
 parts=parts.filter(p=>p.t<p.life);for(const p of parts){p.t++;p.vy+=.18;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.globalAlpha=1-p.t/p.life;cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-4,-2.5,8,5);cx.restore()}
@@ -1081,7 +1140,7 @@ q("sNext").onclick=()=>{stop();go(1)};q("sPrev").onclick=()=>{stop();go(-1)};q("
 q("sPlay").onclick=()=>{if(timer){stop();return}if(i===S.length-1)i=-1;q("sPlay").textContent="❚❚ Dừng";go(1);timer=setInterval(()=>go(1),1500)};
 draw();stp={go,stop}};
 
-const lcards=()=>`<div class="lgrid">${L.map((l,i)=>`<a class="lcard rv ${done[l.id]?"done":""}" href="#${l.id}"><span class="no">${i?String(i).padStart(2,"0"):"▶"}</span><h4>${l.t}</h4><p>${l.desc}</p><span class="ft"><span>${i?"Bài "+i:"Bắt đầu"}</span><span>${l.min} phút</span></span></a>`).join("")}</div>`;
+const lcards=()=>`<div class="lgrid">${L.map((l,i)=>`<a class="lcard tilt rv ${done[l.id]?"done":""}" style="--h:${HUE[i]}" href="#${l.id}"><span class="no">${i?String(i).padStart(2,"0"):"▶"}</span><h4>${l.t}</h4><p>${l.desc}</p><span class="ft"><span>${i?"Bài "+i:"Bắt đầu"}</span><span>${l.min} phút</span></span></a>`).join("")}</div>`;
 const IC={fast:`<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="30" r="22" fill="none" stroke="var(--line)" stroke-width="6"/><path d="M8 34A22 22 0 0 1 44 16" fill="none" stroke="var(--acc)" stroke-width="6" stroke-linecap="round"/><path d="M28 30L42 18" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" class="glow"/><circle cx="28" cy="30" r="4" fill="var(--ink)"/></svg>`,
 cup:`<svg viewBox="0 0 56 56" aria-hidden="true"><path d="M16 8h24v14a12 12 0 0 1-24 0z" fill="var(--py)"/><path d="M16 12H8a8 8 0 0 0 8 10M40 12h8a8 8 0 0 1-8 10" fill="none" stroke="var(--pyline)" stroke-width="3"/><rect x="25" y="33" width="6" height="9" fill="var(--pyline)"/><rect x="17" y="42" width="22" height="6" rx="2" fill="var(--blue)"/></svg>`,
 chip:`<svg viewBox="0 0 56 56" aria-hidden="true"><rect x="14" y="14" width="28" height="28" rx="5" fill="var(--blue)"/><rect x="21" y="21" width="14" height="14" rx="2" fill="var(--py)" class="glow"/>${[18,28,38].map(v=>`<path d="M${v} 6v8M${v} 42v8M6 ${v}h8M42 ${v}h8" stroke="var(--mute)" stroke-width="3"/>`).join("")}</svg>`};
@@ -1096,8 +1155,8 @@ a.push_back(9);`],[R`def bp(x):
 }`]];
 
 const home=()=>{const nx=nextL(),n=nDone();return `
-<section class="band hero"><div class="giant" aria-hidden="true">C++</div><div class="wrap hgrid">
-<div><h1>Đã biết <span class="y">Python</span>? Giờ học C++, từng dòng một.</h1>
+<section class="band hero" id="hero">${AUR}${CIRC}<div class="giant" aria-hidden="true">C++</div><div class="wrap hgrid">
+<div><h1>Đã biết <span class="y">Python</span>? Giờ học <span class="grad">C++</span>, từng dòng một.</h1>
 <p class="lead">10 bài ngắn có hình vẽ minh họa, so sánh từng câu lệnh với Python, xem code chạy từng bước trong bộ nhớ, rồi ôn lại bằng bài luyện tập có tính điểm.</p>
 <div class="cta">${n&&nx?`<a class="btn hot" href="#${nx.id}">Học tiếp: ${nx.t} →</a>`:`<a class="btn hot" href="#chuan-bi">Bắt đầu học ngay →</a>`}<a class="btn ol" href="#bai-hoc">Xem lộ trình</a></div>
 <div class="facts"><span><b>10</b>bài học</span><span><b>${P.length}</b>câu luyện tập</span><span><b>${n}</b>bài bạn đã xong</span></div></div>
@@ -1137,8 +1196,8 @@ const run=()=>{if(!document.body.contains(py))return;const [a,b]=MORPH[k%MORPH.l
 if(RM){cp.innerHTML=hl(b);timers.push(setTimeout(run,4000));return}let n=0;cp.innerHTML='<span class="cur"></span>';
 const step=()=>{if(!document.body.contains(cp))return;n++;cp.innerHTML=hl(b.slice(0,n))+'<span class="cur"></span>';if(n<b.length)timers.push(setTimeout(step,35+Math.random()*45));else timers.push(setTimeout(run,2600))};timers.push(setTimeout(step,700))};run()};
 
-const head=(crumb,title,sub,extra="")=>`<section class="band head"><div class="giant" aria-hidden="true">C++</div><div class="wrap"><nav class="crumb" aria-label="Đường dẫn">${crumb.split(" / ").map((c,i,a)=>i===a.length-1?`<span class="now" aria-current="page">${c}</span>`:c).join('<span class="sep" aria-hidden="true">›</span>')}</nav><h1>${title}</h1><p>${sub}</p>${extra}</div></section>`;
-const railHtml=cur=>{const st=[...L.map(l=>[l.t,done[l.id]]),["Luyện tập",best>=80]];return `<div class="routeW"><button class="rarr l" aria-label="Xem các bài trước">‹</button><div class="route"><div class="rail"><div class="fill" style="width:calc((100% - 48px) * ${Math.max(0,cur)/11})"></div>${st.map((s,i)=>`<button class="st ${s[1]?"done":""} ${i===cur?"on":""}" data-i="${i}" aria-label="${i&&i<11?"Bài "+i+": ":""}${s[0]}"><b>${i===0?"▶":i===11?"★":s[1]?"✓":i}</b><span>${s[0]}</span></button>`).join("")}</div></div><button class="rarr r" aria-label="Xem các bài sau">›</button></div>`};
+const head=(crumb,title,sub,extra="")=>`<section class="band head">${AUR}<div class="giant" aria-hidden="true">C++</div><div class="wrap"><nav class="crumb" aria-label="Đường dẫn">${crumb.split(" / ").map((c,i,a)=>i===a.length-1?`<span class="now" aria-current="page">${c}</span>`:c).join('<span class="sep" aria-hidden="true">›</span>')}</nav><h1>${title}</h1><p>${sub}</p>${extra}</div></section>`;
+const railHtml=cur=>{const st=[...L.map(l=>[l.t,done[l.id]]),["Luyện tập",best>=80]];return `<div class="routeW"><button class="rarr l" aria-label="Xem các bài trước">‹</button><div class="route"><div class="rail"><div class="fill" style="width:calc((100% - 48px) * ${Math.max(0,cur)/11})"></div>${st.map((s,i)=>`<button class="st ${s[1]?"done":""} ${i===cur?"on":""}" style="--h:${HUE[i]}" data-i="${i}" aria-label="${i&&i<11?"Bài "+i+": ":""}${s[0]}"><b>${i===0?"▶":i===11?"★":s[1]?"✓":i}</b><span>${s[0]}</span></button>`).join("")}</div></div><button class="rarr r" aria-label="Xem các bài sau">›</button></div>`};
 const fitRail=()=>document.querySelectorAll(".routeW").forEach(w=>{const r=w.querySelector(".route"),on=r.querySelector(".st.on");
 const upd=()=>{w.classList.toggle("fl",r.scrollLeft>4);w.classList.toggle("fr",r.scrollLeft+r.clientWidth<r.scrollWidth-4)};
 if(on){r.style.scrollBehavior="auto";r.scrollLeft=on.offsetLeft-r.clientWidth/2+on.offsetWidth/2;r.style.scrollBehavior=""}
@@ -1242,10 +1301,16 @@ else if(pm){cur={r:"pz",i:-1};if(pm[1]&&L[+pm[1]])pz.sel=new Set([+pm[1]]);pzSta
 else if(li===0){cur={r:"learn",i:0};app.innerHTML=setupPg()}
 else if(li>0){cur={r:"learn",i:li};const l=L[li];app.innerHTML=lessonPg(li);mountStepper(l);if(l.wg)W[l.wg].init()}
 else{cur={r:"",i:-1};app.innerHTML=notFound()}
-document.title=li>0?`Bài ${li}: ${L[li].t} · Học C++`:"Học C++ từ số 0";
+document.documentElement.style.setProperty("--acc",li>=0?HUE[li]:"#f2542d");
+document.title=li>0?`Bài ${li}: ${L[li].t} · Mạch`:"Mạch · Học C++ từng dòng một";
 app.classList.remove("in");void app.offsetWidth;app.classList.add("in");chrome();scrollTo(0,0);fitRail();requestAnimationFrame(reveal)};
 
 burger.onclick=()=>{const o=links.classList.toggle("open");burger.setAttribute("aria-expanded",o)};
+const FINE=matchMedia("(hover:hover) and (pointer:fine)").matches;
+document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".lcard,.feat,.hw,.pr");if(c){const r=c.getBoundingClientRect();c.style.setProperty("--mx",e.clientX-r.left+"px");c.style.setProperty("--my",e.clientY-r.top+"px");if(FINE&&!RM&&c.classList.contains("tilt")){const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(800px) rotateX(${(-y*8).toFixed(2)}deg) rotateY(${(x*10).toFixed(2)}deg) translateY(-4px)`}}
+const h=document.getElementById("hero");if(h&&FINE&&!RM){h.style.setProperty("--px",(e.clientX/innerWidth-.5).toFixed(3));h.style.setProperty("--py",(e.clientY/innerHeight-.5).toFixed(3))}},{passive:true});
+document.addEventListener("pointerout",e=>{const c=e.target.closest&&e.target.closest(".tilt");if(c&&!c.contains(e.relatedTarget))c.style.transform=""});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".btn");if(!b||b.id==="markBtn")return;const r=b.getBoundingClientRect();burst(e.clientX||r.left+r.width/2,e.clientY||r.top+r.height/2,14)},true);
 addEventListener("scroll",()=>{document.getElementById("nav").classList.toggle("sc",scrollY>8);const sp=document.getElementById("sp");if(cur.i>0){const m=document.documentElement.scrollHeight-innerHeight;sp.style.width=(m>0?scrollY/m*100:0)+"%"}else sp.style.width="0"},{passive:true});
 document.addEventListener("input",e=>{if(e.target.id==="cq"){const v=e.target.value.trim().toLowerCase();let any=0;document.querySelectorAll("#ct tbody tr").forEach(tr=>{if(tr.classList.contains("grp")){tr.hidden=!!v;return}const ok=!v||tr.dataset.s.includes(v);tr.hidden=!ok;if(ok)any++});document.getElementById("cn").hidden=!!any}});
 app.addEventListener("click",e=>{const t=e.target;
