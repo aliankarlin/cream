@@ -522,6 +522,27 @@ nav.side a.on i{background:var(--sf,var(--ink));color:#fff;border-color:var(--sf
 .say{background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 12%,var(--card)),color-mix(in srgb,var(--hf2) 6%,var(--card)))}
 .sbar i,.ring .fg{transition:width .3s,stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)}
 .sbar i{background:linear-gradient(90deg,var(--hf),var(--hf2))}
+/* ===== Tối giản: phẳng, ít lớp, dễ nhìn ===== */
+.aur,.circ,.lamp,.giant{display:none!important}
+.hero::before,.hero::after,.head::after{content:none}
+.hero,.head{background:var(--band)}
+:is(.lcard,.feat,.hw,.pr)::before,.btn::after{content:none}
+.lcard,.feat,.hw{background:var(--card)}
+.lcard:hover,.feat:hover{box-shadow:inset 0 4px 0 var(--sf,transparent);transform:none}
+.feat:hover{box-shadow:none}
+.lcard .no{background:none;color:var(--sh);-webkit-text-fill-color:currentColor}
+.feat svg,.feat:hover svg{filter:none;transform:none}
+.hw:hover,.pr:hover{transform:none}
+.hw:hover .mock{transform:none}
+.pr:hover i{animation:none}
+.btn.hot,.btn.hot:hover,.btn:not(.ghost):not(.ol):hover{box-shadow:none}
+.card{box-shadow:0 10px 28px rgba(23,24,28,.1)}
+.say{background:color-mix(in srgb,var(--acc) 8%,var(--card))}
+.st.on b{animation:none;box-shadow:0 0 0 3px var(--card),0 0 0 5px color-mix(in srgb,var(--sf) 45%,transparent)}
+.w{animation-duration:.6s}
+@keyframes wup{from{opacity:0;transform:translateY(.25em)}}
+.main{grid-template-columns:minmax(0,1fr);max-width:880px;margin-inline:auto}
+nav.side{display:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1256,7 +1277,7 @@ q("sNext").onclick=()=>{stop();go(1)};q("sPrev").onclick=()=>{stop();go(-1)};q("
 q("sPlay").onclick=()=>{if(timer){stop();return}if(i===S.length-1)i=-1;q("sPlay").textContent="❚❚ Dừng";go(1);timer=setInterval(()=>go(1),1500)};
 draw();stp={go,stop}};
 
-const lcards=()=>`<div class="lgrid">${L.map((l,i)=>`<a class="lcard tilt rv ${done[l.id]?"done":""}" style="${hs(i)}" href="#${l.id}"><span class="no">${i?String(i).padStart(2,"0"):"▶"}</span><h4>${l.t}</h4><p>${l.desc}</p><span class="ft"><span>${i?"Bài "+i:"Bắt đầu"}</span><span>${l.min} phút</span></span></a>`).join("")}</div>`;
+const lcards=()=>`<div class="lgrid">${L.map((l,i)=>`<a class="lcard rv ${done[l.id]?"done":""}" style="${hs(i)}" href="#${l.id}"><span class="no">${i?String(i).padStart(2,"0"):"▶"}</span><h4>${l.t}</h4><p>${l.desc}</p><span class="ft"><span>${i?"Bài "+i:"Bắt đầu"}</span><span>${l.min} phút</span></span></a>`).join("")}</div>`;
 const IC={fast:`<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="30" r="22" fill="none" stroke="var(--line)" stroke-width="6"/><path d="M8 34A22 22 0 0 1 44 16" fill="none" stroke="var(--acc)" stroke-width="6" stroke-linecap="round"/><path d="M28 30L42 18" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" class="glow"/><circle cx="28" cy="30" r="4" fill="var(--ink)"/></svg>`,
 cup:`<svg viewBox="0 0 56 56" aria-hidden="true"><path d="M16 8h24v14a12 12 0 0 1-24 0z" fill="var(--py)"/><path d="M16 12H8a8 8 0 0 0 8 10M40 12h8a8 8 0 0 1-8 10" fill="none" stroke="var(--pyline)" stroke-width="3"/><rect x="25" y="33" width="6" height="9" fill="var(--pyline)"/><rect x="17" y="42" width="22" height="6" rx="2" fill="var(--blue)"/></svg>`,
 chip:`<svg viewBox="0 0 56 56" aria-hidden="true"><rect x="14" y="14" width="28" height="28" rx="5" fill="var(--blue)"/><rect x="21" y="21" width="14" height="14" rx="2" fill="var(--py)" class="glow"/>${[18,28,38].map(v=>`<path d="M${v} 6v8M${v} 42v8M6 ${v}h8M42 ${v}h8" stroke="var(--mute)" stroke-width="3"/>`).join("")}</svg>`};
