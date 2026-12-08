@@ -599,6 +599,19 @@ mark.kfly2.kt.on{opacity:inherit}
 :is(article > section > h3, article > h3, #pz h3)::before{content:"";position:absolute;left:0;top:.14em;bottom:.14em;width:6px;border-radius:4px;background:linear-gradient(180deg,var(--h,var(--ink)),var(--hl2,var(--h,var(--ink))))}
 article > section:first-of-type > h3,article > h3:first-of-type,#pz h3:first-child{margin-top:22px!important}
 @media(max-width:600px){:is(article > section > h3, article > h3, #pz h3){font-size:24px;margin-top:40px;padding-left:15px}}
+/* ===== Sửa sau khi quét: điện thoại ===== */
+.ctl .btn i{font-style:normal}
+@media(max-width:860px){
+.ctl{position:sticky;top:72px;bottom:auto;flex-wrap:nowrap;gap:6px;padding:8px;z-index:6;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);background:color-mix(in srgb,var(--card) 92%,transparent)}
+.ctl .btn{padding-inline:12px;min-height:44px;flex:none}
+.ctl .btn.ghost .lb{display:none}
+.ctl #sNext{flex:1;min-width:0}
+.ctl .grow{position:absolute;left:12px;right:12px;bottom:3px;min-width:0;flex-direction:row;align-items:center;gap:8px;font-size:11.5px}
+.ctl{padding-bottom:20px}
+.ctl .grow .sbar{flex:1}
+footer a{display:inline-flex;align-items:center;min-height:40px}
+}
+.cc>span{font-size:11.5px}.cgo .chip small{font-size:12px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1327,10 +1340,10 @@ const ks=Object.keys(mem);q("mem").innerHTML=ks.length?ks.map(k=>vHtml(k,mem[k],
 q("con").innerHTML=outHtml(out)+(last?`<span class="nw">${outHtml(last)}</span>`:"");
 q("sCnt").textContent=`Bước ${i+1}/${S.length}`;q("sFill").style.width=((i+1)/S.length*100)+"%";
 q("sPrev").disabled=i===0;q("sNext").disabled=i===S.length-1;if(i===S.length-1&&timer)stop()};
-const stop=()=>{clearInterval(timer);timer=0;const b=q("sPlay");if(b)b.textContent="▶ Tự chạy"};
+const stop=()=>{clearInterval(timer);timer=0;const b=q("sPlay");if(b){b.innerHTML='<i aria-hidden="true">▶</i><span class="lb"> Tự chạy</span>';b.setAttribute("aria-label","Tự chạy")}};
 const go=d=>{i=Math.max(0,Math.min(S.length-1,i+d));draw()};
 q("sNext").onclick=()=>{stop();go(1)};q("sPrev").onclick=()=>{stop();go(-1)};q("sFirst").onclick=()=>{stop();i=0;draw()};
-q("sPlay").onclick=()=>{if(timer){stop();return}if(i===S.length-1)i=-1;q("sPlay").textContent="❚❚ Dừng";go(1);timer=setInterval(()=>go(1),1500)};
+q("sPlay").onclick=()=>{if(timer){stop();return}if(i===S.length-1)i=-1;{const b=q("sPlay");b.innerHTML='<i aria-hidden="true">❚❚</i><span class="lb"> Dừng</span>';b.setAttribute("aria-label","Dừng")}go(1);timer=setInterval(()=>go(1),1500)};
 draw();stp={go,stop}};
 
 const lcards=()=>`<div class="lgrid">${L.map((l,i)=>`<a class="lcard tilt rv ${done[l.id]?"done":""}" style="${hs(i)}" href="#${l.id}"><span class="no">${i?String(i).padStart(2,"0"):"▶"}</span><h4>${l.t}</h4><p>${l.desc}</p><span class="ft"><span>${i?"Bài "+i:"Bắt đầu"}</span><span>${l.min} phút</span></span></a>`).join("")}</div>`;
@@ -1419,14 +1432,14 @@ const lessonPg=i=>{const l=L[i];return head(`<a href="#trang-chu">Trang chủ</a
 <section id="s-hinh"><h3 style="margin-top:8px">Hình dung</h3><div class="explain"><div>${l.more.map(p=>`<p>${p}</p>`).join("")}</div><figure class="figbox rv">${FIG[l.fig]()}</figure></div></section>
 <section id="s-py"><h3>Nếu bạn đã biết Python</h3><div class="cmp rv">${win("python.py",l.py,1,0,"py")}${win("cpp.cpp",l.cpp,1)}</div><ul class="dif">${l.dif.map(d=>`<li>${d}</li>`).join("")}</ul></section>
 <section id="s-chay"><h3>Chạy thử từng dòng</h3><p class="sub">Bấm <b>Bước tiếp</b> hoặc phím → để chạy một dòng. Theo dõi khung Bộ nhớ và Màn hình.</p>
-<div class="ctl"><button class="btn ghost" id="sFirst">↺ Từ đầu</button><button class="btn ghost" id="sPrev">← Lùi</button><button class="btn ghost" id="sPlay">▶ Tự chạy</button><button class="btn hot" id="sNext">Bước tiếp →</button><div class="grow"><span id="sCnt"></span><div class="sbar"><i id="sFill"></i></div></div></div>
+<div class="ctl"><button class="btn ghost" id="sFirst" aria-label="Từ đầu"><i aria-hidden="true">↺</i><span class="lb"> Từ đầu</span></button><button class="btn ghost" id="sPrev" aria-label="Lùi"><i aria-hidden="true">←</i><span class="lb"> Lùi</span></button><button class="btn ghost" id="sPlay" aria-label="Tự chạy"><i aria-hidden="true">▶</i><span class="lb"> Tự chạy</span></button><button class="btn hot" id="sNext">Bước tiếp →</button><div class="grow"><span id="sCnt"></span><div class="sbar"><i id="sFill"></i></div></div></div>
 <div class="stp">${win("main.cpp",l.code,1,`<pre class="code" id="codeBox">${l.code.split("\n").map((ln,j)=>`<span class="ln" data-n="${j+1}">${hl(ln)||" "}</span>`).join("")}</pre>`)}
 <div class="rt"><div class="say" id="say"></div><div class="panel"><div class="ph">Bộ nhớ</div><div class="mem" id="mem"></div></div>${win("Màn hình","",0,'<pre class="con" id="con"></pre>')}</div></div></section>
 <section id="s-vd"><h3>Ví dụ đời thường</h3><div class="ana rv ${l.wg?"":"solo"}"><p>${l.ana}</p>${l.wg?W[l.wg].h:""}</div>
 <h3>Cần nhớ</h3><ul class="keys">${l.keys.map(k=>`<li>${k}</li>`).join("")}</ul>
 ${l.table?`<div class="tbl" style="margin-top:14px"><table class="stack"><thead><tr><th>Kiểu</th><th>Dùng cho</th><th>Phạm vi</th><th>Ví dụ</th></tr></thead><tbody>${l.table.map(r=>`<tr><td data-l="Kiểu"><code>${r[0]}</code></td><td data-l="Dùng cho">${r[1]}</td><td data-l="Phạm vi">${r[2]}</td><td data-l="Ví dụ"><code>${esc(r[3])}</code></td></tr>`).join("")}</tbody></table></div>`:""}</section>
 <section id="s-loi"><h3>Lỗi hay gặp</h3><div class="errs">${l.err.map(e=>`<div class="err rv"><div class="two"><div><div class="lb x">✗ Sai</div><pre class="x"><code>${hl(e[0])}</code></pre></div><div><div class="lb v">✓ Đúng</div><pre class="v"><code>${hl(e[1])}</code></pre></div></div><p>${esc(e[2])}</p></div>`).join("")}</div></section>
-<section id="s-kt"><h3>Kiểm tra nhanh</h3><div class="quiz">${l.qz.map((q,j)=>`<div class="q" data-a="${q[2]}" data-w="${esc(q[3])}"><p>${j+1}. ${esc(q[0])}</p><div class="opts">${q[1].map((o,k)=>`<button data-k="${k}">${esc(o)}</button>`).join("")}</div><div class="fb"></div></div>`).join("")}</div></section>
+<section id="s-kt"><h3>Kiểm tra nhanh</h3><div class="quiz">${l.qz.map((q,j)=>`<div class="q" data-a="${q[2]}" data-w="${esc(q[3])}"><p>${j+1}. ${esc(q[0])}</p><div class="opts">${shuffle(q[1].map((o,k)=>[o,k])).map(([o,k])=>`<button data-k="${k}">${esc(o)}</button>`).join("")}</div><div class="fb"></div></div>`).join("")}</div></section>
 <section id="s-bt"><h3>Bài tập tự làm</h3><div class="ex"><p>${esc(l.ex)}</p><details><summary>Xem lời giải gợi ý</summary>${win("loigiai.cpp",l.sol,1)}</details></div>
 <div class="mark"><button class="btn ${done[l.id]?"ghost":""}" id="markBtn">${done[l.id]?"✓ Đã học xong bài này":"Đánh dấu đã học xong"}</button><a class="btn ghost" href="#luyen-tap-${i}">Luyện tập bài này</a></div></section>
 <div class="nav2"><a class="btn ghost" href="#${L[i-1].id}">← ${i>1?"Bài "+(i-1):"Chuẩn bị"}</a>${i<10?`<a class="btn hot" href="#${L[i+1].id}">Bài ${i+1}: ${L[i+1].t} →</a>`:`<a class="btn hot" href="#luyen-tap">Sang luyện tập →</a>`}</div>
@@ -1462,7 +1475,7 @@ const pzSetup=()=>{const n=P.filter(p=>pz.sel.has(p.b)).length;return `<div clas
 <button class="btn hot" id="start" ${n?"":"disabled"} style="margin-top:6px">Bắt đầu luyện tập →</button></div>`};
 const pzQ=()=>{const q=pz.qs[pz.i],tot=pz.qs.length;return `<div class="pz"><div class="qhead"><span>Câu ${pz.i+1}/${tot}</span><div class="sbar"><i style="width:${pz.i/tot*100}%"></i></div><span>Điểm ${pz.score}</span><span class="streak" id="stk">Chuỗi đúng ${pz.streak}</span></div>
 <div class="qcard"><span class="tag">Bài ${q.b} · ${L[q.b].t}</span><h4>${esc(q.q)}</h4>${q.c?win(q.k==="fill"?"dien_cho_trong.cpp":"doan_ket_qua.cpp",q.c,0):""}
-${q.k==="fill"?`<form class="fill" id="fillF"><input type="text" class="mono" id="fillI" autocomplete="off" spellcheck="false" placeholder="Gõ phần còn thiếu" aria-label="Câu trả lời"><button class="btn" type="submit">Kiểm tra</button></form>`:`<div class="opts" id="pOpts">${q.o.map((o,k)=>`<button data-k="${k}"><b>${"ABCD"[k]}.</b> ${esc(o)}</button>`).join("")}</div>`}
+${q.k==="fill"?`<form class="fill" id="fillF"><input type="text" class="mono" id="fillI" autocomplete="off" spellcheck="false" placeholder="Gõ phần còn thiếu" aria-label="Câu trả lời"><button class="btn" type="submit">Kiểm tra</button></form>`:`<div class="opts" id="pOpts">${(q.ord||(q.ord=shuffle(q.o.map((o,k)=>k)))).map((k,d)=>`<button data-k="${k}"><b>${"ABCD"[d]}.</b> ${esc(q.o[k])}</button>`).join("")}</div>`}
 <div class="fb" id="pFb"></div><div style="margin-top:12px"><button class="btn hot" id="pNext" hidden>${pz.i+1<tot?"Câu tiếp →":"Xem kết quả →"}</button></div></div>
 <p class="sub" style="margin-top:12px">Mẹo: phím 1–4 để chọn, Enter để sang câu tiếp.</p></div>`};
 const pzEnd=()=>{const tot=pz.qs.length,pc=Math.round(pz.score/tot*100),C=2*Math.PI*58;const msg=pc===100?"Xuất sắc, đúng hết!":pc>=80?"Rất tốt, sắp thành thạo rồi.":pc>=50?"Khá ổn. Xem lại các câu sai bên dưới nhé.":"Cần ôn thêm. Quay lại bài học và chạy thử từng dòng sẽ dễ hiểu hơn.";
@@ -1473,7 +1486,7 @@ ${pz.wrong.length?`<h3>Xem lại câu sai</h3><div class="rev">${pz.wrong.map(q=
 const pzRender=()=>{const box=document.getElementById("pz");if(!box)return;box.innerHTML=pzStage==="setup"?pzSetup():pzStage==="q"?pzQ():pzEnd();
 if(pzStage==="q"){const f=document.getElementById("fillF");if(f){const inp=document.getElementById("fillI");inp.focus({preventScroll:true});f.onsubmit=e=>{e.preventDefault();if(pz.ans){next();return}if(!inp.value.trim())return;const nrm=s=>s.toLowerCase().replace(/\s+/g,"").replace(/;$/,"");answer(pz.qs[pz.i].ans.some(a=>nrm(a)===nrm(inp.value)),inp)}}}
 if(pzStage==="end"){const fg=document.getElementById("ringFg");requestAnimationFrame(()=>requestAnimationFrame(()=>fg.style.strokeDashoffset=fg.dataset.to));if(pz.score/pz.qs.length>=.8)setTimeout(rain,500)}};
-const startPz=qs=>{pz.qs=qs;pz.i=0;pz.score=0;pz.streak=0;pz.top=0;pz.wrong=[];pz.ans=false;pzStage="q";pzRender();document.getElementById("pz").scrollIntoView({block:"start",behavior:RM?"auto":"smooth"})};
+const startPz=qs=>{qs.forEach(q=>{delete q.ord});pz.qs=qs;pz.i=0;pz.score=0;pz.streak=0;pz.top=0;pz.wrong=[];pz.ans=false;pzStage="q";pzRender();document.getElementById("pz").scrollIntoView({block:"start",behavior:RM?"auto":"smooth"})};
 const answer=(ok,el)=>{pz.ans=true;const q=pz.qs[pz.i],fb=document.getElementById("pFb");
 if(ok){pz.score++;pz.streak++;pz.top=Math.max(pz.top,pz.streak);fb.className="fb ok";fb.textContent=(pz.streak>=3?`Chuỗi ${pz.streak} câu đúng! `:"Chính xác! ")+q.w;burstEl(el,pz.streak>=3?50:26);const s=document.getElementById("stk");s.textContent="Chuỗi đúng "+pz.streak;s.classList.add("bump")}
 else{pz.streak=0;pz.wrong.push(q);fb.className="fb no";fb.textContent=`Chưa đúng. Đáp án: ${q.k==="fill"?q.ans[0]:q.o[q.a]}. ${q.w}`;document.getElementById("stk").textContent="Chuỗi đúng 0"}
@@ -1544,7 +1557,7 @@ document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.c
 addEventListener("scroll",()=>{document.getElementById("nav").classList.toggle("sc",scrollY>8);const sp=document.getElementById("sp");if(cur.i>0){const m=document.documentElement.scrollHeight-innerHeight;sp.style.width=(m>0?scrollY/m*100:0)+"%"}else sp.style.width="0"},{passive:true});
 document.addEventListener("input",e=>{if(e.target.id==="cq"){const v=e.target.value.trim().toLowerCase();let any=0;document.querySelectorAll("#ct .cgrp").forEach(g=>{let n=0;g.querySelectorAll(".ccard").forEach(c=>{const ok=!v||c.dataset.s.includes(v);c.hidden=!ok;if(ok)n++});g.hidden=!n;any+=n});document.getElementById("cn").hidden=!!any}});
 app.addEventListener("click",e=>{const t=e.target;
-const c=t.closest(".copy");if(c){navigator.clipboard.writeText(c.dataset.src).then(()=>{c.textContent="Đã chép ✓"},()=>{c.textContent="Không chép được"});setTimeout(()=>c.textContent="Sao chép",1600);return}
+const c=t.closest(".copy");if(c){const fbk=x=>new Promise((ok,no)=>{const ta=document.createElement("textarea");ta.value=x;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.append(ta);ta.select();let r=false;try{r=document.execCommand("copy")}catch(_){}ta.remove();r?ok():no()});(navigator.clipboard&&isSecureContext?navigator.clipboard.writeText(c.dataset.src).catch(()=>fbk(c.dataset.src)):fbk(c.dataset.src)).then(()=>{c.textContent="Đã chép ✓"},()=>{c.textContent="Không chép được"});setTimeout(()=>c.textContent="Sao chép",1600);return}
 const st=t.closest(".st");if(st){const i=+st.dataset.i;location.hash=i===11?"luyen-tap":L[i].id;return}
 const g=t.closest("[data-go]");if(g){document.getElementById(g.dataset.go).scrollIntoView({behavior:RM?"auto":"smooth"});return}
 if(t.id==="reset"){done={};store.set("cpp-done",done);best=0;store.set("cpp-best",0);route();return}
@@ -1557,7 +1570,7 @@ if(t.id==="start"||t.id==="again"){startPz(shuffle(P.filter(p=>pz.sel.has(p.b)))
 if(t.id==="redo"){startPz(shuffle(pz.wrong));return}
 if(t.id==="back"){pzStage="setup";pzRender();return}
 if(t.id==="pNext"){next();return}
-const ob=t.closest("#pOpts button");if(ob&&!pz.ans){const q=pz.qs[pz.i],k=+ob.dataset.k;document.querySelectorAll("#pOpts button").forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add("right")});if(k!==q.a)ob.classList.add("wrong");answer(k===q.a,ob)}
+const ob=t.closest("#pOpts button");if(ob&&!pz.ans){const q=pz.qs[pz.i],k=+ob.dataset.k;document.querySelectorAll("#pOpts button").forEach(b=>{b.disabled=true;if(+b.dataset.k===q.a)b.classList.add("right")});if(k!==q.a)ob.classList.add("wrong");answer(k===q.a,ob)}
 return}
 const b=t.closest(".quiz .opts button");if(!b)return;const q=b.closest(".q"),a=+q.dataset.a,k=+b.dataset.k,fb=q.querySelector(".fb");
 q.querySelectorAll("button").forEach(x=>x.classList.remove("wrong"));
