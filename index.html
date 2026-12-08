@@ -515,7 +515,10 @@ nav.side a.on i{background:var(--sf,var(--ink));color:#fff;border-color:var(--sf
 .hw:hover .mock{transform:scale(1.03)}
 .pr i{transition:color .3s}
 .btn.hot:hover,.btn:not(.ghost):not(.ol):hover{box-shadow:0 10px 26px -6px rgba(111,95,168,.45),0 4px 14px -4px rgba(78,122,92,.35)}
-.st.on b{box-shadow:0 0 0 6px color-mix(in srgb,var(--sf) 18%,transparent)}
+.st.on b{transform:scale(1.08);animation:halo 2.8s ease-out infinite}
+@keyframes halo{0%{box-shadow:0 0 0 2px var(--card),0 0 0 3px color-mix(in srgb,var(--sf) 40%,transparent)}100%{box-shadow:0 0 0 2px var(--card),0 0 0 10px transparent}}
+.route{padding-top:14px;padding-bottom:6px}
+.rarr{top:20px}
 .say{background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 12%,var(--card)),color-mix(in srgb,var(--hf2) 6%,var(--card)))}
 .sbar i,.ring .fg{transition:width .3s,stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)}
 .sbar i{background:linear-gradient(90deg,var(--hf),var(--hf2))}
