@@ -526,6 +526,16 @@ nav.side a.on i{background:var(--sf,var(--ink));color:#fff;border-color:var(--sf
 /* ===== Bỏ thanh danh sách bên trái trên trang bài học ===== */
 .main{grid-template-columns:minmax(0,1fr);max-width:880px;margin-inline:auto}
 nav.side{display:none}
+/* ===== Từ trọng tâm bay theo bài học ===== */
+.head h1 mark.kw0{color:inherit;background:linear-gradient(transparent 55%,color-mix(in srgb,var(--h) 34%,transparent) 55%);border-radius:4px;padding:0 .06em;animation:kwin 1s .25s cubic-bezier(.2,.7,.2,1) both}
+@keyframes kwin{from{background-size:0 100%;background-repeat:no-repeat}to{background-size:100% 100%;background-repeat:no-repeat}}
+.kslot,.kfly{display:inline-flex;align-items:center;font:700 13px/1 "JetBrains Mono",monospace;padding:6px 11px;border-radius:999px;white-space:nowrap;letter-spacing:0}
+.kslot{margin-right:10px;vertical-align:.15em;border:1.5px dashed color-mix(in srgb,var(--h) 45%,transparent);color:transparent;transition:background .35s,color .35s,border-color .35s}
+.kslot.got{background:var(--hf);border-color:var(--hf);color:#fff;animation:kpop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes kpop{from{transform:scale(.7)}}
+.kfly{position:fixed;left:0;top:0;z-index:40;pointer-events:none;background:var(--hf);color:#fff;border:1.5px solid var(--hf);box-shadow:0 10px 24px -8px color-mix(in srgb,var(--hf) 70%,transparent);opacity:0;transition:opacity .25s;will-change:transform}
+.kfly.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.kfly{display:none}.kslot{background:var(--hf);border-color:var(--hf);color:#fff}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1413,6 +1423,29 @@ const chrome=()=>{document.getElementById("pill").innerHTML=`Đã xong <b>${nDon
 let io=null;
 const reveal=()=>{if(io)io.disconnect();if(RM||!("IntersectionObserver" in window))return;io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("go");io.unobserve(e.target)}}),{rootMargin:"0px 0px -40px 0px"});
 document.querySelectorAll(".rv").forEach(el=>{if(el.getBoundingClientRect().top>innerHeight)io.observe(el)})};
+const KEYW=[0,"Chương trình","Biến","cin","Toán tử","if / else","Vòng lặp","vector","Hàm","string","con trỏ"];
+let kwOff=null;
+const kwMount=i=>{if(kwOff){kwOff();kwOff=null}const w=KEYW[i];if(!w)return;
+const h1=document.querySelector(".head h1");if(!h1)return;
+h1.innerHTML=h1.innerHTML.replace(w,`<mark class="kw0">${w}</mark>`);const src=h1.querySelector(".kw0");if(!src)return;
+const slots=[...document.querySelectorAll("article > section > h3:first-child")].map(h=>{const s=document.createElement("span");s.className="kslot";s.setAttribute("aria-hidden","true");s.textContent=w;h.prepend(s);return s});
+if(!slots.length)return;
+const fly=document.createElement("span");fly.className="kfly";fly.setAttribute("aria-hidden","true");fly.textContent=w;document.body.append(fly);
+const pts=[src,...slots],hdr=document.querySelector("header");let raf=0;
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const upd=()=>{raf=0;const line=innerHeight*.4,TOP=(hdr?hdr.getBoundingClientRect().bottom:64)+12,R=pts.map(p=>p.getBoundingClientRect());
+let k=0;for(let j=1;j<R.length;j++)if(R[j].top<=line+1)k=j;
+pts.forEach((p,j)=>j&&p.classList.toggle("got",j<=k));
+const a=R[k],b=R[k+1],fw=fly.offsetWidth,fh=fly.offsetHeight;
+const ax=k?a.left:a.left+a.width/2-fw/2,ay=Math.max(k?a.top:a.top+a.height/2-fh/2,TOP);
+const stuck=(k?a.top:a.top+a.height/2-fh/2)<TOP;let t=0;
+if(b){if(k===0){const need=scrollY+b.top-line;t=need>0?Math.min(1,Math.max(0,scrollY/need)):1;t=Math.max(0,(t-.35)/.65)}else{const W=Math.min(260,innerHeight*.35);t=Math.min(1,Math.max(0,(line+W-b.top)/W))}}
+const e=ease(t),x=ax+((b?b.left:ax)-ax)*e,y=ay+((b?b.top:ay)-ay)*e;
+fly.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+fly.classList.toggle("on",stuck||t>0);};
+const q=()=>{if(!raf)raf=requestAnimationFrame(upd)};
+addEventListener("scroll",q,{passive:true});addEventListener("resize",q);upd();
+kwOff=()=>{removeEventListener("scroll",q);removeEventListener("resize",q);if(raf)cancelAnimationFrame(raf);fly.remove()}};
 const route=()=>{if(stp)stp.stop();stp=null;timers.forEach(clearTimeout);timers=[];links.classList.remove("open");burger.setAttribute("aria-expanded","false");
 const h=location.hash.slice(1)||"trang-chu";const pm=h.match(/^luyen-tap(?:-(\d+))?$/);const li=L.findIndex(l=>l.id===h);
 if(h==="trang-chu"){cur={r:"home",i:-1};app.innerHTML=home();mountHome()}
@@ -1422,7 +1455,7 @@ else if(pm){cur={r:"pz",i:-1};if(pm[1]&&L[+pm[1]])pz.sel=new Set([+pm[1]]);pzSta
 else if(li===0){cur={r:"learn",i:0};app.innerHTML=setupPg()}
 else if(li>0){cur={r:"learn",i:li};const l=L[li];app.innerHTML=lessonPg(li);mountStepper(l);if(l.wg)W[l.wg].init()}
 else{cur={r:"",i:-1};app.innerHTML=notFound()}
-setHue(li>=0&&!pm?li:-1);
+setHue(li>=0&&!pm?li:-1);kwMount(li>0&&!pm?li:-1);
 document.title=li>0?`Bài ${li}: ${L[li].t} · Cream`:"Cream · Học C++ từng dòng một";
 app.classList.remove("in");void app.offsetWidth;app.classList.add("in");chrome();scrollTo(0,0);fitRail();requestAnimationFrame(reveal)};
 
