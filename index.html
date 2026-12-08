@@ -1496,7 +1496,7 @@ let p=0,v=0,goal=0,raf=0,last=0,t0=0,p0=0,dur=1;const Q=[0,0,0];const ez=t=>t<.5
 const place=(el,t,R0,R1)=>{const x=R0.left+(R1.left-R0.left)*t,arc=Math.sin(Math.PI*Math.min(1,Math.max(0,t)))*Math.min(140,innerHeight*.16),y=R0.top+(R1.top-R0.top)*t-arc,sc=ratio+(1-ratio)*t,rot=Math.sin(Math.PI*Math.min(1,Math.max(0,t)))*-5;el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`};
 const frame=now=>{raf=0;if(!slot.isConnected){kwOff&&kwOff();kwOff=null;return}
 const dt=Math.min(.04,last?(now-last)/1000:.016)||.016;last=now;
-const R0=src.getBoundingClientRect(),R1=slot.getBoundingClientRect(),dt0=dst.getBoundingClientRect().top,g=dt0<=innerHeight*.62?1:dt0>innerHeight*.8?0:goal;
+const R0=src.getBoundingClientRect(),R1=slot.getBoundingClientRect(),dt0=dst.getBoundingClientRect().top,g=goal===1||dt0<=innerHeight*.62?1:0;
 if(g!==goal){goal=g;t0=now;p0=p;dur=Math.max(.35,1.15*Math.abs(goal-p0))}
 const pn=p0+(goal-p0)*ez(Math.min(1,(now-t0)/1000/dur));v=(pn-p)/dt;p=pn;
 let prev=p;Q.forEach((q,j)=>{const bt=1-Math.exp(-dt*(20-j*5));Q[j]=q+(prev-q)*bt;prev=Q[j]});
@@ -1505,7 +1505,7 @@ place(fly,p,R0,R1);fly.classList.toggle("on",moving);
 tr.forEach((e,j)=>{place(e,Q[j],R0,R1);e.style.opacity=moving?(Math.min(1,Math.abs(v)*1.6)*[.4,.24,.12][j]).toFixed(3):"0"});
 src.style.opacity=(1-.72*Math.min(1,Math.max(0,p*1.4))).toFixed(3);
 slot.classList.toggle("got",!moving&&goal===1);
-if(moving||Math.abs(Q[2]-p)>.002)raf=requestAnimationFrame(frame);else{last=0;p=goal;v=0;tr.forEach(e=>e.style.opacity="0")}};
+if(moving||Math.abs(Q[2]-p)>.002)raf=requestAnimationFrame(frame);else{last=0;p=goal;v=0;tr.forEach(e=>e.style.opacity="0");if(goal===1){removeEventListener("scroll",q);removeEventListener("resize",rz);all.forEach(e=>e.remove());slot.classList.add("got");src.style.opacity=".28"}}};
 const q=()=>{if(!raf)raf=requestAnimationFrame(frame)};const rz=()=>{fit();q()};
 addEventListener("scroll",q,{passive:true});addEventListener("resize",rz);q();
 kwOff=()=>{removeEventListener("scroll",q);removeEventListener("resize",rz);if(raf)cancelAnimationFrame(raf);all.forEach(e=>e.remove());src.style.opacity=""}};
