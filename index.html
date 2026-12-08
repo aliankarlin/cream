@@ -594,6 +594,11 @@ mark.kfly2.kt.on{opacity:inherit}
 .cnote::before{content:"✦";color:var(--sh);font-size:11px;line-height:1.6}
 @media(max-width:860px){.cbar{top:64px}.cgrp{scroll-margin-top:220px}}
 @media(max-width:600px){.cgo{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.cgo .chip{flex:none}.cgh{font-size:19px}}
+/* ===== Tiêu đề các phần trong bài: to, rõ ===== */
+:is(article > section > h3, article > h3, #pz h3){position:relative;font-size:clamp(25px,2.7vw,33px);font-weight:800;letter-spacing:-.015em;line-height:1.2;margin:52px 0 18px;padding-left:18px}
+:is(article > section > h3, article > h3, #pz h3)::before{content:"";position:absolute;left:0;top:.14em;bottom:.14em;width:6px;border-radius:4px;background:linear-gradient(180deg,var(--h,var(--ink)),var(--hl2,var(--h,var(--ink))))}
+article > section:first-of-type > h3,article > h3:first-of-type,#pz h3:first-child{margin-top:22px!important}
+@media(max-width:600px){:is(article > section > h3, article > h3, #pz h3){font-size:24px;margin-top:40px;padding-left:15px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
