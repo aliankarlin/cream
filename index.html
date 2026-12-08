@@ -534,14 +534,13 @@ mark.kw0::after{content:"";position:absolute;right:-.32em;top:-.12em;width:.28em
 @keyframes kflow{to{background-position:300% 0}}
 @keyframes kspark{0%{opacity:0;transform:scale(0) rotate(-90deg)}60%{opacity:1;transform:scale(1.3) rotate(10deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
 @keyframes ktw{50%{transform:scale(.6) rotate(45deg);opacity:.5}}
-.head h1 mark.kw0{transition:opacity .2s}
-mark.kslot2{margin-left:.35em;opacity:0;transition:opacity .25s}
+mark.kslot2{margin-left:.35em;opacity:0}
 mark.kslot2.got{opacity:1;animation:kland .7s cubic-bezier(.3,1.6,.5,1)}
-@keyframes kland{0%{transform:scale(.92)}40%{transform:scale(1.06)}}
+@keyframes kland{0%,100%{transform:none}45%{transform:scale(1.07)}}
 mark.kw0.kslot2::before,mark.kw0.kfly2::before{transform:skewX(-14deg) scaleX(1);animation:kflow 7s linear infinite}
 mark.kw0.kslot2::after,mark.kw0.kfly2::after{animation:none;opacity:1}
 mark.kw0.kslot2.got::after{animation:kspark 1s ease-out}
-mark.kfly2{position:fixed;left:0;top:0;z-index:40;pointer-events:none;transform-origin:0 0;color:var(--ink);white-space:nowrap;opacity:0;will-change:transform;margin:0}
+mark.kfly2{position:fixed;left:0;top:0;z-index:40;pointer-events:none;transform-origin:0 0;color:var(--ink);white-space:nowrap;opacity:0;will-change:transform;margin:0;transition:none}
 mark.kfly2.on{opacity:1}
 mark.kfly2.kt{z-index:39;filter:blur(2px);transition:none}
 mark.kfly2.kt.on{opacity:inherit}
@@ -1488,24 +1487,25 @@ let kwOff=null,fxio=null;
 const kwMount=(w,dst)=>{if(kwOff){kwOff();kwOff=null}if(!w||!dst)return;
 const h1=document.querySelector(".head h1");if(!h1)return;
 h1.innerHTML=h1.innerHTML.replace(w,`<mark class="kw0">${w}</mark>`);const src=h1.querySelector(".kw0");if(!src)return;
-const slot=document.createElement("mark");slot.className="kw0 kslot2";slot.setAttribute("aria-hidden","true");slot.textContent=w;dst.append(slot);
+dst.classList.remove("fx","in");dst.style.transitionDelay="";const slot=document.createElement("mark");slot.className="kw0 kslot2";slot.setAttribute("aria-hidden","true");slot.textContent=w;dst.append(slot);
 if(RM){const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){slot.classList.add("got");src.classList.add("left")}}));io2.observe(dst);kwOff=()=>io2.disconnect();return}
 const mk=c=>{const e=document.createElement("mark");e.className="kw0 kfly2"+c;e.setAttribute("aria-hidden","true");e.textContent=w;document.body.append(e);return e};
 const tr=[mk(" kt"),mk(" kt"),mk(" kt")],fly=mk("");const all=[fly,...tr];
 let ratio=1;const fit=()=>{const cs=getComputedStyle(slot);all.forEach(e=>{e.style.fontSize=cs.fontSize;e.style.fontWeight=cs.fontWeight;e.style.fontFamily=cs.fontFamily;e.style.lineHeight=cs.lineHeight});ratio=parseFloat(getComputedStyle(src).fontSize)/parseFloat(cs.fontSize)||1};fit();
-let p=0,v=0,goal=0,raf=0,last=0;const Q=[0,0,0];
+let p=0,v=0,goal=0,raf=0,last=0,t0=0,p0=0,dur=1;const Q=[0,0,0];const ez=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const place=(el,t,R0,R1)=>{const x=R0.left+(R1.left-R0.left)*t,arc=Math.sin(Math.PI*Math.min(1,Math.max(0,t)))*Math.min(140,innerHeight*.16),y=R0.top+(R1.top-R0.top)*t-arc,sc=ratio+(1-ratio)*t,rot=Math.sin(Math.PI*Math.min(1,Math.max(0,t)))*-5;el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`};
 const frame=now=>{raf=0;if(!slot.isConnected){kwOff&&kwOff();kwOff=null;return}
 const dt=Math.min(.04,last?(now-last)/1000:.016)||.016;last=now;
-const R0=src.getBoundingClientRect(),R1=slot.getBoundingClientRect();goal=dst.getBoundingClientRect().top<=innerHeight*.7?1:0;
-const K=46,C=2*Math.sqrt(K)*.74;v+=((goal-p)*K-v*C)*dt;p+=v*dt;
+const R0=src.getBoundingClientRect(),R1=slot.getBoundingClientRect(),dt0=dst.getBoundingClientRect().top,g=dt0<=innerHeight*.62?1:dt0>innerHeight*.8?0:goal;
+if(g!==goal){goal=g;t0=now;p0=p;dur=Math.max(.35,1.15*Math.abs(goal-p0))}
+const pn=p0+(goal-p0)*ez(Math.min(1,(now-t0)/1000/dur));v=(pn-p)/dt;p=pn;
 let prev=p;Q.forEach((q,j)=>{const bt=1-Math.exp(-dt*(20-j*5));Q[j]=q+(prev-q)*bt;prev=Q[j]});
-const moving=Math.abs(goal-p)>.004||Math.abs(v)>.02;
+const moving=Math.abs(goal-p)>.0005;
 place(fly,p,R0,R1);fly.classList.toggle("on",moving);
 tr.forEach((e,j)=>{place(e,Q[j],R0,R1);e.style.opacity=moving?(Math.min(1,Math.abs(v)*1.6)*[.4,.24,.12][j]).toFixed(3):"0"});
 src.style.opacity=(1-.72*Math.min(1,Math.max(0,p*1.4))).toFixed(3);
 slot.classList.toggle("got",!moving&&goal===1);
-if(moving||Math.abs(Q[2]-p)>.002)raf=requestAnimationFrame(frame);else{last=0;p=goal;v=0}};
+if(moving||Math.abs(Q[2]-p)>.002)raf=requestAnimationFrame(frame);else{last=0;p=goal;v=0;tr.forEach(e=>e.style.opacity="0")}};
 const q=()=>{if(!raf)raf=requestAnimationFrame(frame)};const rz=()=>{fit();q()};
 addEventListener("scroll",q,{passive:true});addEventListener("resize",rz);q();
 kwOff=()=>{removeEventListener("scroll",q);removeEventListener("resize",rz);if(raf)cancelAnimationFrame(raf);all.forEach(e=>e.remove());src.style.opacity=""}};
