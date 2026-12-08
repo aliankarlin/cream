@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mộc · Học C++ từ gốc</title>
+<title>Cream · Học C++ từng dòng một</title>
 <meta name="claude:search" content="Website tự học C++ cho người mới, bằng tiếng Việt, đặc biệt cho người đã biết Python. Có trang chủ, lộ trình 10 bài, mỗi bài có hình minh họa, so sánh code Python với C++, chạy code từng dòng để thấy bộ nhớ thay đổi, lỗi hay gặp, trắc nghiệm và bài tập. Kèm khu luyện tập tính điểm và bảng tra cứu Python sang C++.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -353,7 +353,7 @@ input[type=range]{height:36px;cursor:pointer}
 .burger{display:block}.links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--bg);padding:10px 16px 16px;border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.12)}.links.open{display:flex;animation:rise .25s}.links a{min-height:46px}.pill{display:none}}
 @media(max-width:600px){pre{font-size:13px}.ln{padding-left:40px}.st b{width:40px;height:40px}.rail::before,.rail .fill{top:17px}table{font-size:13.5px}th,td{padding:7px 5px}.cmp,.err .two{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:minmax(0,1fr)}.morph{min-height:340px}.card.pyc{width:84%}.card.cpc{width:92%}.arrowB{left:auto;right:8%;top:38%;width:52px;height:52px}
 .stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0 3px 6.5em;display:block;position:relative}.stack td::before{content:attr(data-l);position:absolute;left:0;top:5px;width:6em;color:var(--mute);font-size:13px}.stack .grp td{display:block}.stack .grp td::before{content:none}}
-/* ===== Mộc: warm studio layer ===== */
+/* ===== warm studio layer ===== */
 @property --lx{syntax:"<length-percentage>";inherits:true;initial-value:78%}
 @property --ly{syntax:"<length-percentage>";inherits:true;initial-value:16%}
 .logo{background:linear-gradient(150deg,#d27742,#9c4221);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 12px rgba(156,66,33,.25)}
@@ -410,13 +410,54 @@ footer .bt small{color:#9c8a7a}
 @keyframes rip{to{transform:scale(30);opacity:0}}
 .sp{background:linear-gradient(90deg,#9c4221,#c4622d,#f2b66d)}
 .ctab{background:radial-gradient(80% 160% at 0% 0%,#d27742,transparent 65%),linear-gradient(120deg,#9c4221,#6f2e16)}
+/* ===== Cream: light cream studio layer ===== */
+:root{--bg:light-dark(#fffbf5,#15110e);--soft:light-dark(#f8f0e5,#1f1914);--card:light-dark(#ffffff,#1b1612);--line:light-dark(#efe4d6,#332a22);--blue:light-dark(#c4622d,#d27742);--lk:light-dark(#b0521f,#f0a878);--ed:#24201d;--edink:#efe6dc;--band:light-dark(#fbf3e8,#1c1612);--bink:light-dark(#2b211b,#fbf3ea);--bmute:light-dark(#6f5e51,#d9c9b8);--bline:light-dark(rgba(150,90,40,.16),rgba(255,235,215,.16));--bchip:light-dark(rgba(255,255,255,.8),rgba(255,255,255,.07));--bgrid:light-dark(rgba(150,90,40,.06),rgba(255,235,215,.04))}
+.logo{background:linear-gradient(150deg,#fffaf2,#f7e4cf);box-shadow:inset 0 0 0 1px #ecd6bd,0 4px 12px rgba(196,98,45,.16)}
+.logo svg{width:36px;height:36px}
+.logo .cc{transform-box:fill-box;transform-origin:center;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.brand:hover .logo .cc{transform:rotate(-25deg)}
+.hero,.head{background:radial-gradient(70% 90% at 88% 0%,light-dark(#fde2c8,#3a2518) 0%,transparent 60%),radial-gradient(60% 80% at 0% 100%,light-dark(#fcebd6,#2a1c14) 0%,transparent 60%),var(--band);color:var(--bink)}
+.hero::before{background-image:linear-gradient(var(--bgrid) 1px,transparent 1px),linear-gradient(90deg,var(--bgrid) 1px,transparent 1px)}
+.hero::after,.head::after{opacity:.07}
+.giant{color:var(--acc);opacity:.07}
+.hero p.lead,.facts,.head p,.crumb{color:var(--bmute)}
+.facts b,.crumb .now,.crumb a,.st,.st.on span{color:var(--bink)}
+.hero h1 .y{color:inherit;background:linear-gradient(transparent 62%,color-mix(in srgb,#f6c445 75%,transparent) 62%);border-radius:2px}
+.grad{background-image:linear-gradient(100deg,#c4622d 0%,#e8955f 40%,#b0521f 62%,#c4622d 100%)}
+.mtag{background:var(--bchip);color:var(--bink);border:1px solid var(--bline)}
+.card{box-shadow:0 24px 50px rgba(120,70,30,.18)}
+.btn.ol{color:var(--bink);border-color:var(--bline);background:var(--bchip)}
+.btn.ol:hover{background:var(--card)}
+.btn.hot{background:linear-gradient(145deg,#e08a5a,#c4622d)}
+.links a.on{background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--lk)}
+.crumb a{background:var(--bchip);border-color:var(--bline)}
+.crumb a:hover{background:var(--card);border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
+.chipsW span{background:var(--bchip);border:1px solid var(--bline)}
+.rarr{border-color:var(--bline);background:var(--bchip);color:var(--bink)}
+.rarr:hover{background:var(--card)}
+.rail::before{background:var(--bline)}
+.rail .fill{background:linear-gradient(90deg,#f2b66d,var(--acc))}
+.st b{background:var(--card);border:2px solid var(--bline);color:var(--bink)}
+.st span{color:var(--bmute)}
+.st.on b{color:#fff;border-color:var(--card)}
+.st.done b{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--lk);border-color:color-mix(in srgb,var(--acc) 40%,transparent)}
+.circ .tr{stroke:var(--bline);opacity:.5}
+.ctab{background:radial-gradient(70% 160% at 0% 0%,light-dark(#fbdcc2,#3a2518),transparent 65%),light-dark(#fdf1e4,#1c1612);color:var(--bink)}
+.ctab h2{color:var(--bink)}
+.ctab .btn.lt{background:linear-gradient(145deg,#e08a5a,#c4622d);color:#fff}
+footer{background:light-dark(#f7eee2,#120e0b);color:var(--bmute)}
+footer h4,footer .brand{color:var(--bink)}
+footer a{color:var(--bink)}
+footer a:hover{color:var(--lk)}
+footer .base{border-color:var(--bline);color:var(--bmute)}
+footer .bt small{color:var(--bmute)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <canvas id="fx"></canvas>
 <header class="nav" id="nav"><div class="wrap">
-<a class="brand" href="#trang-chu"><span class="logo" role="img" aria-label="Logo Mộc"><svg viewBox="0 0 36 36" aria-hidden="true"><g fill="none" stroke="#fbeee0" stroke-linecap="round"><circle class="r1" cx="18" cy="18" r="11" stroke-width="2" stroke-dasharray="50 7 8 4.1"/><circle class="r2" cx="18.6" cy="17.6" r="6.5" stroke-width="2" stroke-dasharray="33 7.8"/></g><circle cx="19" cy="17.4" r="2.2" fill="#f6c445"/></svg></span><span class="bt">Mộc<small>học C++ từ gốc</small></span></a>
+<a class="brand" href="#trang-chu"><span class="logo" role="img" aria-label="Logo Cream"><svg viewBox="0 0 36 36" aria-hidden="true"><path class="cc" d="M22.5 12.2A8 8 0 1 0 22.5 23.8" fill="none" stroke="#c4622d" stroke-width="3.2" stroke-linecap="round"/><path d="M25.6 18h4M27.6 16v4M30.6 13.4h3M32.1 11.9v3" stroke="#e08a5a" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="bt">Cream<small>học C++ từng dòng</small></span></a>
 <nav class="links" id="links" aria-label="Điều hướng chính"><a href="#trang-chu" data-r="home">Trang chủ</a><a href="#bai-hoc" data-r="learn">Bài học</a><a href="#luyen-tap" data-r="pz">Luyện tập</a><a href="#tra-cuu" data-r="cheat">Tra cứu Python → C++</a></nav>
 <span class="pill" id="pill"></span>
 <button class="burger" id="burger" aria-label="Mở menu" aria-expanded="false">☰</button>
@@ -426,7 +467,7 @@ footer .bt small{color:#9c8a7a}
 
 <footer class="band"><div class="wrap">
 <div class="cols">
-<div><a class="brand" href="#trang-chu"><span class="logo" role="img" aria-label="Logo Mộc"><svg viewBox="0 0 36 36" aria-hidden="true"><g fill="none" stroke="#fbeee0" stroke-linecap="round"><circle class="r1" cx="18" cy="18" r="11" stroke-width="2" stroke-dasharray="50 7 8 4.1"/><circle class="r2" cx="18.6" cy="17.6" r="6.5" stroke-width="2" stroke-dasharray="33 7.8"/></g><circle cx="19" cy="17.4" r="2.2" fill="#f6c445"/></svg></span><span class="bt">Mộc<small>học C++ từ gốc</small></span></a><p style="margin:0;max-width:40ch">Khóa tự học C++ miễn phí cho người mới, đặc biệt cho ai đã biết chút Python. Mọi ví dụ đều chạy được với g++.</p></div>
+<div><a class="brand" href="#trang-chu"><span class="logo" role="img" aria-label="Logo Cream"><svg viewBox="0 0 36 36" aria-hidden="true"><path class="cc" d="M22.5 12.2A8 8 0 1 0 22.5 23.8" fill="none" stroke="#c4622d" stroke-width="3.2" stroke-linecap="round"/><path d="M25.6 18h4M27.6 16v4M30.6 13.4h3M32.1 11.9v3" stroke="#e08a5a" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="bt">Cream<small>học C++ từng dòng</small></span></a><p style="margin:0;max-width:40ch">Khóa tự học C++ miễn phí cho người mới, đặc biệt cho ai đã biết chút Python. Mọi ví dụ đều chạy được với g++.</p></div>
 <div><h4>Học</h4><a href="#chuan-bi">Chuẩn bị công cụ</a><a href="#bai-hoc">Lộ trình 10 bài</a><a href="#luyen-tap">Luyện tập</a><a href="#tra-cuu">Tra cứu Python → C++</a></div>
 <div><h4>Tài nguyên ngoài</h4><a href="https://en.cppreference.com/w/cpp" target="_blank" rel="noopener">cppreference.com</a><a href="https://www.onlinegdb.com/online_c++_compiler" target="_blank" rel="noopener">OnlineGDB (chạy code online)</a><a href="https://oj.vnoi.info" target="_blank" rel="noopener">VNOJ (luyện bài)</a><a href="https://codeforces.com" target="_blank" rel="noopener">Codeforces</a></div>
 </div>
@@ -1088,7 +1129,7 @@ const nextL=()=>L.slice(1).find(l=>!done[l.id]);
 const fx=document.getElementById("fx"),cx=fx.getContext("2d");let parts=[],raf=0;
 const COL=["#c4622d","#f2b66d","#e8d5b5","#9c4221","#d9a441","#f6e7d4"];
 const AUR=`<div class="aur" aria-hidden="true"><i></i><i></i></div><div class="lamp" aria-hidden="true"></div>`;
-const CIRC=(()=>{const P=["M0 120H260L320 180H620L660 140H900L940 100H1200","M1200 70H980L920 130V250L860 310H700L660 270H520","M0 430H180L240 370H420L470 420H760L820 480H1200","M520 600V530L580 470H660","M1200 360H1040L990 410V600","M90 0V60L150 120","M0 260H90L140 310H330"],C=["#f2b66d","#e8d5b5","#d9773a","#f2b66d","#e8d5b5","#d9a441","#f2b66d"];return `<svg class="circ" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${P.map(d=>`<path class="tr" d="${d}"/>`).join("")}${P.map((d,i)=>`<path class="pl" d="${d}" style="color:${C[i]};animation-duration:${12+i*2.3}s;animation-delay:-${i*3.1}s"/>`).join("")}</svg>`})();
+const CIRC=(()=>{const P=["M0 120H260L320 180H620L660 140H900L940 100H1200","M1200 70H980L920 130V250L860 310H700L660 270H520","M0 430H180L240 370H420L470 420H760L820 480H1200","M520 600V530L580 470H660","M1200 360H1040L990 410V600","M90 0V60L150 120","M0 260H90L140 310H330"],C=["#f2b66d","#e0a070","#d9773a","#f2b66d","#e0a070","#d9a441","#f2b66d"];return `<svg class="circ" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${P.map(d=>`<path class="tr" d="${d}"/>`).join("")}${P.map((d,i)=>`<path class="pl" d="${d}" style="color:${C[i]};animation-duration:${12+i*2.3}s;animation-delay:-${i*3.1}s"/>`).join("")}</svg>`})();
 const tick=()=>{const dpr=devicePixelRatio||1;if(fx.width!==innerWidth*dpr||fx.height!==innerHeight*dpr){fx.width=innerWidth*dpr;fx.height=innerHeight*dpr}
 cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,innerWidth,innerHeight);
 parts=parts.filter(p=>p.t<p.life);for(const p of parts){p.t++;p.vy+=.18;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.globalAlpha=1-p.t/p.life;cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-4,-2.5,8,5);cx.restore()}
@@ -1302,7 +1343,7 @@ else if(pm){cur={r:"pz",i:-1};if(pm[1]&&L[+pm[1]])pz.sel=new Set([+pm[1]]);pzSta
 else if(li===0){cur={r:"learn",i:0};app.innerHTML=setupPg()}
 else if(li>0){cur={r:"learn",i:li};const l=L[li];app.innerHTML=lessonPg(li);mountStepper(l);if(l.wg)W[l.wg].init()}
 else{cur={r:"",i:-1};app.innerHTML=notFound()}
-document.title=li>0?`Bài ${li}: ${L[li].t} · Mộc`:"Mộc · Học C++ từ gốc";
+document.title=li>0?`Bài ${li}: ${L[li].t} · Cream`:"Cream · Học C++ từng dòng một";
 app.classList.remove("in");void app.offsetWidth;app.classList.add("in");chrome();scrollTo(0,0);fitRail();requestAnimationFrame(reveal)};
 
 burger.onclick=()=>{const o=links.classList.toggle("open");burger.setAttribute("aria-expanded",o)};
