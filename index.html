@@ -614,6 +614,10 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
 .cc>span{font-size:11.5px}.cgo .chip small{font-size:12px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #ct [hidden]{display:none!important}
+@media(max-width:600px){.pr{grid-template-columns:minmax(0,1fr);gap:6px}.pr i{transform:rotate(90deg);justify-self:start;margin-left:14px;line-height:1}.pr code{white-space:pre;overflow-x:auto}.hero .giant,.head .giant{display:none}}
+code.nw{white-space:nowrap}
+@media(max-width:600px){.cc code{white-space:pre;overflow-x:auto;display:block;scrollbar-width:none}}
+.pr .b{box-shadow:inset 0 0 0 1px var(--line)}
 </style>
 <script>
 /* Trình duyệt cũ (Chrome < 123, Safari < 17.5, Firefox < 120) không hiểu light-dark():
@@ -1560,7 +1564,7 @@ else if(li>0){cur={r:"learn",i:li};const l=L[li];app.innerHTML=lessonPg(li);moun
 else{cur={r:"",i:-1};app.innerHTML=notFound()}
 setHue(pm?11:li>=0?li:-1);fxMount(li>=0&&!pm||!!pm);kwMount(pm?"Luyện tập":li===0?"công cụ":li>0?KEYW[li]:"",pm?app.querySelector("#pz h3"):li===0?app.querySelector("article h3"):li>0?app.querySelector("#s-hinh h3"):null);
 document.title=li>0?`Bài ${li}: ${L[li].t} · Cream`:li===0?"Chuẩn bị công cụ · Cream":pm?"Luyện tập · Cream":h==="bai-hoc"?"Lộ trình 10 bài · Cream":h==="tra-cuu"?"Tra cứu Python → C++ · Cream":h==="trang-chu"?"Cream · Học C++ từng dòng một":"Không tìm thấy trang · Cream";
-app.classList.remove("in");void app.offsetWidth;app.classList.add("in");chrome();scrollTo(0,0);fitRail();requestAnimationFrame(reveal)};
+app.classList.remove("in");void app.offsetWidth;app.classList.add("in");chrome();scrollTo(0,0);fitRail();app.querySelectorAll("p code,li code,td code,small code,.fb code,.sub code").forEach(c=>{if(!c.closest("pre")&&c.textContent.length<=26)c.classList.add("nw")});requestAnimationFrame(reveal)};
 
 burger.onclick=()=>{const o=links.classList.toggle("open");burger.setAttribute("aria-expanded",o)};
 links.addEventListener("click",e=>{if(e.target.closest("a")){links.classList.remove("open");burger.setAttribute("aria-expanded","false")}});
