@@ -17,7 +17,7 @@ Mọi việc sửa `index.html` (cùng một file) nên làm tuần tự; [P] ch
 ## Phase 2: Foundational (chặn mọi user story)
 
 - [ ] T004 Bỏ số 10 ghi cứng trong `index.html`: `i===11` → `i===L.length`, chữ "10 bài", "/10", thanh chuyển bài, trang chủ, lộ trình đều tính từ `L.length-1` (R2, FR-022)
-- [ ] T005 Mở rộng `lessonPg` trong `index.html` đọc trường mới theo data-model.md: `Bài học.exs` (dựng từ `ex`/`sol` khi thiếu), `Bài học.ch` (gợi ý mở dần), `Bài học.ex2`, `Bài học.sig`, `Bài học.cx`, `Bài học.more_ext`, `Bài học.grp`; mục lục chỉ hiện mục có thật, theo thứ tự ở contracts/ui-routes.md (R3)
+- [ ] T005 Mở rộng `lessonPg` trong `index.html` đọc trường mới theo data-model.md: `Bài học.exs` (dựng từ `ex`/`sol` khi thiếu), `Bài học.ch` (gợi ý mở dần), `Bài học.ex2`, `Bài học.sig`, `Bài học.cx`, `Bài học.ext`, `Bài học.grp`; mục lục chỉ hiện mục có thật, theo thứ tự ở contracts/ui-routes.md (R3)
 - [ ] T006 Chấm kiểm tra trong `index.html` chạy được với số câu tùy ý (≥ 8) và có nút "Làm lại"; trộn đáp án giữ nguyên
 - [ ] T007 Trang Bài học trong `index.html` chia nhóm theo `Bài học.grp` (data-model.md); route `#luyen-tap-N` chấp nhận N tới `L.length-1` (contracts/ui-routes.md)
 - [ ] T008 Chạy `tools/check-code.js` và `tools/audit.js`: 10 bài cũ hiện như trước, 0 lỗi mới
@@ -63,16 +63,16 @@ Mọi việc sửa `index.html` (cùng một file) nên làm tuần tự; [P] ch
 - [ ] T028 [US3] Viết bài 14 "Đệ quy" trong `index.html`: phần tử `L[14]` (`id` bai-14, `grp` ctdl) đủ mọi trường bắt buộc theo data-model.md (Bài học), hình `f14` trong `FIG` (R6), ≥ 5 câu luyện tập trong `P`
 - [ ] T029 [US3] Viết bài 15 "map và set" trong `index.html`: phần tử `L[15]` (`id` bai-15, `grp` ctdl) đủ mọi trường bắt buộc theo data-model.md (Bài học), hình `f15` trong `FIG` (R6), ≥ 5 câu luyện tập trong `P`
 - [ ] T030 [US3] Chạy quickstart bước 1–2 cho bài đến 15; đưa lên `main`, xác nhận mã băm
-- [ ] T031 [US3] Viết bài 16 "Độ phức tạp và nền tảng phòng thi" trong `index.html`: phần tử `L[16]` (`id` bai-16, `grp` hsg) đủ mọi trường bắt buộc theo data-model.md (Bài học), `sig` ≥ 3, `cx`, `more_ext`, hình `f16` trong `FIG` (R6), ≥ 5 câu luyện tập trong `P`
-- [ ] T032 [US3] Viết bài 17 "Mảng cộng dồn và hiệu mảng" trong `index.html`: phần tử `L[17]` (`id` bai-17, `grp` hsg) đủ mọi trường bắt buộc theo data-model.md (Bài học), `sig` ≥ 3, `cx`, `more_ext`, hình `f17` trong `FIG` (R6), ≥ 5 câu luyện tập trong `P`
-- [ ] T033 [US3] Viết bài 18 "Chặt nhị phân" trong `index.html`: phần tử `L[18]` (`id` bai-18, `grp` hsg) đủ mọi trường bắt buộc theo data-model.md (Bài học), `sig` ≥ 3, `cx`, `more_ext`, hình `f18` trong `FIG` (R6), ≥ 5 câu luyện tập trong `P`
-- [ ] T034 [US3] Viết bài 19 "Hai con trỏ và cửa sổ trượt" trong `index.html`: phần tử `L[19]` (`id` bai-19, `grp` hsg) đủ mọi trường bắt buộc theo data-model.md (Bài học), `sig` ≥ 3, `cx`, `more_ext`, hình `f19` trong `FIG` (R6), ≥ 5 câu luyện tập trong `P`
+- [ ] T031 [US3] Viết bài 16 "Độ phức tạp và nền tảng phòng thi" trong `index.html`: phần tử `L[16]` (`id` bai-16, `grp` hsg) đủ mọi trường bắt buộc theo data-model.md (Bài học), `sig` ≥ 3, `cx`, `ext`, hình `f16` trong `FIG` (R6), ≥ 5 câu luyện tập trong `P`
+- [ ] T032 [US3] Viết bài 17 "Mảng cộng dồn và hiệu mảng" trong `index.html`: phần tử `L[17]` (`id` bai-17, `grp` hsg) đủ mọi trường bắt buộc theo data-model.md (Bài học), `sig` ≥ 3, `cx`, `ext`, hình `f17` trong `FIG` (R6), ≥ 5 câu luyện tập trong `P`
+- [ ] T033 [US3] Viết bài 18 "Chặt nhị phân" trong `index.html`: phần tử `L[18]` (`id` bai-18, `grp` hsg) đủ mọi trường bắt buộc theo data-model.md (Bài học), `sig` ≥ 3, `cx`, `ext`, hình `f18` trong `FIG` (R6), ≥ 5 câu luyện tập trong `P`
+- [ ] T034 [US3] Viết bài 19 "Hai con trỏ và cửa sổ trượt" trong `index.html`: phần tử `L[19]` (`id` bai-19, `grp` hsg) đủ mọi trường bắt buộc theo data-model.md (Bài học), `sig` ≥ 3, `cx`, `ext`, hình `f19` trong `FIG` (R6), ≥ 5 câu luyện tập trong `P`
 - [ ] T035 [US3] Chạy quickstart bước 1–2 cho bài đến 19; đưa lên `main`, xác nhận mã băm
-- [ ] T036 [US3] Viết bài 20 "Số học" trong `index.html`: phần tử `L[20]` (`id` bai-20, `grp` hsg) đủ mọi trường bắt buộc theo data-model.md (Bài học), `sig` ≥ 3, `cx`, `more_ext`, hình `f20` trong `FIG` (R6), ≥ 5 câu luyện tập trong `P`
-- [ ] T037 [US3] Viết bài 21 "Xâu nâng cao" trong `index.html`: phần tử `L[21]` (`id` bai-21, `grp` hsg) đủ mọi trường bắt buộc theo data-model.md (Bài học), `sig` ≥ 3, `cx`, `more_ext`, hình `f21` trong `FIG` (R6), ≥ 5 câu luyện tập trong `P`
-- [ ] T038 [US3] Viết bài 22 "Quy hoạch động cơ bản" trong `index.html`: phần tử `L[22]` (`id` bai-22, `grp` hsg) đủ mọi trường bắt buộc theo data-model.md (Bài học), `sig` ≥ 3, `cx`, `more_ext`, hình `f22` trong `FIG` (R6), ≥ 5 câu luyện tập trong `P`
-- [ ] T039 [US3] Viết bài 23 "Tham lam" trong `index.html`: phần tử `L[23]` (`id` bai-23, `grp` hsg) đủ mọi trường bắt buộc theo data-model.md (Bài học), `sig` ≥ 3, `cx`, `more_ext`, hình `f23` trong `FIG` (R6), ≥ 5 câu luyện tập trong `P`
-- [ ] T040 [US3] Viết bài 24 "DFS và BFS" trong `index.html`: phần tử `L[24]` (`id` bai-24, `grp` hsg) đủ mọi trường bắt buộc theo data-model.md (Bài học), `sig` ≥ 3, `cx`, `more_ext`, hình `f24` trong `FIG` (R6), ≥ 5 câu luyện tập trong `P`
+- [ ] T036 [US3] Viết bài 20 "Số học" trong `index.html`: phần tử `L[20]` (`id` bai-20, `grp` hsg) đủ mọi trường bắt buộc theo data-model.md (Bài học), `sig` ≥ 3, `cx`, `ext`, hình `f20` trong `FIG` (R6), ≥ 5 câu luyện tập trong `P`
+- [ ] T037 [US3] Viết bài 21 "Xâu nâng cao" trong `index.html`: phần tử `L[21]` (`id` bai-21, `grp` hsg) đủ mọi trường bắt buộc theo data-model.md (Bài học), `sig` ≥ 3, `cx`, `ext`, hình `f21` trong `FIG` (R6), ≥ 5 câu luyện tập trong `P`
+- [ ] T038 [US3] Viết bài 22 "Quy hoạch động cơ bản" trong `index.html`: phần tử `L[22]` (`id` bai-22, `grp` hsg) đủ mọi trường bắt buộc theo data-model.md (Bài học), `sig` ≥ 3, `cx`, `ext`, hình `f22` trong `FIG` (R6), ≥ 5 câu luyện tập trong `P`
+- [ ] T039 [US3] Viết bài 23 "Tham lam" trong `index.html`: phần tử `L[23]` (`id` bai-23, `grp` hsg) đủ mọi trường bắt buộc theo data-model.md (Bài học), `sig` ≥ 3, `cx`, `ext`, hình `f23` trong `FIG` (R6), ≥ 5 câu luyện tập trong `P`
+- [ ] T040 [US3] Viết bài 24 "DFS và BFS" trong `index.html`: phần tử `L[24]` (`id` bai-24, `grp` hsg) đủ mọi trường bắt buộc theo data-model.md (Bài học), `sig` ≥ 3, `cx`, `ext`, hình `f24` trong `FIG` (R6), ≥ 5 câu luyện tập trong `P`
 - [ ] T041 [US3] Chạy quickstart bước 1–2 cho bài đến 24; đưa lên `main`, xác nhận mã băm
 - [ ] T042 [US3] Thêm nhóm tra cứu "Cấu trúc dữ liệu" và "Thi HSG" vào `CHEAT` trong `index.html` (data-model.md, Mục tra cứu; FR-023)
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cream · Học C++ từng dòng một</title>
-<meta name="claude:search" content="Website tự học C++ cho người mới, bằng tiếng Việt, đặc biệt cho người đã biết Python. Có trang chủ, lộ trình 10 bài, mỗi bài có hình minh họa, so sánh code Python với C++, chạy code từng dòng để thấy bộ nhớ thay đổi, lỗi hay gặp, trắc nghiệm và bài tập. Kèm khu luyện tập tính điểm và bảng tra cứu Python sang C++.">
+<meta name="claude:search" content="Website tự học C++ cho người mới, bằng tiếng Việt, đặc biệt cho người đã biết Python. Có trang chủ, lộ trình từ cơ bản đến thi học sinh giỏi, mỗi bài có hình minh họa, so sánh code Python với C++, chạy code từng dòng để thấy bộ nhớ thay đổi, lỗi hay gặp, trắc nghiệm và bài tập. Kèm khu luyện tập tính điểm và bảng tra cứu Python sang C++.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -94,6 +94,7 @@ p code,li code,td code,.say code,.dif code,.faq code{background:var(--soft);padd
 .pr .b{background:var(--ed);color:var(--edink)}
 .pr i{font-style:normal;text-align:center;color:var(--acc);font-weight:800}
 .pr small{grid-column:1/-1;color:var(--mute);font-size:14px}
+.lgh{margin:30px 0 0;font-size:20px}.lgh span{font:600 13px/1 "JetBrains Mono",monospace;color:var(--mute);margin-left:6px}.lgh:first-child{margin-top:8px}
 .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px;margin-top:20px}
 .lcard{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;position:relative;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
 .lcard:hover{transform:translateY(-4px);border-color:var(--blue);box-shadow:0 12px 26px color-mix(in srgb,var(--blue) 16%,transparent)}
@@ -301,6 +302,9 @@ input[type=text]:focus,input[type=search]:focus{outline:3px solid color-mix(in s
 .fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
 .ex{background:var(--soft);border-radius:14px;padding:18px 20px}
 .ex>p{margin:0 0 10px}
+.exs{display:grid;gap:12px}.exn{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px;margin-right:10px;vertical-align:1px}.ex details+details{margin-top:4px}.ex details>p{margin:6px 0 4px}.ex.ch{border:1.5px dashed var(--line)}
+.qsum{display:flex;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap}.qsum span{font-weight:700}
+.ex2{margin:10px 0 18px}
 .ex summary{cursor:pointer;font-weight:700;color:var(--lk);min-height:32px}
 details .win{margin-top:10px}
 .nav2{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:36px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
@@ -650,7 +654,7 @@ return fix})();
 <footer class="band"><div class="wrap">
 <div class="cols">
 <div><a class="brand" href="#trang-chu"><span class="logo" role="img" aria-label="Logo Cream"><svg viewBox="0 0 36 36" aria-hidden="true"><path class="cc" d="M22.5 12.2A8 8 0 1 0 22.5 23.8" fill="none" stroke="var(--bg)" stroke-width="3.2" stroke-linecap="round"/><path d="M25.6 18h4M27.6 16v4M30.6 13.4h3M32.1 11.9v3" stroke="var(--bg)" stroke-opacity=".7" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="bt">Cream<small>học C++ từng dòng</small></span></a><p style="margin:0;max-width:40ch">Khóa tự học C++ miễn phí cho người mới, đặc biệt cho ai đã biết chút Python. Mọi ví dụ đều chạy được với g++.</p></div>
-<div><h4>Học</h4><a href="#chuan-bi">Chuẩn bị công cụ</a><a href="#bai-hoc">Lộ trình 10 bài</a><a href="#luyen-tap">Luyện tập</a><a href="#tra-cuu">Tra cứu Python → C++</a></div>
+<div><h4>Học</h4><a href="#chuan-bi">Chuẩn bị công cụ</a><a href="#bai-hoc">Lộ trình bài học</a><a href="#luyen-tap">Luyện tập</a><a href="#tra-cuu">Tra cứu Python → C++</a></div>
 <div><h4>Tài nguyên ngoài</h4><a href="https://en.cppreference.com/w/cpp" target="_blank" rel="noopener">cppreference.com</a><a href="https://www.onlinegdb.com/online_c++_compiler" target="_blank" rel="noopener">OnlineGDB (chạy code online)</a><a href="https://oj.vnoi.info" target="_blank" rel="noopener">VNOJ (luyện bài)</a><a href="https://codeforces.com" target="_blank" rel="noopener">Codeforces</a></div>
 </div>
 <div class="base">Tiến độ học và điểm luyện tập được lưu ngay trên trình duyệt bạn đang dùng, không gửi đi đâu.</div>
@@ -1305,6 +1309,8 @@ const outHtml=s=>esc(s).replace(/\[\[(.*?)\]\]/g,'<span class="inp">$1</span>');
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let done=store.get("cpp-done",{}),best=store.get("cpp-best",0);
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const NL=()=>L.length-1;
+const qSum=()=>{const qs=[...document.querySelectorAll(".quiz .q")],el=document.getElementById("qScore");if(!el)return;const ok=qs.filter(q=>q.dataset.ok);el.textContent=ok.length?`Đúng ngay lần đầu ${ok.filter(q=>!q.dataset.miss).length}/${qs.length} câu`+(ok.length<qs.length?` · còn ${qs.length-ok.length} câu`:""):""};
 const nDone=()=>L.slice(1).filter(l=>done[l.id]).length;
 const nextL=()=>L.slice(1).find(l=>!done[l.id]);
 
@@ -1367,7 +1373,9 @@ q("sNext").onclick=()=>{stop();go(1)};q("sPrev").onclick=()=>{stop();go(-1)};q("
 q("sPlay").onclick=()=>{if(timer){stop();return}if(i===S.length-1)i=-1;{const b=q("sPlay");b.innerHTML='<i aria-hidden="true">❚❚</i><span class="lb"> Dừng</span>';b.setAttribute("aria-label","Dừng")}go(1);timer=setInterval(()=>go(1),1500)};
 draw();stp={go,stop}};
 
-const lcards=()=>`<div class="lgrid">${L.map((l,i)=>`<a class="lcard tilt rv ${done[l.id]?"done":""}" style="${hs(i)}" href="#${l.id}"><span class="no">${i?String(i).padStart(2,"0"):"▶"}</span><h4>${l.t}</h4><p>${l.desc}</p><span class="ft"><span>${i?"Bài "+i:"Bắt đầu"}</span><span>${l.min} phút</span></span></a>`).join("")}</div>`;
+const GRP=[["nen","Nền tảng"],["ctdl","Cấu trúc dữ liệu"],["hsg","Thuật toán thi học sinh giỏi"]];
+const lcard=(l,i)=>`<a class="lcard tilt rv ${done[l.id]?"done":""}" style="${hs(i)}" href="#${l.id}"><span class="no">${i?String(i).padStart(2,"0"):"▶"}</span><h4>${l.t}</h4><p>${l.desc}</p><span class="ft"><span>${i?"Bài "+i:"Bắt đầu"}</span><span>${l.min} phút</span></span></a>`;
+const lcards=()=>{const gs=GRP.map(([k,n])=>[n,L.map((l,i)=>[l,i]).filter(([l])=>(l.grp||"nen")===k)]).filter(g=>g[1].length);return gs.map(([n,ls])=>`${gs.length>1?`<h3 class="lgh">${n} <span>Bài ${ls.find(x=>x[1])[1]}–${ls[ls.length-1][1]}</span></h3>`:""}<div class="lgrid">${ls.map(([l,i])=>lcard(l,i)).join("")}</div>`).join("")};
 const IC={fast:`<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="30" r="22" fill="none" stroke="var(--line)" stroke-width="6"/><path d="M8 34A22 22 0 0 1 44 16" fill="none" stroke="var(--acc)" stroke-width="6" stroke-linecap="round"/><path d="M28 30L42 18" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" class="glow"/><circle cx="28" cy="30" r="4" fill="var(--ink)"/></svg>`,
 cup:`<svg viewBox="0 0 56 56" aria-hidden="true"><path d="M16 8h24v14a12 12 0 0 1-24 0z" fill="var(--py)"/><path d="M16 12H8a8 8 0 0 0 8 10M40 12h8a8 8 0 0 1-8 10" fill="none" stroke="var(--pyline)" stroke-width="3"/><rect x="25" y="33" width="6" height="9" fill="var(--pyline)"/><rect x="17" y="42" width="22" height="6" rx="2" fill="var(--blue)"/></svg>`,
 chip:`<svg viewBox="0 0 56 56" aria-hidden="true"><rect x="14" y="14" width="28" height="28" rx="5" fill="var(--blue)"/><rect x="21" y="21" width="14" height="14" rx="2" fill="var(--py)" class="glow"/>${[18,28,38].map(v=>`<path d="M${v} 6v8M${v} 42v8M6 ${v}h8M42 ${v}h8" stroke="var(--mute)" stroke-width="3"/>`).join("")}</svg>`};
@@ -1401,7 +1409,7 @@ const home=()=>{const nx=nextL(),n=nDone();return `
 <section class="band pyband"><div class="wrap"><span class="num">Từ Python sang C++</span><h2>Bạn đã đi được nửa đường rồi</h2><p class="sub" style="max-width:62ch">Tư duy lập trình (biến, điều kiện, vòng lặp, hàm) giống nhau. Phần khác chủ yếu là cách viết. Đây là những cặp bạn sẽ gặp nhiều nhất:</p>
 <div class="pairs">${[["print(x)","cout << x;","In ra màn hình"],["n = int(input())","cin >> n;","cin tự chuyển kiểu"],["x = 5","int x = 5;","Phải ghi kiểu"],["elif","else if","Và điều kiện nằm trong ( )"],["for i in range(n):","for (int i = 0; i < n; i++)","Mẫu lặp dùng nhiều nhất"],["a.append(x)","a.push_back(x);","list ↔ vector"]].map(p=>`<div class="pr rv"><code class="a">${esc(p[0])}</code><i>→</i><code class="b">${esc(p[1])}</code><small>${p[2]}</small></div>`).join("")}</div>
 <p style="margin-top:18px"><a class="btn" href="#tra-cuu">Xem bảng tra cứu đầy đủ →</a></p></div></section>
-<section class="band"><div class="wrap"><span class="num">Lộ trình</span><h2>10 bài, từ Hello World đến con trỏ</h2><p class="sub">Mỗi bài khoảng 15–30 phút. Học theo thứ tự, bài sau dùng kiến thức bài trước.</p>${lcards()}</div></section>
+<section class="band"><div class="wrap"><span class="num">Lộ trình</span><h2>${NL()} bài, từ Hello World đến thuật toán thi học sinh giỏi</h2><p class="sub">Mỗi bài khoảng 15–50 phút. Học theo thứ tự, bài sau dùng kiến thức bài trước.</p>${lcards()}</div></section>
 <section class="band" style="background:var(--soft)"><div class="wrap"><span class="num">Mỗi bài học có gì</span><h2>Đọc, nhìn, chạy thử, rồi tự làm</h2>
 <div class="how">
 <div class="hw rv"><div class="mock"><svg viewBox="0 0 120 70" style="height:70px;width:100%"><rect x="4" y="22" width="30" height="26" rx="5" fill="var(--blue)"/><rect x="46" y="22" width="30" height="26" rx="5" fill="var(--py)"/><rect x="88" y="22" width="28" height="26" rx="5" fill="var(--acc)"/><path d="M35 35H44M77 35H86" stroke="var(--mute)" stroke-width="2.5" class="flow" style="stroke-dasharray:4 3;animation:flow 1s linear infinite"/></svg></div><h4>Hình minh họa</h4><p>Mỗi khái niệm có một sơ đồ vẽ riêng, kèm giải thích bằng ví dụ đời thường.</p></div>
@@ -1425,7 +1433,7 @@ if(RM){cp.innerHTML=hl(b);timers.push(setTimeout(run,4000));return}let n=0;cp.in
 const step=()=>{if(!document.body.contains(cp))return;n++;cp.innerHTML=hl(b.slice(0,n))+'<span class="cur"></span>';if(n<b.length)timers.push(setTimeout(step,35+Math.random()*45));else timers.push(setTimeout(run,2600))};timers.push(setTimeout(step,700))};run()};
 
 const head=(crumb,title,sub,extra="")=>`<section class="band head">${AUR}<div class="giant" aria-hidden="true">C++</div><div class="wrap"><nav class="crumb" aria-label="Đường dẫn">${crumb.split(" / ").map((c,i,a)=>i===a.length-1?`<span class="now" aria-current="page">${c}</span>`:c).join('<span class="sep" aria-hidden="true">›</span>')}</nav><h1>${title}</h1><p>${sub}</p>${extra}</div></section>`;
-const railHtml=cur=>{const st=[...L.map(l=>[l.t,done[l.id]]),["Luyện tập",best>=80]];return `<div class="routeW"><button class="rarr l" aria-label="Xem các bài trước">‹</button><div class="route"><div class="rail"><div class="fill" style="width:calc((100% - 48px) * ${Math.max(0,cur)/11})"></div>${st.map((s,i)=>`<button class="st ${s[1]?"done":""} ${i===cur?"on":""}" style="${hs(i)}" data-i="${i}" aria-label="${i&&i<11?"Bài "+i+": ":""}${s[0]}"><b>${i===0?"▶":i===11?"★":s[1]?"✓":i}</b><span>${s[0]}</span></button>`).join("")}</div></div><button class="rarr r" aria-label="Xem các bài sau">›</button></div>`};
+const railHtml=cur=>{const st=[...L.map(l=>[l.t,done[l.id]]),["Luyện tập",best>=80]];return `<div class="routeW"><button class="rarr l" aria-label="Xem các bài trước">‹</button><div class="route"><div class="rail"><div class="fill" style="width:calc((100% - 48px) * ${Math.max(0,cur)/L.length})"></div>${st.map((s,i)=>`<button class="st ${s[1]?"done":""} ${i===cur?"on":""}" style="${hs(i)}" data-i="${i}" aria-label="${i&&i<L.length?"Bài "+i+": ":""}${s[0]}"><b>${i===0?"▶":i===L.length?"★":s[1]?"✓":i}</b><span>${s[0]}</span></button>`).join("")}</div></div><button class="rarr r" aria-label="Xem các bài sau">›</button></div>`};
 const fitRail=()=>document.querySelectorAll(".routeW").forEach(w=>{const r=w.querySelector(".route"),on=r.querySelector(".st.on");
 const upd=()=>{w.classList.toggle("fl",r.scrollLeft>4);w.classList.toggle("fr",r.scrollLeft+r.clientWidth<r.scrollWidth-4)};
 if(on){r.style.scrollBehavior="auto";r.scrollLeft=on.offsetLeft-r.clientWidth/2+on.offsetWidth/2;r.style.scrollBehavior=""}
@@ -1433,7 +1441,7 @@ upd();r.onscroll=upd;w.querySelector(".l").onclick=()=>r.scrollBy({left:-r.clien
 let railW=innerWidth;addEventListener("resize",()=>{if(innerWidth===railW)return;railW=innerWidth;fitRail()});
 const sideHtml=cur=>`<nav class="side" aria-label="Danh sách bài học"><h4>Bài học</h4>${L.map((l,i)=>`<a href="#${l.id}" style="${hs(i)}" class="${i===cur?"on":""} ${done[l.id]?"done":""}"><i>${done[l.id]?"✓":i||"•"}</i>${l.t}</a>`).join("")}<a href="#luyen-tap"><i>★</i>Luyện tập</a><a href="#tra-cuu"><i>⇄</i>Tra cứu</a><button class="reset" id="reset">Xóa tiến độ</button></nav>`;
 
-const learn=()=>head(`<a href="#trang-chu">Trang chủ</a> / Bài học`,"Lộ trình 10 bài",`Bạn đã học xong ${nDone()}/10 bài. Bấm vào một bài để bắt đầu, hoặc đi theo đường ray bên dưới.`,railHtml(-1))+`<section class="band"><div class="wrap">${lcards()}<div class="cta" style="margin-top:24px"><a class="btn hot" href="#luyen-tap">Luyện tập tổng hợp</a><a class="btn ghost" href="#tra-cuu">Bảng tra cứu Python → C++</a></div>${nDone()||best?`<button class="reset" id="reset" style="margin:18px 0 0">Xóa tiến độ học và điểm luyện tập</button>`:""}</div></section>`;
+const learn=()=>head(`<a href="#trang-chu">Trang chủ</a> / Bài học`,`Lộ trình ${NL()} bài`,`Bạn đã học xong ${nDone()}/${NL()} bài. Bấm vào một bài để bắt đầu, hoặc đi theo đường ray bên dưới.`,railHtml(-1))+`<section class="band"><div class="wrap">${lcards()}<div class="cta" style="margin-top:24px"><a class="btn hot" href="#luyen-tap">Luyện tập tổng hợp</a><a class="btn ghost" href="#tra-cuu">Bảng tra cứu Python → C++</a></div>${nDone()||best?`<button class="reset" id="reset" style="margin:18px 0 0">Xóa tiến độ học và điểm luyện tập</button>`:""}</div></section>`;
 
 const setupPg=()=>head(`<a href="#trang-chu">Trang chủ</a> / <a href="#bai-hoc">Bài học</a> / Chuẩn bị`,"Chuẩn bị công cụ","Để chạy code C++ cần một trình biên dịch: nó dịch file .cpp thành chương trình máy tính chạy được. Python cài xong là chạy được; C++ cần thêm bước này.",`<div class="chipsW"><span>10 phút</span><span>Không cần kiến thức trước</span></div>`+railHtml(0))+`<section class="band"><div class="wrap main">${sideHtml(0)}<article>
 <h3 style="margin-top:0">Chọn một trong ba cách</h3>
@@ -1448,22 +1456,27 @@ const setupPg=()=>head(`<a href="#trang-chu">Trang chủ</a> / <a href="#bai-hoc
 <ul class="keys"><li><b>Hình minh họa:</b> đọc sơ đồ trước, rồi mới đọc code.</li><li><b>So với Python:</b> nếu đã biết Python, xem chỗ nào khác là học nhanh gấp đôi.</li><li><b>Chạy từng dòng:</b> bấm Bước tiếp (hoặc phím →) để xem bộ nhớ thay đổi.</li><li><b>Lỗi hay gặp:</b> đọc trước để khỏi mất công tìm lỗi sau này.</li></ul>
 <div class="nav2"><a class="btn ghost" href="#bai-hoc">← Lộ trình</a><a class="btn hot" href="#bai-1">Vào bài 1 →</a></div></article></div></section>`;
 
-const lessonPg=i=>{const l=L[i];return head(`<a href="#trang-chu">Trang chủ</a> / <a href="#bai-hoc">Bài học</a> / Bài ${i}`,l.t,l.intro,`<div class="chipsW"><span>Bài ${i}/10</span><span>${l.min} phút</span><span>${l.steps.length} bước chạy thử</span><span>${l.qz.length} câu hỏi</span></div>`+railHtml(i))+`<section class="band"><div class="wrap main">${sideHtml(i)}<article>
-<div class="toc">${[["s-hinh","Hình dung"],["s-py","So với Python"],["s-chay","Chạy từng dòng"],["s-vd","Ví dụ"],["s-loi","Lỗi hay gặp"],["s-kt","Kiểm tra"],["s-bt","Bài tập"]].map(s=>`<button data-go="${s[0]}">${s[1]}</button>`).join("")}</div>
+const lessonPg=i=>{const l=L[i];return head(`<a href="#trang-chu">Trang chủ</a> / <a href="#bai-hoc">Bài học</a> / Bài ${i}`,l.t,l.intro,`<div class="chipsW"><span>Bài ${i}/${NL()}</span><span>${l.min} phút</span><span>${l.steps.length} bước chạy thử</span><span>${l.qz.length} câu hỏi</span></div>`+railHtml(i))+`<section class="band"><div class="wrap main">${sideHtml(i)}<article>
+<div class="toc">${[["s-hinh","Hình dung"],l.sig&&["s-nhan","Khi nào nhận ra"],["s-py","So với Python"],["s-chay","Chạy từng dòng"],["s-vd","Ví dụ"],l.cx&&["s-dpt","Độ phức tạp"],["s-loi","Lỗi hay gặp"],["s-kt","Kiểm tra"],["s-bt","Bài tập"],l.ch&&["s-tt","Thử thách"]].filter(Boolean).map(s=>`<button data-go="${s[0]}">${s[1]}</button>`).join("")}</div>
 <section id="s-hinh"><h3 style="margin-top:8px">Hình dung</h3><div class="explain"><div>${l.more.map(p=>`<p>${p}</p>`).join("")}</div><figure class="figbox rv">${FIG[l.fig]()}</figure></div></section>
+${l.sig?`<section id="s-nhan"><h3>Khi nào nhận ra</h3><p class="sub">Đọc đề thấy những dấu hiệu này thì nghĩ ngay tới bài hôm nay.</p><ul class="keys sig">${l.sig.map(k=>`<li>${k}</li>`).join("")}</ul></section>`:""}
 <section id="s-py"><h3>Nếu bạn đã biết Python</h3><div class="cmp rv">${win("python.py",l.py,1,0,"py")}${win("cpp.cpp",l.cpp,1)}</div><ul class="dif">${l.dif.map(d=>`<li>${d}</li>`).join("")}</ul></section>
 <section id="s-chay"><h3>Chạy thử từng dòng</h3><p class="sub">Bấm <b>Bước tiếp</b> hoặc phím → để chạy một dòng. Theo dõi khung Bộ nhớ và Màn hình.</p>
 <div class="ctl"><button class="btn ghost" id="sFirst" aria-label="Từ đầu"><i aria-hidden="true">↺</i><span class="lb"> Từ đầu</span></button><button class="btn ghost" id="sPrev" aria-label="Lùi"><i aria-hidden="true">←</i><span class="lb"> Lùi</span></button><button class="btn ghost" id="sPlay" aria-label="Tự chạy"><i aria-hidden="true">▶</i><span class="lb"> Tự chạy</span></button><button class="btn hot" id="sNext">Bước tiếp →</button><div class="grow"><span id="sCnt"></span><div class="sbar"><i id="sFill"></i></div></div></div>
 <div class="stp">${win("main.cpp",l.code,1,`<pre class="code" id="codeBox">${l.code.split("\n").map((ln,j)=>`<span class="ln" data-n="${j+1}">${hl(ln)||" "}</span>`).join("")}</pre>`)}
 <div class="rt"><div class="say" id="say"></div><div class="panel"><div class="ph">Bộ nhớ</div><div class="mem" id="mem"></div></div>${win("Màn hình","",0,'<pre class="con" id="con"></pre>')}</div></div></section>
 <section id="s-vd"><h3>Ví dụ đời thường</h3><div class="ana rv ${l.wg?"":"solo"}"><p>${l.ana}</p>${l.wg?W[l.wg].h:""}</div>
+${l.ex2?`<h3>Thêm một ví dụ</h3><p>${l.ex2.t}</p><div class="cmp ex2 rv">${win("vidu.cpp",l.ex2.code,1)}${win("Màn hình","",0,`<pre class="con">${outHtml(l.ex2.out)}</pre>`)}</div>`:""}
 <h3>Cần nhớ</h3><ul class="keys">${l.keys.map(k=>`<li>${k}</li>`).join("")}</ul>
 ${l.table?`<div class="tbl" style="margin-top:14px"><table class="stack"><thead><tr><th>Kiểu</th><th>Dùng cho</th><th>Phạm vi</th><th>Ví dụ</th></tr></thead><tbody>${l.table.map(r=>`<tr><td data-l="Kiểu"><code>${r[0]}</code></td><td data-l="Dùng cho">${r[1]}</td><td data-l="Phạm vi">${r[2]}</td><td data-l="Ví dụ"><code>${esc(r[3])}</code></td></tr>`).join("")}</tbody></table></div>`:""}</section>
+${l.cx?`<section id="s-dpt"><h3>Độ phức tạp</h3><div class="ex"><p>${l.cx}</p></div></section>`:""}
 <section id="s-loi"><h3>Lỗi hay gặp</h3><div class="errs">${l.err.map(e=>`<div class="err rv"><div class="two"><div><div class="lb x">✗ Sai</div><pre class="x"><code>${hl(e[0])}</code></pre></div><div><div class="lb v">✓ Đúng</div><pre class="v"><code>${hl(e[1])}</code></pre></div></div><p>${esc(e[2])}</p></div>`).join("")}</div></section>
-<section id="s-kt"><h3>Kiểm tra nhanh</h3><div class="quiz">${l.qz.map((q,j)=>`<div class="q" data-a="${q[2]}" data-w="${esc(q[3])}"><p>${j+1}. ${esc(q[0])}</p><div class="opts">${shuffle(q[1].map((o,k)=>[o,k])).map(([o,k])=>`<button data-k="${k}">${esc(o)}</button>`).join("")}</div><div class="fb"></div></div>`).join("")}</div></section>
-<section id="s-bt"><h3>Bài tập tự làm</h3><div class="ex"><p>${esc(l.ex)}</p><details><summary>Xem lời giải gợi ý</summary>${win("loigiai.cpp",l.sol,1)}</details></div>
-<div class="mark"><button class="btn ${done[l.id]?"ghost":""}" id="markBtn">${done[l.id]?"✓ Đã học xong bài này":"Đánh dấu đã học xong"}</button><a class="btn ghost" href="#luyen-tap-${i}">Luyện tập bài này</a></div></section>
-<div class="nav2"><a class="btn ghost" href="#${L[i-1].id}">← ${i>1?"Bài "+(i-1):"Chuẩn bị"}</a>${i<10?`<a class="btn hot" href="#${L[i+1].id}">Bài ${i+1}: ${L[i+1].t} →</a>`:`<a class="btn hot" href="#luyen-tap">Sang luyện tập →</a>`}</div>
+<section id="s-kt"><h3>Kiểm tra nhanh</h3><p class="sub">${l.qz.length} câu. Chọn sai thì chọn lại tới khi đúng, lời giải thích hiện ra khi bạn chọn đúng.</p><div class="quiz">${l.qz.map((q,j)=>`<div class="q" data-a="${q[2]}" data-w="${esc(q[3])}"><p>${j+1}. ${esc(q[0])}</p><div class="opts">${shuffle(q[1].map((o,k)=>[o,k])).map(([o,k])=>`<button data-k="${k}">${esc(o)}</button>`).join("")}</div><div class="fb"></div></div>`).join("")}</div><div class="qsum"><span id="qScore"></span><button class="btn ghost" id="qRedo">Làm lại</button></div></section>
+<section id="s-bt"><h3>Bài tập tự làm</h3><p class="sub">Tự viết, chạy thử, rồi mới mở lời giải. Bài sau khó hơn bài trước.</p><div class="exs">${(l.exs||[{t:l.ex,sol:l.sol}]).map((e,j)=>`<div class="ex"><p><b class="exn">${j+1}</b>${e.t}</p>${e.w?`<details><summary>Gợi ý</summary><p>${e.w}</p></details>`:""}<details><summary>Xem lời giải gợi ý</summary>${win("bai"+(j+1)+".cpp",e.sol,1)}</details></div>`).join("")}</div></section>
+${l.ch?`<section id="s-tt"><h3>Thử thách</h3><div class="ex ch"><p>${l.ch.t}</p>${l.ch.hints.map((h,j)=>`<details><summary>Gợi ý ${j+1}</summary><p>${h}</p></details>`).join("")}<details><summary>Xem lời giải</summary>${win("thuthach.cpp",l.ch.sol,1)}${l.ch.w?`<p style="margin-top:10px">${l.ch.w}</p>`:""}</details></div></section>`:""}
+${l.ext?`<section id="s-them"><h3>Luyện thêm ở trang ngoài</h3><p class="sub">Tìm đúng tên bài trên trang đó để làm. Cream không chép đề.</p><ul class="keys">${l.ext.map(e=>`<li><b>${e[0]}</b> · ${e[1]}</li>`).join("")}</ul></section>`:""}
+<section><div class="mark"><button class="btn ${done[l.id]?"ghost":""}" id="markBtn">${done[l.id]?"✓ Đã học xong bài này":"Đánh dấu đã học xong"}</button><a class="btn ghost" href="#luyen-tap-${i}">Luyện tập bài này</a></div></section>
+<div class="nav2"><a class="btn ghost" href="#${L[i-1].id}">← ${i>1?"Bài "+(i-1):"Chuẩn bị"}</a>${i<NL()?`<a class="btn hot" href="#${L[i+1].id}">Bài ${i+1}: ${L[i+1].t} →</a>`:`<a class="btn hot" href="#luyen-tap">Sang luyện tập →</a>`}</div>
 </article></div></section>`};
 
 const CGR=()=>CHEAT.reduce((a,r)=>{if(r.length===1)a.push({n:r[0],r:[]});else a[a.length-1].r.push(r);return a},[]);
@@ -1488,7 +1501,7 @@ let pz={sel:new Set(L.slice(1).map((_,i)=>i+1)),n:10,qs:[],i:0,score:0,streak:0,
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const practicePg=()=>head(`<a href="#trang-chu">Trang chủ</a> / Luyện tập`,"Luyện tập","Câu hỏi trộn ngẫu nhiên: đoán kết quả của code, chọn đáp án, điền vào chỗ trống. Trả lời đúng liên tiếp để tăng chuỗi.",railHtml(11))+`<section class="band"><div class="wrap" id="pz"></div></section>`;
 const pzSetup=()=>{const n=P.filter(p=>pz.sel.has(p.b)).length;return `<div class="pz">
-<div class="stats"><div class="stat"><b>${P.length}</b><span>câu trong ngân hàng</span></div><div class="stat"><b>${best}%</b><span>điểm cao nhất của bạn</span></div><div class="stat"><b>${nDone()}/10</b><span>bài đã học</span></div></div>
+<div class="stats"><div class="stat"><b>${P.length}</b><span>câu trong ngân hàng</span></div><div class="stat"><b>${best}%</b><span>điểm cao nhất của bạn</span></div><div class="stat"><b>${nDone()}/${NL()}</b><span>bài đã học</span></div></div>
 <h3 style="margin-top:8px">Chọn bài muốn ôn</h3><div class="chips" id="tops">${L.slice(1).map((l,i)=>`<button class="chip" style="${hs(i+1)}" data-b="${i+1}" aria-pressed="${pz.sel.has(i+1)}">${i+1}. ${l.t}</button>`).join("")}</div>
 <div class="chips"><button class="chip" id="allT" aria-pressed="${pz.sel.size===L.length-1}">Chọn tất cả</button></div>
 <h3>Số câu mỗi lượt</h3><div class="chips" id="cnt">${[5,10,20].map(c=>`<button class="chip" data-c="${c}" aria-pressed="${pz.n===c}">${c} câu</button>`).join("")}</div>
@@ -1517,7 +1530,7 @@ const next=()=>{pz.i++;pz.ans=false;if(pz.i>=pz.qs.length){const pc=Math.round(p
 
 const app=document.getElementById("app"),links=document.getElementById("links"),burger=document.getElementById("burger");
 let cur={r:"home",i:-1};
-const chrome=()=>{document.getElementById("pill").innerHTML=`Đã xong <b>${nDone()}/10</b> bài`;links.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.dataset.r===cur.r))};
+const chrome=()=>{document.getElementById("pill").innerHTML=`Đã xong <b>${nDone()}/${NL()}</b> bài`;links.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.dataset.r===cur.r))};
 let io=null;
 let offIO;const offPause=()=>{if(offIO)offIO.disconnect();if(!("IntersectionObserver" in window))return;offIO=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("paused",!e.isIntersecting)));document.querySelectorAll(".hero,.head").forEach(el=>offIO.observe(el))};const reveal=()=>{offPause();if(io)io.disconnect();if(RM||!("IntersectionObserver" in window))return;io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("go");io.unobserve(e.target)}}),{rootMargin:"0px 0px -40px 0px"});
 document.querySelectorAll(".rv").forEach(el=>{if(el.getBoundingClientRect().top>innerHeight)io.observe(el)})};
@@ -1566,7 +1579,7 @@ else if(li===0){cur={r:"learn",i:0};app.innerHTML=setupPg()}
 else if(li>0){cur={r:"learn",i:li};const l=L[li];app.innerHTML=lessonPg(li);mountStepper(l);if(l.wg)W[l.wg].init()}
 else{cur={r:"",i:-1};app.innerHTML=notFound()}
 setHue(pm?11:li>=0?li:-1);fxMount(li>=0&&!pm||!!pm);kwMount(pm?"Luyện tập":li===0?"công cụ":li>0?KEYW[li]:"",pm?app.querySelector("#pz h3"):li===0?app.querySelector("article h3"):li>0?app.querySelector("#s-hinh h3"):null);
-document.title=li>0?`Bài ${li}: ${L[li].t} · Cream`:li===0?"Chuẩn bị công cụ · Cream":pm?"Luyện tập · Cream":h==="bai-hoc"?"Lộ trình 10 bài · Cream":h==="tra-cuu"?"Tra cứu Python → C++ · Cream":h==="trang-chu"?"Cream · Học C++ từng dòng một":"Không tìm thấy trang · Cream";
+document.title=li>0?`Bài ${li}: ${L[li].t} · Cream`:li===0?"Chuẩn bị công cụ · Cream":pm?"Luyện tập · Cream":h==="bai-hoc"?"Lộ trình "+NL()+" bài · Cream":h==="tra-cuu"?"Tra cứu Python → C++ · Cream":h==="trang-chu"?"Cream · Học C++ từng dòng một":"Không tìm thấy trang · Cream";
 app.classList.remove("in");void app.offsetWidth;app.classList.add("in");chrome();scrollTo(0,0);fitRail();app.querySelectorAll("p code,li code,td code,small code,.fb code,.sub code").forEach(c=>{if(!c.closest("pre")&&c.textContent.length<=26)c.classList.add("nwr")});requestAnimationFrame(reveal)};
 
 burger.onclick=()=>{const o=links.classList.toggle("open");burger.setAttribute("aria-expanded",o)};
@@ -1580,7 +1593,7 @@ addEventListener("scroll",()=>{document.getElementById("nav").classList.toggle("
 const nz=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");document.addEventListener("input",e=>{if(e.target.id==="cq"){const v=nz(e.target.value.trim());let any=0;document.querySelectorAll("#ct .cgrp").forEach(g=>{let n=0;g.querySelectorAll(".ccard").forEach(c=>{const ok=!v||nz(c.dataset.s+" "+c.textContent).includes(v);c.hidden=!ok;if(ok)n++});g.hidden=!n;any+=n});document.getElementById("cn").hidden=!!any}});
 app.addEventListener("click",e=>{const t=e.target;
 const c=t.closest(".copy");if(c){const fbk=x=>new Promise((ok,no)=>{const ta=document.createElement("textarea");ta.value=x;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.append(ta);ta.select();let r=false;try{r=document.execCommand("copy")}catch(_){}ta.remove();r?ok():no()});(navigator.clipboard&&isSecureContext?navigator.clipboard.writeText(c.dataset.src).catch(()=>fbk(c.dataset.src)):fbk(c.dataset.src)).then(()=>{c.textContent="Đã chép ✓"},()=>{c.textContent="Không chép được"});setTimeout(()=>c.textContent="Sao chép",1600);return}
-const st=t.closest(".st");if(st){const i=+st.dataset.i;location.hash=i===11?"luyen-tap":L[i].id;return}
+const st=t.closest(".st");if(st){const i=+st.dataset.i;location.hash=i===L.length?"luyen-tap":L[i].id;return}
 const g=t.closest("[data-go]");if(g){document.getElementById(g.dataset.go).scrollIntoView({behavior:RM?"auto":"smooth"});return}
 if(t.id==="reset"){if(!confirm("Xóa toàn bộ tiến độ học và điểm luyện tập? Không thể hoàn tác."))return;done={};store.set("cpp-done",done);best=0;store.set("cpp-best",0);route();return}
 if(t.id==="markBtn"){const id=L[cur.i].id;if(done[id])delete done[id];else{done[id]=true;burstEl(t,40)}store.set("cpp-done",done);t.textContent=done[id]?"✓ Đã học xong bài này":"Đánh dấu đã học xong";t.classList.toggle("ghost",!!done[id]);chrome();return}
@@ -1594,12 +1607,13 @@ if(t.id==="back"){pzStage="setup";pzRender();return}
 if(t.id==="pNext"){next();return}
 const ob=t.closest("#pOpts button");if(ob&&!pz.ans){const q=pz.qs[pz.i],k=+ob.dataset.k;document.querySelectorAll("#pOpts button").forEach(b=>{b.disabled=true;if(+b.dataset.k===q.a)b.classList.add("right")});if(k!==q.a)ob.classList.add("wrong");answer(k===q.a,ob)}
 return}
+if(t.id==="qRedo"){app.querySelectorAll(".quiz .q").forEach(q=>{delete q.dataset.ok;delete q.dataset.miss;const o=q.querySelector(".opts");[...o.children].forEach(x=>{x.disabled=false;x.classList.remove("right","wrong")});shuffle([...o.children]).forEach(x=>o.appendChild(x));const f=q.querySelector(".fb");f.className="fb";f.textContent=""});qSum();app.querySelector("#s-kt").scrollIntoView({behavior:RM?"auto":"smooth"});return}
 const b=t.closest(".quiz .opts button");if(!b)return;const q=b.closest(".q"),a=+q.dataset.a,k=+b.dataset.k,fb=q.querySelector(".fb");
 if(q.dataset.ok)return;
 q.querySelectorAll("button").forEach(x=>x.classList.remove("wrong"));
-if(k===a){b.classList.add("right");q.dataset.ok="1";q.querySelectorAll(".opts button").forEach(x=>x.disabled=true);fb.className="fb ok";fb.textContent="Chính xác! "+q.dataset.w;burstEl(b);
+if(k===a){b.classList.add("right");q.dataset.ok="1";q.querySelectorAll(".opts button").forEach(x=>x.disabled=true);fb.className="fb ok";fb.textContent="Chính xác! "+q.dataset.w;burstEl(b);qSum();
 if([...app.querySelectorAll(".quiz .q")].every(x=>x.dataset.ok)&&!done[L[cur.i].id]){done[L[cur.i].id]=true;store.set("cpp-done",done);const m=document.getElementById("markBtn");m.textContent="✓ Đã học xong bài này";m.classList.add("ghost");setTimeout(()=>burstEl(m,50),300);chrome()}}
-else{b.classList.add("wrong");fb.className="fb no";fb.textContent="Chưa đúng, thử lại nhé."}});
+else{b.classList.add("wrong");q.dataset.miss="1";fb.className="fb no";fb.textContent="Chưa đúng, thử lại nhé."}});
 addEventListener("keydown",e=>{if((e.target.matches&&e.target.matches("input,textarea"))||e.altKey||e.ctrlKey||e.metaKey)return;
 if(stp&&e.key==="ArrowRight"){stp.stop();stp.go(1);e.preventDefault()}else if(stp&&e.key==="ArrowLeft"){stp.stop();stp.go(-1);e.preventDefault()}
 else if(cur.r==="pz"&&pzStage==="q"){if(/^[1-4]$/.test(e.key)&&!pz.ans){const bs=document.querySelectorAll("#pOpts button");if(bs[+e.key-1])bs[+e.key-1].click()}else if(e.key==="Enter"&&pz.ans&&e.target.id!=="pNext"){e.preventDefault();next()}}});

@@ -25,15 +25,15 @@ Mọi dữ liệu nằm trong `index.html`. Chữ có thể chứa HTML đơn gi
 | `table` | mảng | không | Bảng (bài 2). |
 | `sig` | chuỗi[] (HTML) | từ bài 16 | Khi nào nhận ra. Ít nhất 3 dấu hiệu. |
 | `cx` | chuỗi (HTML) | từ bài 16 | Độ phức tạp. |
-| `ex2` | `{t, code, out}` | có (mới) | Ví dụ code mới (FR-013). `out` là kết quả chạy thật. |
+| `ex2` | `{t, code, out}` | có (mới) | Ví dụ code mới (FR-013). `out` là kết quả chạy thật; chữ người dùng gõ viết `[[...]]\n` như `steps[].o`. |
 | `err` | `[sai, đúng, giải thích][]` | có | Ít nhất 4 (FR-012). |
 | `code` | code | có | Chương trình chạy từng dòng, hoàn chỉnh, biên dịch được. |
 | `inp` | chuỗi | khi có `cin` | Dữ liệu vào mẫu cho `code`. |
 | `steps` | `{l, d, s?, x?, o?}[]` | có | Các bước. `l` là dòng (đếm từ 1), `s` là bộ nhớ, `x` là biến bị xóa, `o` là phần in ra. Ghép mọi `o` phải bằng kết quả chạy thật. |
 | `qz` | `[câu hỏi, đáp án[], chỉ số đúng, giải thích]` [] | có | Ít nhất 8 (FR-010). 4 đáp án. Lời giải thích nói được cả vì sao đáp án sai bị loại. |
-| `exs` | `{t, sol, w}[]` | có (mới) | Ít nhất 4 bài tập, dễ tới khó (FR-011). `sol` là chương trình hoàn chỉnh. `w` là giải thích ngắn. |
-| `ch` | `{t, hints[], sol, w}` | có (mới) | Thử thách (FR-011a). Ít nhất 2 gợi ý. |
-| `more_ext` | `{n, src}[]` | không | Bài luyện thêm ở trang ngoài: tên và nơi đăng (FR-020c). |
+| `exs` | `{t, sol, w, inp?}[]` | có (mới) | Ít nhất 4 bài tập, dễ tới khó (FR-011). `sol` là chương trình hoàn chỉnh. `w` là giải thích ngắn. |
+| `ch` | `{t, hints[], sol, w, inp?, out?}` | có (mới) | Thử thách (FR-011a). Ít nhất 2 gợi ý. `inp`/`out` là test mẫu được kiểm chạy. |
+| `ext` | `[tên, nơi đăng][]` | không | Bài luyện thêm ở trang ngoài (FR-020c). |
 | `ex`, `sol` | chuỗi, code | cũ | Giữ để tương thích. Có `exs` thì không dùng nữa. |
 
 **Kiểm tra hợp lệ** (`tools/check-code.js` và `tools/audit.js`):
