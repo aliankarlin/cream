@@ -106,3 +106,11 @@ web theo plan.md: US2 (bài 1–10), US3 chia ba đợt (11–15, 16–19, 20–
 - [X] T048 Bổ sung bài 21 trong `index.html`: đoạn giải thích, bài tập và câu luyện tập cho "tách số trong xâu" và "đếm xâu con" per FR-020 (partial)
 - [X] T049 Bổ sung bài 16 trong `index.html`: cách bỏ freopen khi nộp trực tuyến (biến thành chú thích) và một lỗi hay gặp về việc quên bỏ per FR-020b (partial)
 - [X] T050 Thêm vào `tools/check-code.js` kiểm tra chữ ghi cứng số bài ("10 bài") trong phần trang không thuộc bài học per FR-022 (partial)
+
+## Phase 8: Convergence
+
+Rà soát bằng mắt 128 ảnh chụp (điện thoại 390 px và máy tính 1280 px, sáng và tối) theo yêu cầu "rà soát cả phần nhìn, UI/UX".
+
+- [X] T051 Sửa thanh chọn bài trong `index.html` (`.rail`, `.st span`, `railHtml`): tên bài chồng lên nhau và cao tới 7 dòng khi có 26 điểm dừng; mỗi điểm rộng cố định, tên tối đa 2 dòng (bài đang học 3 dòng), thanh tiến độ dừng đúng tâm bài đang học per FR-001, Constitution V (contradicts)
+- [X] T052 Chia đáp án trắc nghiệm thành 2 cột trên máy tính, 1 cột trên điện thoại trong `index.html` (`.opts`) để 4 đáp án không lẻ 3 + 1 per FR-001 (partial)
+- [X] T053 Thêm vào `tools/audit.js` bước bắt chữ chồng nhau trên thanh chọn bài per SC-001 (partial)

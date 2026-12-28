@@ -12,6 +12,8 @@ Mức độ: cao (người học vấp hoặc học sai), vừa (khó dùng), th
 | B-06 | Kiểm tra trong bài | Chọn sai không có lời giải thích (FR-010) | vừa | Đã sửa: sai từ lần thứ hai hiện gợi ý (T047) |
 | B-07 | Bài 21 | Thiếu "tách số trong xâu" và "đếm xâu con" theo FR-020 | vừa | Đã sửa: thêm giải thích, 2 bài tập, 2 câu luyện tập (T048) |
 | B-08 | Bài 16 | Chưa chỉ cách bỏ freopen khi nộp trực tuyến (FR-020b) | thấp | Đã sửa: thêm hướng dẫn và một lỗi hay gặp (T049) |
+| B-09 | Thanh chọn bài (mọi bài, luyện tập) | Tên bài dưới vòng tròn chồng lên nhau ("ChuẩnChương"), tên dài xếp thành cột 6–7 dòng, bị cắt ở mép; điện thoại và máy tính | cao | Đã sửa (T051); máy kiểm tra cũ không bắt được vì không có tràn ngang, đã thêm bước kiểm tra (T053) |
+| B-10 | Kiểm tra trong bài, máy tính | 4 đáp án xếp 3 + 1, lẻ một ô | thấp | Đã sửa: 2 × 2 (T052) |
 
 ## Chốt (đợt 5)
 

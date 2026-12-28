@@ -49,6 +49,11 @@ const F = (w, m) => { fails.push(`${w}: ${m}`); };
         }
         o.warm = [...new Set(o.warm)].slice(0, 4); o.hid = [...new Set(o.hid)].slice(0, 4); o.brk = [...new Set(o.brk)].slice(0, 4);
         o.h1 = document.querySelector("main h1, main h2")?.textContent.trim();
+        // Tên bài trên thanh chọn bài không được chồng lên nhau hoặc cao quá 3 dòng
+        o.rail = [];
+        const sp = [...document.querySelectorAll(".rail .st span")].map(e => [e.getBoundingClientRect(), e.textContent]);
+        sp.forEach(([r, t], i) => { const n = sp[i + 1]; if (n && r.right > n[0].left + 1) o.rail.push(t + " / " + n[1]); if (r.height > 3.6 * parseFloat(getComputedStyle(document.querySelector(".rail .st span")).lineHeight || 16)) o.rail.push(t + " cao quá"); });
+        o.rail = o.rail.slice(0, 3);
         return o;
       });
       if (r.ovx > 1) F(w, `tràn ngang ${r.ovx}px`);
@@ -56,6 +61,7 @@ const F = (w, m) => { fails.push(`${w}: ${m}`); };
       if (r.hid.length) F(w, "còn ẩn sau khi cuộn: " + r.hid.join(", "));
       if (r.brk.length) F(w, "code ngắn bị gãy dòng: " + r.brk.join(", "));
       if (!r.h1) F(w, "trang trống");
+      if (r.rail.length) F(w, "thanh chọn bài chồng chữ: " + r.rail.join(", "));
       // Chức năng chỉ cần kiểm ở một tổ hợp mỗi khổ
       if (scheme === "light" && /^bai-\d+$/.test(h) && h !== "bai-0") {
         const s = await p.evaluate(() => { const nx = document.getElementById("sNext"); let n = 0; while (nx && !nx.disabled && n < 200) { nx.click(); n++; } return document.getElementById("sCnt")?.textContent || ""; });
