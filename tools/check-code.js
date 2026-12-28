@@ -112,6 +112,12 @@ L.forEach((l, i) => { if (i && (perB[i] || 0) < (l.exs ? 5 : 1)) E(l.id, `luyệ
 
 fs.rmSync(tmp, { recursive: true, force: true });
 // FR-022: số bài phải lấy từ L, không ghi cứng (vd "10 bài", "<b>10</b>bài học").
+// Hiệu ứng chữ bay: mỗi bài phải có một từ khóa nằm trong tên bài
+{
+  const km = html.match(/const KEYW=(\[[^\]]*\]);/);
+  const KW2 = km ? JSON.parse(km[1]) : [];
+  L.forEach((l, i) => { if (i && !(KW2[i] && l.t.includes(KW2[i]))) E(l.id, `thiếu từ khóa chữ bay (KEYW[${i}]) nằm trong tên "${l.t}"`); });
+}
 html.split("\n").forEach((ln, k) => {
   const m = ln.match(new RegExp(`(?<![\\d.])(?!${L.length - 1}\\b)\\d+(?:</b>)?\\s*bài (?:học|ngắn|thì)`));
   if (m && !only.length) E(`index.html dòng ${k + 1}`, `số bài ghi cứng "${m[0]}", hãy dùng NL()`);

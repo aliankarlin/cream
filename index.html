@@ -5325,7 +5325,7 @@ const chrome=()=>{document.getElementById("pill").innerHTML=`Đã xong <b>${nDon
 let io=null;
 let offIO;const offPause=()=>{if(offIO)offIO.disconnect();if(!("IntersectionObserver" in window))return;offIO=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("paused",!e.isIntersecting)));document.querySelectorAll(".hero,.head").forEach(el=>offIO.observe(el))};const reveal=()=>{offPause();if(io)io.disconnect();if(RM||!("IntersectionObserver" in window))return;io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("go");io.unobserve(e.target)}}),{rootMargin:"0px 0px -40px 0px"});
 document.querySelectorAll(".rv").forEach(el=>{if(el.getBoundingClientRect().top>innerHeight)io.observe(el)})};
-const KEYW=[0,"Chương trình","Biến","cin","Toán tử","if / else","Vòng lặp","vector","Hàm","string","con trỏ"];
+const KEYW=[0,"Chương trình","Biến","cin","Toán tử","if / else","Vòng lặp","vector","Hàm","string","con trỏ","Mảng 2 chiều","struct","Sắp xếp","Đệ quy","map","Độ phức tạp","cộng dồn","nhị phân","Hai con trỏ","Số học","Xâu","Quy hoạch động","Tham lam","DFS"];
 let kwOff=null,fxio=null;
 const kwMount=(w,dst)=>{if(kwOff){kwOff();kwOff=null}if(!w||!dst)return;
 const h1=document.querySelector(".head h1");if(!h1)return;

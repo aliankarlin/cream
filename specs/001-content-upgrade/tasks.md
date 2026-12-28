@@ -114,3 +114,6 @@ Rà soát bằng mắt 128 ảnh chụp (điện thoại 390 px và máy tính 1
 - [X] T051 Sửa thanh chọn bài trong `index.html` (`.rail`, `.st span`, `railHtml`): tên bài chồng lên nhau và cao tới 7 dòng khi có 26 điểm dừng; mỗi điểm rộng cố định, tên tối đa 2 dòng (bài đang học 3 dòng), thanh tiến độ dừng đúng tâm bài đang học per FR-001, Constitution V (contradicts)
 - [X] T052 Chia đáp án trắc nghiệm thành 2 cột trên máy tính, 1 cột trên điện thoại trong `index.html` (`.opts`) để 4 đáp án không lẻ 3 + 1 per FR-001 (partial)
 - [X] T053 Thêm vào `tools/audit.js` bước bắt chữ chồng nhau trên thanh chọn bài per SC-001 (partial)
+- [X] T054 Thêm từ khóa chữ bay cho bài 11–24 vào `KEYW` trong `index.html` (mỗi từ nằm trong tên bài) để hiệu ứng chữ bay ở phần Hình dung chạy như bài 1–10 per Constitution II (contradicts)
+- [X] T055 Thêm vào `tools/check-code.js` bước báo lỗi khi bài thiếu từ khóa chữ bay per Constitution II (partial)
+- [X] T056 Cho `tools/audit.js` chờ đủ thời gian hiệu ứng hiện dần (1,5 s) trước khi đo, tránh báo nhầm "còn ẩn sau khi cuộn" per SC-001 (partial)

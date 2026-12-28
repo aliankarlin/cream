@@ -29,7 +29,7 @@ const F = (w, m) => { fails.push(`${w}: ${m}`); };
       await p.evaluate(h => { location.hash = h; scrollTo(0, 0); }, h); await p.waitForTimeout(450);
       const H = await p.evaluate(() => document.body.scrollHeight);
       for (let y = 0; y < H; y += vh * 0.7) { await p.evaluate(y => scrollTo(0, y), y); await p.waitForTimeout(40); }
-      await p.waitForTimeout(700);
+      await p.waitForTimeout(1500); // hiệu ứng hiện dần dài 0,9 s + trễ tới 0,48 s
       const r = await p.evaluate(() => {
         const o = { warm: [], hid: [], brk: [] }, de = document.documentElement;
         o.ovx = de.scrollWidth - de.clientWidth;
