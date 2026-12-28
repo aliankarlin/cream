@@ -7,3 +7,10 @@ Mức độ: cao (người học vấp hoặc học sai), vừa (khó dùng), th
 | B-01 | Thanh chuyển bài, trang chủ, lộ trình, thanh tiến độ | Số 10 ghi cứng ở 9 chỗ; thêm bài 11 thì bấm ô bài 11 nhảy sang Luyện tập, tiến độ ghi sai "/10" | cao | Đã sửa (đợt 1) |
 | B-02 | Kiểm tra nhanh | Không có cách làm lại sau khi đã chọn hết; không biết mình đúng ngay được bao nhiêu câu | vừa | Đã sửa: nút Làm lại, đếm đúng ngay lần đầu (đợt 1) |
 | B-03 | Trang chủ, footer, mô tả trang | Ghi "Lộ trình 10 bài", "từ Hello World đến con trỏ" cố định | thấp | Đã sửa (đợt 1) |
+| B-04 | Bài 9, Lỗi hay gặp | Giải thích lỗi `s.find(...) == -1` chưa nói rõ −1 được đổi thành `npos` | thấp | Đã sửa (đợt 2) |
+
+## Chốt (đợt 5)
+
+- `tools/check-code.js`: 24 bài, 192 câu kiểm tra, 107 lỗi hay gặp, 96 bài tập, 24 thử thách, 125 câu luyện tập, 48 mục tra cứu; 238 chương trình biên dịch và chạy, 0 lỗi.
+- `tools/audit.js`: 32 trang × 6 tổ hợp (360/390/1280 px, sáng/tối), 0 lỗi.
+- Chưa kiểm trên iPhone thật: cần chủ dự án mở thử và báo nếu có chỗ giật hoặc vỡ hình.
