@@ -47,7 +47,7 @@ function wrapMain(c) {
   if (full(c)) return c;
   const ls = c.split("\n"), def = /^(?:struct\s|(?:void|int|long long|double|bool|char|string|auto|ll|vector<.*>|pair<.*>)\s+[A-Za-z_]\w*\s*\()/;
   let cut = 0;
-  for (let k = 0; k < ls.length; k++) if (def.test(ls[k])) { let e = k; while (e < ls.length && !/^\}/.test(ls[e])) e++; cut = e + 1; k = e; }
+  for (let k = 0; k < ls.length; k++) if (def.test(ls[k]) && !/;\s*(\/\/.*)?$/.test(ls[k])) { let e = k; const bal = t => (t.match(/\{/g) || []).length === (t.match(/\}/g) || []).length && /\}/.test(t); if (!bal(ls[k])) while (e < ls.length && !/^\}/.test(ls[e])) e++; cut = e + 1; k = e; }
   return ls.slice(0, cut).join("\n") + "\nint main(){\n" + ls.slice(cut).join("\n") + "\n}\n";
 }
 const need = (where, cond, msg) => { if (!cond) E(where, msg); };
@@ -83,7 +83,7 @@ L.forEach((l, i) => {
   if (l.ex2) { const o = stepsIO([{ o: l.ex2.out }]); check(`${w} ví dụ mới`, l.ex2.code, { expect: o.out, input: o.inp }); }
   (l.exs || [{ sol: l.sol }]).forEach((e, j) => check(`${w} bài tập ${j + 1}`, e.sol, { input: e.inp || "" }));
   if (l.ch) { const o = l.ch.out !== undefined ? stepsIO([{ o: l.ch.out }]) : {}; check(`${w} thử thách`, l.ch.sol, { expect: o.out, input: l.ch.inp ?? o.inp ?? "" }); }
-  l.err.forEach((e, j) => { if (full(e[1])) check(`${w} lỗi ${j + 1} (bản đúng)`, e[1]); });
+  l.err.forEach((e, j) => { if (full(e[1])) check(`${w} lỗi ${j + 1} (bản đúng)`, /#include/.test(e[1]) ? e[1] : HDR + e[1]); });
 });
 
 // Luyện tập

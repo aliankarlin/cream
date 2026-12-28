@@ -690,7 +690,7 @@ const L=[
 {id:"chuan-bi",t:"Chuẩn bị",min:10,desc:"Cài công cụ, chạy chương trình đầu tiên"},
 {id:"bai-1",t:"Chương trình đầu tiên",min:15,desc:"Bộ khung chương trình, cout, biên dịch",fig:"f1",
 intro:"Mọi chương trình C++ đều có cùng một bộ khung. Thuộc khung này rồi thì mọi thứ khác chỉ là viết thêm vào bên trong hàm main.",
-more:["Máy tính không hiểu trực tiếp chữ <code>cout</code>. Trước khi chạy, <b>trình biên dịch</b> (như g++) đọc toàn bộ file và dịch sang mã máy, tạo ra file chương trình. Chỉ cần sai một dòng, nó từ chối dịch và không có gì chạy cả.","Python thì khác: dòng nào được đọc thì chạy luôn dòng đó, nên lỗi ở dòng 10 chỉ lộ ra khi chạy tới dòng 10. Bù lại, chương trình C++ đã dịch xong chạy nhanh hơn Python nhiều lần, đó là lý do C++ được dùng nhiều trong thi lập trình và làm game."],
+more:["Máy tính không hiểu trực tiếp chữ <code>cout</code>. Trước khi chạy, <b>trình biên dịch</b> (như g++) đọc toàn bộ file và dịch sang mã máy, tạo ra file chương trình. Chỉ cần sai một dòng, nó từ chối dịch và không có gì chạy cả.","Python thì khác: dòng nào được đọc thì chạy luôn dòng đó, nên lỗi ở dòng 10 chỉ lộ ra khi chạy tới dòng 10. Bù lại, chương trình C++ đã dịch xong chạy nhanh hơn Python nhiều lần, đó là lý do C++ được dùng nhiều trong thi lập trình và làm game.","Ba dòng đầu của khung gần như giống hệt nhau ở mọi bài, chỉ phần bên trong cặp ngoặc nhọn của <code>main</code> là thay đổi. Khi g++ báo lỗi, nó ghi tên file, số dòng và số cột, ví dụ <code>main.cpp:6:5: error</code>. Hãy đọc dòng đó trước, nhưng nhớ rằng lỗi thiếu <code>;</code> hay bị báo ở dòng <b>ngay sau</b> chỗ thiếu, vì tới đó g++ mới biết câu lệnh trước chưa được đóng."],
 py:R`print("Xin chao C++!")
 print("Minh dang hoc lap trinh.")`,
 cpp:R`#include <iostream>
@@ -704,7 +704,16 @@ int main() {
 dif:["Python viết thẳng lệnh ra là chạy. C++ bắt buộc mọi lệnh nằm trong <code>int main() { }</code>.","<code>print()</code> tự xuống dòng; <code>cout</code> chỉ xuống dòng khi có <code>endl</code> hoặc <code>\"\\n\"</code>.","Mỗi câu lệnh C++ kết thúc bằng <code>;</code>, Python thì không.","Python dùng thụt lề để nhóm lệnh, C++ dùng ngoặc nhọn <code>{ }</code>."],
 ana:"Viết chương trình giống viết công thức nấu ăn cho một người cực kỳ cẩn thận nhưng không biết đoán ý: làm đúng từng bước, đúng thứ tự từ trên xuống. Viết thiếu một dấu <code>;</code> giống viết thiếu một bước, người đó sẽ từ chối nấu.",
 keys:["<code>#include &lt;iostream&gt;</code> nạp thư viện nhập/xuất.","<code>using namespace std;</code> cho phép viết <code>cout</code> thay vì <code>std::cout</code>.","<code>int main()</code> là nơi chương trình bắt đầu chạy.","<code>cout &lt;&lt;</code> in ra màn hình; <code>endl</code> xuống dòng."],
-err:[[R`cout << "Hi"`,R`cout << "Hi";`,"Thiếu dấu ; nên g++ báo lỗi expected ';'."],[R`Cout << "Hi";`,R`cout << "Hi";`,"C++ phân biệt chữ hoa và chữ thường."]],
+err:[[R`cout << "Hi"`,R`cout << "Hi";`,"Thiếu dấu ; nên g++ báo lỗi expected ';'."],[R`Cout << "Hi";`,R`cout << "Hi";`,"C++ phân biệt chữ hoa và chữ thường."],[R`cout << "Hi" << endl
+return 0;`,R`cout << "Hi" << endl;
+return 0;`,"Thiếu ; ở cuối dòng cout, nhưng g++ báo lỗi ở dòng return bên dưới. Khi thấy lỗi expected ';', nhìn cả dòng phía trên."],
+[R`int main() {
+    cout << "Hi";`,R`int main() {
+    cout << "Hi";
+}`,"Thiếu dấu } đóng hàm main. g++ báo expected '}' at end of input, nghĩa là đọc hết file vẫn chưa thấy ngoặc đóng."],
+[R`# in loi chao
+cout << "Hi";`,R`// in loi chao
+cout << "Hi";`,"# là chú thích của Python. Trong C++, # mở đầu lệnh cho trình biên dịch như #include, nên g++ báo lỗi."]],
 code:R`#include <iostream>
 using namespace std;
 
@@ -714,7 +723,12 @@ int main() {
     return 0;
 }`,
 steps:[{l:1,d:"#include nạp thư viện iostream, nhờ đó mới dùng được cout."},{l:4,d:"Chương trình luôn bắt đầu chạy từ hàm main()."},{l:5,d:"cout in chữ trong ngoặc kép ra màn hình, endl xuống dòng.",o:"Xin chao C++!\n"},{l:6,d:"Câu lệnh tiếp theo chạy ngay sau, đúng thứ tự từ trên xuống.",o:"Minh dang hoc lap trinh.\n"},{l:7,d:"return 0 kết thúc chương trình và báo là chạy thành công."}],
-qz:[["Mỗi câu lệnh trong C++ kết thúc bằng ký tự gì?",["Dấu chấm .","Dấu chấm phẩy ;","Dấu hai chấm :","Không cần gì"],1,"Dấu ; báo cho trình biên dịch biết câu lệnh đã kết thúc."],["Chương trình bắt đầu chạy từ đâu?",["Dòng đầu tiên của file","Hàm main()","Lệnh #include","Lệnh cout đầu tiên"],1,"Hàm main() luôn là điểm bắt đầu."]],
+qz:[["Mỗi câu lệnh trong C++ kết thúc bằng ký tự gì?",["Dấu chấm .","Dấu chấm phẩy ;","Dấu hai chấm :","Không cần gì"],1,"Dấu ; báo cho trình biên dịch biết câu lệnh đã kết thúc."],["Chương trình bắt đầu chạy từ đâu?",["Dòng đầu tiên của file","Hàm main()","Lệnh #include","Lệnh cout đầu tiên"],1,"Hàm main() luôn là điểm bắt đầu."],["cout << 3 + 4; in ra gì?",["3 + 4","7","34","Báo lỗi"],1,"Không có ngoặc kép nên C++ tính 3 + 4 rồi in 7. Viết \"3 + 4\" trong ngoặc kép thì mới in nguyên văn."],
+["Bỏ dòng using namespace std; thì phải viết cout thế nào?",["Cout","std::cout","cout::std","Không viết được nữa"],1,"cout nằm trong nhóm tên std, nên viết đầy đủ là std::cout."],
+["Trình biên dịch g++ làm việc gì?",["Chạy từng dòng giống Python","Dịch cả file sang chương trình máy chạy được","Tự sửa lỗi chính tả trong code","Tải thư viện từ mạng về"],1,"g++ dịch toàn bộ file một lần. Dịch xong mới có chương trình để chạy."],
+["Code thiếu một dấu ; ở dòng 5. Chuyện gì xảy ra?",["Dòng 1 đến 4 vẫn chạy bình thường","g++ báo lỗi và không tạo ra chương trình","Chỉ dòng 5 bị bỏ qua","Chương trình chạy nhưng chậm hơn"],1,"C++ phải dịch xong cả file mới chạy được, nên sai một chỗ là không có gì chạy. Python thì chạy tới dòng lỗi mới dừng."],
+["Viết chú thích một dòng trong C++ bằng ký hiệu nào?",["#","//","--","%"],1,"C++ dùng //, Python dùng #. Trong C++, dấu # dành cho lệnh như #include."],
+["Lệnh nào in chữ Hi rồi xuống dòng?",["cout << \"Hi\" << endl;","cout >> \"Hi\" >> endl;","print(\"Hi\");","cout(\"Hi\");"],0,"cout đi với <<, endl xuống dòng. cout không gọi như hàm print của Python."]],
 ex:"In ra tên của bạn ở dòng 1 và tuổi của bạn ở dòng 2.",
 sol:R`#include <iostream>
 using namespace std;
@@ -723,10 +737,59 @@ int main() {
     cout << "Ten: Minh" << endl;
     cout << "Tuoi: 15" << endl;
     return 0;
+}`,
+ex2:{t:"<code>cout</code> in được cả chữ, số và phép tính. Chữ nằm trong ngoặc kép được in nguyên văn, còn phép tính không có ngoặc kép thì được tính trước rồi mới in. <code>\"\\n\"</code> cũng xuống dòng như <code>endl</code>.",code:R`#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Cream" << "\n";
+    cout << "1 + 2 = " << 1 + 2 << "\n";
+    cout << "Hoc" << " " << "C++" << endl;
+    return 0;
+}`,out:"Cream\n1 + 2 = 3\nHoc C++\n"},
+exs:[{t:"In ra tên của bạn ở dòng 1 và tuổi của bạn ở dòng 2.",sol:R`#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Ten: Minh" << endl;
+    cout << "Tuoi: 15" << endl;
+    return 0;
 }`},
+{t:"In ra hình tam giác bằng dấu sao, 4 dòng: dòng 1 có 1 dấu <code>*</code>, dòng 2 có 2 dấu, cứ thế tới dòng 4.",w:"Mỗi dòng là một lệnh cout với chữ trong ngoặc kép, kết thúc bằng endl.",sol:R`#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "*" << endl;
+    cout << "**" << endl;
+    cout << "***" << endl;
+    cout << "****" << endl;
+    return 0;
+}`},
+{t:"Để C++ tính giúp và in ra hai dòng <code>12 x 7 = 84</code> và <code>100 - 37 = 63</code>. Không được tự tính 84 và 63 rồi gõ vào.",w:"Phần chữ để trong ngoặc kép, phần phép tính để ngoài ngoặc kép.",sol:R`#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "12 x 7 = " << 12 * 7 << endl;
+    cout << "100 - 37 = " << 100 - 37 << endl;
+    return 0;
+}`},
+{t:"In một tấm thiệp 3 dòng (lời chúc, tên người nhận, tên người gửi) chỉ bằng <b>một</b> lệnh cout.",w:"Trong một chuỗi, \\n là ký tự xuống dòng. Một chuỗi có thể chứa nhiều \\n.",sol:R`#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Chuc mung sinh nhat!\nGui: Lan\nTu: Minh\n";
+    return 0;
+}`}],
+ch:{t:"Không gõ số 10 hay số 20 nào trong code, hãy in ra đúng dòng <code>10 + 10 = 20</code>.",hints:["Số 10 có thể viết thành một phép tính, ví dụ 5 + 5.","Chữ \" + \" và \" = \" để trong ngoặc kép thì được in nguyên văn; số không có ngoặc kép thì được tính."],sol:R`#include <iostream>
+using namespace std;
+
+int main() {
+    cout << 5 + 5 << " + " << 2 * 5 << " = " << 4 * 5 << endl;
+    return 0;
+}`,out:"10 + 10 = 20\n",w:"Mỗi phép tính nằm ngoài ngoặc kép được C++ tính trước rồi mới in. Có nhiều cách đúng, miễn là màn hình hiện đúng dòng chữ."}},
 {id:"bai-2",t:"Biến và kiểu dữ liệu",min:20,desc:"int, double, char, bool, string",fig:"f2",
 intro:"Biến là một chiếc hộp có tên để cất dữ liệu. Khác Python, C++ bắt bạn nói trước hộp đựng loại gì.",
-more:["Trong C++, mỗi biến là một vùng nhớ có kích thước cố định. Viết <code>int tuoi</code> là máy dành ra 4 byte cho tuoi và từ đó chỉ cho cất số nguyên vào, suốt đời biến.","Vì kiểu đã cố định, trình biên dịch bắt lỗi giúp bạn từ trước khi chạy: gán chữ vào biến int sẽ bị báo lỗi ngay. Kiểu lớn hơn thì chứa được số lớn hơn nhưng tốn nhiều ô nhớ hơn, như hình bên."],
+more:["Trong C++, mỗi biến là một vùng nhớ có kích thước cố định. Viết <code>int tuoi</code> là máy dành ra 4 byte cho tuoi và từ đó chỉ cho cất số nguyên vào, suốt đời biến.","Vì kiểu đã cố định, trình biên dịch bắt lỗi giúp bạn từ trước khi chạy: gán chữ vào biến int sẽ bị báo lỗi ngay. Kiểu lớn hơn thì chứa được số lớn hơn nhưng tốn nhiều ô nhớ hơn, như hình bên.","Biến khai báo mà chưa gán giá trị thì bên trong là <b>giá trị rác</b>: con số còn sót lại trong ô nhớ từ trước. Python không cho dùng biến chưa gán, còn C++ vẫn cho chạy và in ra số linh tinh. Vì vậy hãy tập thói quen gán giá trị ngay lúc khai báo, ví dụ <code>int dem = 0;</code>. Ngoài ra, mỗi kiểu có giới hạn: cất số vượt quá giới hạn của <code>int</code> thì số bị <b>tràn</b> và quay vòng thành số âm, máy không báo gì."],
 py:R`tuoi = 15
 chieu_cao = 1.65
 ten = "Nam"
@@ -741,7 +804,11 @@ dif:["Python tự đoán kiểu; C++ phải ghi kiểu trước tên biến: <co
 ana:"Biến giống những chiếc hộp dán nhãn trong tủ: nhãn là tên biến, loại hộp là kiểu dữ liệu. Hộp <code>int</code> chỉ đựng số nguyên, giống khay trứng chỉ để trứng. Muốn đựng 1.65 thì phải lấy hộp <code>double</code>.",
 keys:["Cú pháp: <code>kiểu tênBiến = giáTrị;</code>","Tên biến không có dấu cách, không bắt đầu bằng số.","Ký tự dùng nháy đơn <code>'A'</code>, chuỗi dùng nháy kép.","<code>bool</code> in ra thành <code>1</code> hoặc <code>0</code>."],
 table:[["int","Số nguyên","khoảng ±2,1 tỷ","15, -3"],["long long","Số nguyên lớn","khoảng ±9,2 × 10¹⁸","10000000000"],["double","Số thực","khoảng 15 chữ số","1.65, 3.14"],["char","Một ký tự","1 ký tự","'A', '7'"],["bool","Đúng / sai","true, false","true"],["string","Chuỗi chữ","tùy độ dài","\"Xin chao\""]],
-err:[[R`int diem = 8.5;`,R`double diem = 8.5;`,"int cắt mất phần .5, diem chỉ còn 8 mà không báo lỗi."],[R`string ten = 'Nam';`,R`string ten = "Nam";`,"Nháy đơn chỉ dành cho đúng một ký tự."]],
+err:[[R`int diem = 8.5;`,R`double diem = 8.5;`,"int cắt mất phần .5, diem chỉ còn 8 mà không báo lỗi."],[R`string ten = 'Nam';`,R`string ten = "Nam";`,"Nháy đơn chỉ dành cho đúng một ký tự."],[R`int dem;
+dem = dem + 1;`,R`int dem = 0;
+dem = dem + 1;`,"dem chưa được gán nên chứa giá trị rác, cộng thêm 1 vẫn là rác."],
+[R`int tich = 100000 * 100000;`,R`long long tich = 100000LL * 100000;`,"Phép nhân hai số int bị tràn trước khi gán. Thêm LL để C++ nhân bằng long long."],
+[R`bool ok = True;`,R`bool ok = true;`,"C++ viết true và false bằng chữ thường. True viết hoa là tên lạ, g++ báo lỗi không biết True là gì."]],
 code:R`#include <iostream>
 #include <string>
 using namespace std;
@@ -761,7 +828,12 @@ int main() {
     return 0;
 }`,
 steps:[{l:5,d:"Bắt đầu main(). Bộ nhớ đang trống."},{l:6,d:"Tạo hộp tên tuoi, loại int, cất số 15 vào.",s:{tuoi:["int","15"]}},{l:7,d:"double cất được số có phần thập phân.",s:{chieuCao:["double","1.65"]}},{l:8,d:"char cất đúng một ký tự, viết trong nháy đơn.",s:{xepLoai:["char","'A'"]}},{l:9,d:"bool chỉ có hai giá trị: true hoặc false.",s:{laHocSinh:["bool","true"]}},{l:10,d:"string cất cả một chuỗi chữ, viết trong nháy kép.",s:{ten:["string","\"Nam\""]}},{l:12,d:"cout mở hộp ten, lấy giá trị ra để in.",o:"Ten: Nam\n"},{l:13,d:"Lấy giá trị trong hộp tuoi.",o:"Tuoi: 15\n"},{l:14,d:"Nối nhiều thứ liền nhau bằng nhiều dấu <<.",o:"Chieu cao: 1.65 m\n"},{l:15,d:"Ký tự được in ra không kèm dấu nháy.",o:"Xep loai: A\n"},{l:16,d:"Chú ý: true được in thành 1, không phải True như Python.",o:"La hoc sinh: 1\n"},{l:17,d:"Kết thúc chương trình."}],
-qz:[["Muốn lưu điểm trung bình 8.5 thì dùng kiểu nào?",["int","double","char","bool"],1,"double lưu được phần thập phân, int sẽ cắt mất .5."],["cout << true; in ra gì?",["True","1","true","Báo lỗi"],1,"bool được in thành 1 hoặc 0."]],
+qz:[["Muốn lưu điểm trung bình 8.5 thì dùng kiểu nào?",["int","double","char","bool"],1,"double lưu được phần thập phân, int sẽ cắt mất .5."],["cout << true; in ra gì?",["True","1","true","Báo lỗi"],1,"bool được in thành 1 hoặc 0."],["Muốn lưu số học sinh của một lớp thì kiểu nào hợp nhất?",["double","int","string","char"],1,"Số học sinh là số nguyên và nhỏ, int là vừa đủ."],
+["char c = 'A'; string s = \"A\"; Câu nào đúng?",["c và s giống hệt nhau","c là một ký tự, s là một chuỗi có độ dài 1","Cả hai đều là chuỗi","Khai báo c bị lỗi"],1,"Nháy đơn tạo char, nháy kép tạo string. Hai kiểu khác nhau dù cùng chữ A."],
+["Tên biến nào hợp lệ?",["so luong","2ban","soLuong","int"],2,"Tên không có dấu cách, không bắt đầu bằng số và không trùng từ khóa như int."],
+["int x; cout << x; (chưa gán x) in ra gì?",["0","Báo lỗi biên dịch","Một số không đoán trước được","Chữ x"],2,"x chưa được gán nên chứa giá trị rác. Luôn gán giá trị đầu cho biến."],
+["int n = 3000000000; (3 tỷ) có vấn đề gì?",["Không sao","Vượt giới hạn int nên bị sai số","Phải viết 3.000.000.000","int không chứa số chẵn"],1,"int chỉ tới khoảng 2,1 tỷ. Số lớn hơn dùng long long."],
+["double d = 7 / 2; thì d bằng?",["3.5","3","4","Báo lỗi"],1,"7 / 2 là chia hai số nguyên, ra 3 trước, rồi mới cất 3 vào d. Bài 4 sẽ nói kỹ."]],
 ex:"Khai báo biến lưu tên, năm sinh và điểm toán của bạn, rồi in cả ba ra.",
 sol:R`#include <iostream>
 #include <string>
@@ -773,10 +845,71 @@ int main() {
     double diemToan = 8.75;
     cout << ten << " - " << namSinh << " - " << diemToan << endl;
     return 0;
+}`,
+ex2:{t:"Tràn số là lỗi hay gặp nhất trong đề thi. 50000 nhân 50000 bằng 2,5 tỷ, vượt giới hạn khoảng 2,1 tỷ của <code>int</code>. Đổi sang <code>long long</code> là đúng ngay.",code:R`#include <iostream>
+using namespace std;
+
+int main() {
+    int a = 50000;
+    long long b = 50000;
+    cout << a * a << endl;   // tran so
+    cout << b * b << endl;   // dung
+    return 0;
+}`,out:"-1794967296\n2500000000\n"},
+exs:[{t:"Khai báo biến lưu tên, năm sinh và điểm toán của bạn, rồi in cả ba ra.",sol:R`#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string ten = "Minh";
+    int namSinh = 2010;
+    double diemToan = 8.75;
+    cout << ten << " - " << namSinh << " - " << diemToan << endl;
+    return 0;
 }`},
+{t:"Khai báo biến <code>char kyHieu = 'B';</code> và <code>bool daNop = false;</code>. In ra hai dòng <code>Ky hieu: B</code> và <code>Da nop: 0</code>.",w:"bool in ra 1 hoặc 0, không in true hay false.",sol:R`#include <iostream>
+using namespace std;
+
+int main() {
+    char kyHieu = 'B';
+    bool daNop = false;
+    cout << "Ky hieu: " << kyHieu << endl;
+    cout << "Da nop: " << daNop << endl;
+    return 0;
+}`},
+{t:"Một năm có 365 ngày. Tính và in ra số giây trong 100 năm. Chọn kiểu sao cho không bị tràn số.",w:"365 × 24 × 3600 × 100 khoảng 3,15 tỷ, lớn hơn giới hạn int.",sol:R`#include <iostream>
+using namespace std;
+
+int main() {
+    long long giay = 365LL * 24 * 3600 * 100;
+    cout << giay << endl;
+    return 0;
+}`},
+{t:"Có hai biến <code>int a = 5, b = 9;</code>. Đổi chỗ giá trị của hai biến (để a = 9, b = 5) rồi in ra. Python viết <code>a, b = b, a</code>, còn C++ thì bạn tự làm.",w:"Dùng thêm một biến tạm để giữ giá trị của a trước khi ghi đè.",sol:R`#include <iostream>
+using namespace std;
+
+int main() {
+    int a = 5, b = 9;
+    int tam = a;
+    a = b;
+    b = tam;
+    cout << a << " " << b << endl;
+    return 0;
+}`}],
+ch:{t:"Không dùng biến tạm, hãy đổi chỗ giá trị của <code>int a = 5, b = 9;</code> rồi in ra <code>9 5</code>.",hints:["Thử cất tổng a + b vào a trước.","Khi a đã là tổng, b mới bằng a - b, rồi a mới bằng a - b."],sol:R`#include <iostream>
+using namespace std;
+
+int main() {
+    int a = 5, b = 9;
+    a = a + b;   // a = 14
+    b = a - b;   // b = 5
+    a = a - b;   // a = 9
+    cout << a << " " << b << endl;
+    return 0;
+}`,out:"9 5\n",w:"Cách này chạy được với số nhỏ, nhưng a + b có thể tràn nếu hai số rất lớn. Trong bài thật, dùng biến tạm hoặc hàm swap(a, b) cho an toàn."}},
 {id:"bai-3",t:"Nhập dữ liệu với cin",min:20,desc:"cin, getline, đọc nhiều số",fig:"f3",
 intro:"cin đọc thứ người dùng gõ vào và cất vào biến. Mũi tên chỉ hướng dữ liệu chảy.",
-more:["<code>cin</code> và <code>cout</code> giống hai đường ống: một ống chảy từ bàn phím vào biến, ống kia chảy từ biến ra màn hình. Mũi tên <code>&gt;&gt;</code> và <code>&lt;&lt;</code> chỉ chiều dữ liệu chảy.","cin tự hiểu kiểu của biến: đọc vào biến int thì lấy một số nguyên, vào string thì lấy một từ. Nó cũng tự bỏ qua dấu cách và xuống dòng giữa các giá trị, nên <code>cin &gt;&gt; a &gt;&gt; b</code> đọc được cả \"7 3\" trên một dòng lẫn 7 và 3 trên hai dòng."],
+more:["<code>cin</code> và <code>cout</code> giống hai đường ống: một ống chảy từ bàn phím vào biến, ống kia chảy từ biến ra màn hình. Mũi tên <code>&gt;&gt;</code> và <code>&lt;&lt;</code> chỉ chiều dữ liệu chảy.","cin tự hiểu kiểu của biến: đọc vào biến int thì lấy một số nguyên, vào string thì lấy một từ. Nó cũng tự bỏ qua dấu cách và xuống dòng giữa các giá trị, nên <code>cin &gt;&gt; a &gt;&gt; b</code> đọc được cả \"7 3\" trên một dòng lẫn 7 và 3 trên hai dòng.","Khi bạn gõ, chữ không đi thẳng vào biến mà nằm chờ trong <b>bộ đệm</b>, một hàng đợi các ký tự. Mỗi lần gặp <code>cin &gt;&gt;</code>, chương trình lấy từ bộ đệm đúng một giá trị hợp với kiểu của biến, phần còn lại vẫn nằm chờ. Vì thế gõ <code>7 3</code> một lần là đủ cho hai lệnh <code>cin &gt;&gt; a; cin &gt;&gt; b;</code>. Điểm khó: sau <code>cin &gt;&gt; n</code> thì ký tự xuống dòng vẫn còn trong bộ đệm, nên <code>getline</code> ngay sau đó đọc phải một dòng trống. Gọi <code>cin.ignore();</code> trước để bỏ ký tự đó."],
 py:R`a, b = map(int, input().split())
 print("Tong =", a + b)`,
 cpp:R`int a, b;
@@ -787,7 +920,20 @@ ana:"cin giống cô thu ngân hỏi “Bạn mua mấy món?”: chương trìn
 keys:["<code>cin &gt;&gt; a &gt;&gt; b;</code> đọc liên tiếp hai giá trị.","<code>cin &gt;&gt;</code> với string chỉ đọc đến dấu cách đầu tiên.","Đọc cả dòng có dấu cách: <code>getline(cin, s);</code>"],
 err:[[R`cin << a;`,R`cin >> a;`,"cin dùng >>, mũi tên chỉ vào biến."],[R`string s;
 cin >> s;  // go "Ha Noi"`,R`string s;
-getline(cin, s);`,"cin >> chỉ lấy được \"Ha\"."]],
+getline(cin, s);`,"cin >> chỉ lấy được \"Ha\"."],[R`int n;
+string ten;
+cin >> n;
+getline(cin, ten);`,R`int n;
+string ten;
+cin >> n;
+cin.ignore();
+getline(cin, ten);`,"Ký tự xuống dòng sau n còn trong bộ đệm, getline đọc phải nó nên ten rỗng."],
+[R`cin >> a, b;`,R`cin >> a >> b;`,"Dấu phẩy không nối được nhiều lần đọc. Dòng sai chỉ đọc a, còn b giữ giá trị rác."],
+[R`int a, b;
+cin >> a >> b;
+cout << a / b;`,R`int a, b;
+cin >> a >> b;
+if (b != 0) cout << a / b;`,"Người dùng có thể gõ b = 0. Chia cho 0 làm chương trình chết, nên kiểm tra trước khi chia."]],
 code:R`#include <iostream>
 using namespace std;
 
@@ -800,7 +946,12 @@ int main() {
     return 0;
 }`,
 steps:[{l:4,d:"Bắt đầu main()."},{l:5,d:"Tạo hai hộp a, b nhưng chưa cất gì: bên trong là giá trị rác, chưa dùng được.",s:{a:["int","?"],b:["int","?"]}},{l:6,d:"In lời nhắc để người dùng biết cần nhập gì.",o:"Nhap hai so: "},{l:7,d:"Chương trình dừng chờ gõ. Người dùng gõ 7 3 rồi Enter: 7 vào a, 3 vào b.",s:{a:["int","7"],b:["int","3"]},o:"[[7 3]]\n"},{l:8,d:"a + b được tính trước (10) rồi mới in.",o:"Tong = 10\n"},{l:9,d:"7 - 3 = 4.",o:"Hieu = 4\n"},{l:10,d:"Kết thúc."}],
-qz:[["string ten; gõ \"Nguyen Van A\" vào cin >> ten; thì ten bằng?",["Nguyen Van A","Nguyen","A","Báo lỗi"],1,"cin >> dừng ở dấu cách. Dùng getline để lấy cả dòng."],["Toán tử đi cùng cin là?",[">>","<<","=","->"],0,"cin dùng >>, cout dùng <<."]],
+qz:[["string ten; gõ \"Nguyen Van A\" vào cin >> ten; thì ten bằng?",["Nguyen Van A","Nguyen","A","Báo lỗi"],1,"cin >> dừng ở dấu cách. Dùng getline để lấy cả dòng."],["Toán tử đi cùng cin là?",[">>","<<","=","->"],0,"cin dùng >>, cout dùng <<."],["Người dùng gõ 4 9 trên một dòng. cin >> a >> b; thì a, b bằng?",["a = 49, b chưa có","a = 4, b = 9","a = 4 9, b = 9","Báo lỗi vì phải gõ trên hai dòng"],1,"cin tự tách theo dấu cách, nên một dòng hay hai dòng đều được."],
+["int n; người dùng gõ 3.7. Sau cin >> n; thì n bằng?",["3.7","3","4","0"],1,"n là int nên cin chỉ lấy phần 3, còn .7 nằm lại trong bộ đệm."],
+["Vì sao getline ngay sau cin >> n; thường đọc ra chuỗi rỗng?",["getline bị lỗi","Ký tự xuống dòng sau số n còn sót trong bộ đệm","cin xóa hết bộ đệm","Phải gõ hai lần Enter"],1,"getline đọc tới ký tự xuống dòng đầu tiên, mà ký tự đó chính là Enter vừa gõ sau n. Gọi cin.ignore() trước."],
+["Python viết n = int(input()). C++ viết?",["int n = input();","int n; cin >> n;","cin >> int n;","int n = cin;"],1,"Khai báo biến trước, rồi cin >> đọc vào. cin tự chuyển sang kiểu int."],
+["Đọc 3 số a, b, c cùng lúc thì viết?",["cin >> a, b, c;","cin >> a >> b >> c;","cin << a << b << c;","cin(a, b, c);"],1,"Mỗi biến một dấu >>. Viết a, b, c với dấu phẩy chỉ đọc được a."],
+["cin >> s; với s là string, người dùng gõ \"  xin chao\" (có dấu cách đầu). s bằng?",["  xin chao","xin","xin chao","Chuỗi rỗng"],1,"cin >> bỏ qua dấu cách ở đầu rồi đọc tới dấu cách tiếp theo, nên chỉ được xin."]],
 ex:"Nhập chiều dài và chiều rộng hình chữ nhật, in ra chu vi và diện tích.",
 sol:R`#include <iostream>
 using namespace std;
@@ -811,10 +962,74 @@ int main() {
     cout << "Chu vi: " << 2 * (dai + rong) << endl;
     cout << "Dien tich: " << dai * rong << endl;
     return 0;
+}`,
+ex2:{t:"Đọc tuổi bằng <code>cin &gt;&gt;</code> rồi đọc họ tên có dấu cách bằng <code>getline</code>. Dòng <code>cin.ignore()</code> bỏ ký tự xuống dòng còn sót lại sau khi gõ tuổi.",code:R`#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    int tuoi;
+    string hoTen;
+    cin >> tuoi;
+    cin.ignore();
+    getline(cin, hoTen);
+    cout << hoTen << " - " << tuoi << " tuoi" << endl;
+    return 0;
+}`,out:"[[15]]\n[[Nguyen Van An]]\nNguyen Van An - 15 tuoi\n"},
+exs:[{t:"Nhập chiều dài và chiều rộng hình chữ nhật, in ra chu vi và diện tích.",inp:"5 3\n",sol:R`#include <iostream>
+using namespace std;
+
+int main() {
+    double dai, rong;
+    cin >> dai >> rong;
+    cout << "Chu vi: " << 2 * (dai + rong) << endl;
+    cout << "Dien tich: " << dai * rong << endl;
+    return 0;
 }`},
+{t:"Nhập tên (một từ) và năm sinh, in ra <code>Chao Minh, nam nay ban 16 tuoi</code> với năm hiện tại là 2026.",inp:"Minh 2010\n",w:"Đọc string bằng cin >> vì tên chỉ có một từ.",sol:R`#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string ten;
+    int namSinh;
+    cin >> ten >> namSinh;
+    cout << "Chao " << ten << ", nam nay ban " << 2026 - namSinh << " tuoi" << endl;
+    return 0;
+}`},
+{t:"Nhập ba điểm Toán, Văn, Anh (số thực). In ra điểm trung bình.",inp:"8 7.5 9\n",w:"Tổng chia 3.0 để chắc chắn ra số thực.",sol:R`#include <iostream>
+using namespace std;
+
+int main() {
+    double toan, van, anh;
+    cin >> toan >> van >> anh;
+    cout << "Trung binh: " << (toan + van + anh) / 3.0 << endl;
+    return 0;
+}`},
+{t:"Nhập một dòng địa chỉ có dấu cách (ví dụ <code>12 Tran Phu Ha Noi</code>), in lại dòng đó và số ký tự của nó.",inp:"12 Tran Phu Ha Noi\n",w:"getline đọc cả dòng; s.length() cho số ký tự (bài 9 sẽ học kỹ).",sol:R`#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string diaChi;
+    getline(cin, diaChi);
+    cout << diaChi << endl;
+    cout << diaChi.length() << " ky tu" << endl;
+    return 0;
+}`}],
+ch:{t:"Nhập giờ và phút bắt đầu (ví dụ <code>8 45</code>) và số phút làm bài (ví dụ <code>90</code>). In ra giờ và phút kết thúc, ví dụ <code>10 15</code>. Biết giờ kết thúc vẫn trong cùng ngày.",inp:"8 45 90\n",out:"10 15\n",hints:["Đổi giờ bắt đầu ra tổng số phút tính từ 0 giờ: gio * 60 + phut.","Cộng thêm số phút làm bài, rồi chia nguyên cho 60 ra giờ, lấy dư cho 60 ra phút."],sol:R`#include <iostream>
+using namespace std;
+
+int main() {
+    int gio, phut, thoiGian;
+    cin >> gio >> phut >> thoiGian;
+    int tong = gio * 60 + phut + thoiGian;
+    cout << tong / 60 << " " << tong % 60 << endl;
+    return 0;
+}`,w:"Đổi mọi thứ ra một đơn vị nhỏ nhất (phút) rồi mới tính là mẹo dùng cho mọi bài giờ, phút, giây."}},
 {id:"bai-4",t:"Toán tử và phép tính",min:25,desc:"Chia nguyên, chia dư, ép kiểu",fig:"f4",wg:"candy",
 intro:"C++ tính toán gần giống Python, trừ một bẫy lớn: dấu / giữa hai số nguyên là phép chia nguyên.",
-more:["Khi cả hai số đều nguyên, C++ chỉ giữ phần thương và bỏ phần dư. Đây chính là phép <code>//</code> của Python. Muốn có kết quả thập phân, ít nhất một số phải là số thực: <code>7.0 / 2</code> hoặc <code>(double)7 / 2</code>.","Phép <code>%</code> cho phần dư và cực kỳ hay dùng: kiểm tra chẵn lẻ (<code>n % 2</code>), lấy chữ số cuối (<code>n % 10</code>), kiểm tra chia hết. Một khác biệt nhỏ: với số âm, C++ cho <code>-7 / 2 = -3</code> còn Python <code>-7 // 2 = -4</code>."],
+more:["Khi cả hai số đều nguyên, C++ chỉ giữ phần thương và bỏ phần dư. Đây chính là phép <code>//</code> của Python. Muốn có kết quả thập phân, ít nhất một số phải là số thực: <code>7.0 / 2</code> hoặc <code>(double)7 / 2</code>.","Phép <code>%</code> cho phần dư và cực kỳ hay dùng: kiểm tra chẵn lẻ (<code>n % 2</code>), lấy chữ số cuối (<code>n % 10</code>), kiểm tra chia hết. Một khác biệt nhỏ: với số âm, C++ cho <code>-7 / 2 = -3</code> còn Python <code>-7 // 2 = -4</code>.","Giống toán, C++ có <b>thứ tự ưu tiên</b>: <code>* / %</code> làm trước <code>+ -</code>, cùng mức thì làm từ trái sang phải. Vì vậy <code>2 + 3 * 4</code> bằng 14, còn <code>9 / 2 * 2</code> bằng 8 chứ không phải 9 (vì 9 / 2 = 4 làm trước). Khi không chắc, cứ thêm ngoặc tròn. Một mẹo khác: <code>x++</code> và <code>x += 1</code> giống nhau khi đứng riêng một dòng, nên người mới cứ dùng kiểu nào dễ đọc hơn."],
 py:R`print(7 // 2)   # 3
 print(7 / 2)    # 3.5
 print(2 ** 3)   # 8
@@ -828,7 +1043,13 @@ x++;                 // tang 1`,
 dif:["<code>/</code> giữa hai int trong C++ giống <code>//</code> của Python.","C++ không có <code>**</code>: dùng <code>pow(a, b)</code> trong <code>&lt;cmath&gt;</code> hoặc tự nhân.","<code>and / or / not</code> viết thành <code>&amp;&amp; / || / !</code>.","C++ có <code>x++</code> và <code>x--</code> để tăng, giảm 1."],
 ana:"Chia 17 cái kẹo cho 5 bạn: mỗi bạn được 3 cái, đó là <code>17 / 5</code>. Còn thừa 2 cái không chia được, đó là <code>17 % 5</code>. Kéo thanh trượt để thử với số khác.",
 keys:["<code>+ - * /</code>; <code>%</code> lấy phần dư.","<code>17 / 5 = 3</code> vì cả hai là int.","<code>x += 3</code> nghĩa là <code>x = x + 3</code>.","So sánh <code>== != &lt; &gt; &lt;= &gt;=</code>; logic <code>&amp;&amp; || !</code>."],
-err:[[R`double tb = (7 + 8) / 2;`,R`double tb = (7 + 8) / 2.0;`,"15 / 2 chia nguyên ra 7 rồi mới gán, tb = 7 chứ không phải 7.5."],[R`int x = 2 ** 3;`,R`int x = 2 * 2 * 2;`,"C++ không có **."]],
+err:[[R`double tb = (7 + 8) / 2;`,R`double tb = (7 + 8) / 2.0;`,"15 / 2 chia nguyên ra 7 rồi mới gán, tb = 7 chứ không phải 7.5."],[R`int x = 2 ** 3;`,R`int x = 2 * 2 * 2;`,"C++ không có **."],[R`int x = 3;
+cout << x ^ 2;`,R`int x = 3;
+cout << x * x;`,"^ không phải lũy thừa mà là phép XOR trên bit. Bình phương thì nhân x * x."],
+[R`int a = 7, b = 2;
+double tb = a / b;`,R`int a = 7, b = 2;
+double tb = (double)a / b;`,"a / b chia nguyên ra 3 trước khi gán. Ép một số sang double trước khi chia."],
+[R`if (n % 2 == 1) cout << "le";  // n = -3`,R`if (n % 2 != 0) cout << "le";`,"Với số âm, -3 % 2 bằng -1 chứ không phải 1. Kiểm tra lẻ bằng != 0 thì đúng cả với số âm."]],
 code:R`#include <iostream>
 using namespace std;
 
@@ -847,7 +1068,12 @@ int main() {
     return 0;
 }`,
 steps:[{l:5,d:"Tạo hai biến nguyên a và b.",s:{a:["int","17"],b:["int","5"]}},{l:6,d:"Hai số int chia nhau: 17 / 5 = 3, phần thập phân bị bỏ (giống 17 // 5 trong Python).",o:"3\n"},{l:7,d:"% lấy phần dư: 17 = 5 × 3 + 2.",o:"2\n"},{l:8,d:"17.0 là số thực nên kết quả là số thực.",o:"3.4\n"},{l:9,d:"(double)a đổi a sang số thực trước khi chia.",o:"3.4\n"},{l:11,d:"Tạo x = 10.",s:{x:["int","10"]}},{l:12,d:"x += 3 nghĩa là x = x + 3.",s:{x:["int","13"]}},{l:13,d:"x++ tăng x thêm 1.",s:{x:["int","14"]}},{l:14,d:"In x.",o:"14\n"},{l:15,d:"17 > 5 đúng VÀ 5 > 0 đúng, nên cả biểu thức đúng, in 1.",o:"1\n"},{l:16,d:"Kết thúc."}],
-qz:[["7 / 2 (hai số int) bằng bao nhiêu?",["3.5","3","4","2"],1,"Chia nguyên bỏ phần thập phân, còn 3."],["Số nguyên n là số chẵn khi nào?",["n / 2 == 0","n % 2 == 0","n % 2 == 1","n = 2"],1,"Chia 2 dư 0 nghĩa là chẵn."]],
+qz:[["7 / 2 (hai số int) bằng bao nhiêu?",["3.5","3","4","2"],1,"Chia nguyên bỏ phần thập phân, còn 3."],["Số nguyên n là số chẵn khi nào?",["n / 2 == 0","n % 2 == 0","n % 2 == 1","n = 2"],1,"Chia 2 dư 0 nghĩa là chẵn."],["2 + 3 * 4 bằng bao nhiêu?",["20","14","24","9"],1,"Nhân làm trước cộng: 3 × 4 = 12, rồi 2 + 12 = 14."],
+["n = 538. Biểu thức nào cho chữ số hàng chục (3)?",["n % 10","n / 10 % 10","n / 100","n % 100"],1,"538 / 10 = 53, rồi 53 % 10 = 3."],
+["(double)7 / 2 bằng bao nhiêu?",["3","3.5","4","3.0 rồi mới chia"],1,"Ép 7 thành số thực trước, nên phép chia là chia số thực, ra 3.5."],
+["x = 10; x %= 4; thì x bằng?",["2","2.5","40","6"],0,"x %= 4 nghĩa là x = x % 4, 10 chia 4 dư 2."],
+["Biểu thức !(5 > 3) có giá trị?",["true (1)","false (0)","5","Báo lỗi"],1,"5 > 3 đúng, dấu ! đảo lại thành sai."],
+["Python viết x ** 2. Cách nào trong C++ cho đúng số nguyên x bình phương?",["x ** 2","x ^ 2","x * x","x²"],2,"C++ không có **. Dấu ^ là phép khác (XOR), không phải lũy thừa. Tự nhân x * x là an toàn nhất."]],
 ex:"Nhập một số giây (ví dụ 3725), đổi ra dạng giờ:phút:giây (1:2:5).",
 sol:R`#include <iostream>
 using namespace std;
@@ -860,10 +1086,71 @@ int main() {
     int giay = s % 60;
     cout << gio << ":" << phut << ":" << giay << endl;
     return 0;
+}`,
+ex2:{t:"Tách các chữ số của một số có ba chữ số bằng <code>/</code> và <code>%</code>. Đây là mẹo được dùng rất nhiều trong đề thi.",code:R`#include <iostream>
+using namespace std;
+
+int main() {
+    int n = 472;
+    int tram = n / 100;
+    int chuc = n / 10 % 10;
+    int donVi = n % 10;
+    cout << tram << " " << chuc << " " << donVi << endl;
+    cout << "Tong chu so: " << tram + chuc + donVi << endl;
+    return 0;
+}`,out:"4 7 2\nTong chu so: 13\n"},
+exs:[{t:"Nhập một số giây (ví dụ 3725), đổi ra dạng giờ:phút:giây (1:2:5).",inp:"3725\n",sol:R`#include <iostream>
+using namespace std;
+
+int main() {
+    int s;
+    cin >> s;
+    int gio = s / 3600;
+    int phut = s % 3600 / 60;
+    int giay = s % 60;
+    cout << gio << ":" << phut << ":" << giay << endl;
+    return 0;
 }`},
+{t:"Nhập nhiệt độ độ C (số thực), in ra độ F theo công thức F = C × 9 / 5 + 32. Thử với 37 phải ra 98.6.",inp:"37\n",w:"Nếu C là double thì C * 9 / 5 đã là số thực. Cẩn thận nếu viết 9 / 5 đứng riêng: nó bằng 1.",sol:R`#include <iostream>
+using namespace std;
+
+int main() {
+    double c;
+    cin >> c;
+    cout << c * 9 / 5 + 32 << endl;
+    return 0;
+}`},
+{t:"Nhập số tiền n (đồng) và giá một quyển vở p. In ra số vở mua được nhiều nhất và số tiền còn thừa.",inp:"50000 7000\n",w:"Số vở là n / p, tiền thừa là n % p.",sol:R`#include <iostream>
+using namespace std;
+
+int main() {
+    int n, p;
+    cin >> n >> p;
+    cout << "Mua duoc " << n / p << " quyen, thua " << n % p << " dong" << endl;
+    return 0;
+}`},
+{t:"Có n học sinh, mỗi bàn ngồi được 2 bạn. Nhập n, in ra số bàn ít nhất cần dùng. Ví dụ 7 bạn cần 4 bàn.",inp:"7\n",w:"Chia làm tròn lên: (n + 1) / 2. Tổng quát: (n + k - 1) / k.",sol:R`#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    cout << (n + 1) / 2 << endl;
+    return 0;
+}`}],
+ch:{t:"Nhập một số nguyên dương có đúng 4 chữ số (ví dụ <code>2026</code>). In ra số đảo ngược của nó (<code>6202</code>), chỉ dùng phép tính, chưa dùng vòng lặp.",inp:"2026\n",out:"6202\n",hints:["Tách bốn chữ số: hàng nghìn n / 1000, hàng trăm n / 100 % 10, hàng chục n / 10 % 10, hàng đơn vị n % 10.","Ghép ngược lại: đơn vị × 1000 + chục × 100 + trăm × 10 + nghìn."],sol:R`#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    int a = n / 1000, b = n / 100 % 10, c = n / 10 % 10, d = n % 10;
+    cout << d * 1000 + c * 100 + b * 10 + a << endl;
+    return 0;
+}`,w:"Với số 1200, cách này in ra 21 vì số 0021 không có số 0 ở đầu. Bài 6 sẽ đảo được số có bao nhiêu chữ số cũng được bằng vòng lặp."}},
 {id:"bai-5",t:"Rẽ nhánh if / else",min:20,desc:"if, else if, else, so sánh",fig:"f5",wg:"score",
 intro:"if giúp chương trình lựa chọn. Các nhánh được kiểm tra từ trên xuống, gặp nhánh đúng đầu tiên là vào, các nhánh sau bỏ qua hết.",
-more:["Máy tính đi theo sơ đồ bên: kiểm tra điều kiện thứ nhất, sai thì đi xuống kiểm tra điều kiện tiếp theo. Gặp điều kiện đúng đầu tiên thì làm việc của nhánh đó rồi nhảy ra khỏi cả khối if.","Vì vậy thứ tự các nhánh rất quan trọng: nếu đặt <code>diem &gt;= 5</code> lên đầu thì điểm 9 cũng bị xếp Trung bình. Luôn đặt điều kiện chặt nhất lên trước."],
+more:["Máy tính đi theo sơ đồ bên: kiểm tra điều kiện thứ nhất, sai thì đi xuống kiểm tra điều kiện tiếp theo. Gặp điều kiện đúng đầu tiên thì làm việc của nhánh đó rồi nhảy ra khỏi cả khối if.","Vì vậy thứ tự các nhánh rất quan trọng: nếu đặt <code>diem &gt;= 5</code> lên đầu thì điểm 9 cũng bị xếp Trung bình. Luôn đặt điều kiện chặt nhất lên trước.","Điều kiện có thể ghép bằng <code>&amp;&amp;</code> (và), <code>||</code> (hoặc), <code>!</code> (không). C++ dừng tính ngay khi đã biết kết quả: với <code>a &amp;&amp; b</code>, nếu a sai thì b không được tính nữa. Nhờ vậy <code>b != 0 &amp;&amp; a / b &gt; 2</code> không bao giờ chia cho 0. Một lưu ý nữa: viết <code>if</code> không có ngoặc nhọn thì chỉ <b>một</b> câu lệnh ngay sau thuộc về if, dù bạn thụt lề bao nhiêu. Người mới nên luôn viết ngoặc nhọn."],
 py:R`if diem >= 8:
     print("Gioi")
 elif diem >= 6.5:
@@ -882,7 +1169,16 @@ ana:"if giống biển chỉ đường ở ngã tư: kiểm tra điều kiện r
 keys:["Điều kiện nằm trong ngoặc tròn: <code>if (diem &gt;= 8)</code>.","<code>=</code> là gán, <code>==</code> là so sánh.","Nhánh cuối <code>else</code> bắt mọi trường hợp còn lại."],
 err:[[R`if (x = 5)`,R`if (x == 5)`,"Một dấu = là gán, điều kiện luôn đúng."],[R`if (x > 0);
     cout << "Duong";`,R`if (x > 0)
-    cout << "Duong";`,"Dấu ; sau if làm thân if rỗng, dòng cout luôn chạy."]],
+    cout << "Duong";`,"Dấu ; sau if làm thân if rỗng, dòng cout luôn chạy."],[R`if (0 < x < 10)`,R`if (0 < x && x < 10)`,"0 < x cho 0 hoặc 1, mà 0 và 1 luôn nhỏ hơn 10, nên điều kiện sai luôn đúng."],
+[R`if (diem >= 5) {
+    cout << "Dau";
+} if (diem >= 8) {
+    cout << "Gioi";
+}`,R`if (diem >= 8) {
+    cout << "Gioi";
+} else if (diem >= 5) {
+    cout << "Dau";
+}`,"Hai if riêng biệt nên điểm 9 in cả Dau và Gioi. Muốn chỉ chọn một nhánh thì dùng else if, điều kiện chặt đặt trước."]],
 code:R`#include <iostream>
 using namespace std;
 
@@ -903,7 +1199,12 @@ int main() {
     return 0;
 }`,
 steps:[{l:5,d:"Tạo biến diem, chưa có giá trị.",s:{diem:["double","?"]}},{l:6,d:"In lời nhắc.",o:"Nhap diem: "},{l:7,d:"Người dùng nhập 7.2.",s:{diem:["double","7.2"]},o:"[[7.2]]\n"},{l:9,d:"Kiểm tra 7.2 >= 8: sai, nhảy qua khối này."},{l:11,d:"Kiểm tra 7.2 >= 6.5: đúng, vào khối này."},{l:12,d:"In Kha.",o:"Kha\n"},{l:17,d:"Đã vào một nhánh nên các nhánh còn lại bị bỏ qua hết, nhảy ra khỏi cả khối if."},{l:18,d:"Kết thúc."}],
-qz:[["if (x = 5) có vấn đề gì?",["Không sao cả","Gán 5 cho x nên điều kiện luôn đúng","Luôn báo lỗi biên dịch","Đang so sánh x với 5"],1,"Đây là phép gán. Phải viết x == 5."],["Với diem = 8, chương trình trên in gì?",["Gioi","Kha","Gioi rồi Kha","Không in gì"],0,"Nhánh đầu đúng, các nhánh sau bị bỏ qua."]],
+qz:[["if (x = 5) có vấn đề gì?",["Không sao cả","Gán 5 cho x nên điều kiện luôn đúng","Luôn báo lỗi biên dịch","Đang so sánh x với 5"],1,"Đây là phép gán. Phải viết x == 5."],["Với diem = 8, chương trình trên in gì?",["Gioi","Kha","Gioi rồi Kha","Không in gì"],0,"Nhánh đầu đúng, các nhánh sau bị bỏ qua."],["x = 15. if (x > 10 && x < 20) có đúng không?",["Đúng","Sai","Báo lỗi","Tùy máy"],0,"Cả hai vế đều đúng nên && cho đúng."],
+["Python viết if 0 < x < 10:. C++ viết đúng thế nào?",["if (0 < x < 10)","if (0 < x && x < 10)","if (0 < x and < 10)","if x in (0, 10)"],1,"C++ không hiểu chuỗi so sánh như Python. 0 < x < 10 vẫn biên dịch nhưng sai nghĩa."],
+["if (n > 0) a++; b++; (không có ngoặc nhọn). Khi n = -1 thì sao?",["Cả a và b đều không đổi","a không đổi, b vẫn tăng","Cả hai đều tăng","Báo lỗi"],1,"Không có ngoặc nhọn, chỉ a++ thuộc về if. b++ luôn chạy."],
+["Kết quả của (5 > 3 || 2 > 9)?",["true","false","Báo lỗi","2"],0,"|| chỉ cần một vế đúng."],
+["int t = 5; cout << (t > 3 ? \"A\" : \"B\"); in ra gì?",["A","B","AB","5"],0,"t > 3 đúng nên chọn \"A\"."],
+["Muốn kiểm tra n là số có hai chữ số (kể cả âm, như -42) thì điều kiện nào đúng?",["n >= 10 && n <= 99","(n >= 10 && n <= 99) || (n >= -99 && n <= -10)","n >= 10 || n <= 99","n / 10 > 0"],1,"Phải ghép hai khoảng bằng ||. Mỗi khoảng là hai điều kiện ghép bằng &&."]],
 ex:"Nhập một năm, cho biết có phải năm nhuận không. Năm nhuận chia hết cho 400, hoặc chia hết cho 4 nhưng không chia hết cho 100.",
 sol:R`#include <iostream>
 using namespace std;
@@ -917,10 +1218,88 @@ int main() {
         cout << "Khong phai nam nhuan" << endl;
     }
     return 0;
+}`,
+ex2:{t:"Toán tử ba ngôi <code>điềuKiện ? a : b</code> là cách viết gọn của if/else khi chỉ cần chọn một giá trị, giống <code>a if điềuKiện else b</code> của Python.",code:R`#include <iostream>
+using namespace std;
+
+int main() {
+    int a = 7, b = 12;
+    int lon = (a > b) ? a : b;
+    cout << "So lon hon: " << lon << endl;
+    cout << (a % 2 == 0 ? "chan" : "le") << endl;
+    return 0;
+}`,out:"So lon hon: 12\nle\n"},
+exs:[{t:"Nhập một năm, cho biết có phải năm nhuận không. Năm nhuận chia hết cho 400, hoặc chia hết cho 4 nhưng không chia hết cho 100.",inp:"2024\n",sol:R`#include <iostream>
+using namespace std;
+
+int main() {
+    int nam;
+    cin >> nam;
+    if (nam % 400 == 0 || (nam % 4 == 0 && nam % 100 != 0)) {
+        cout << "Nam nhuan" << endl;
+    } else {
+        cout << "Khong phai nam nhuan" << endl;
+    }
+    return 0;
 }`},
+{t:"Nhập ba số nguyên, in ra số lớn nhất.",inp:"4 11 7\n",w:"Giả sử số đầu là lớn nhất, rồi so lần lượt với hai số còn lại.",sol:R`#include <iostream>
+using namespace std;
+
+int main() {
+    int a, b, c;
+    cin >> a >> b >> c;
+    int lon = a;
+    if (b > lon) lon = b;
+    if (c > lon) lon = c;
+    cout << lon << endl;
+    return 0;
+}`},
+{t:"Nhập ba cạnh a, b, c. In ra <code>Tam giac</code> nếu ba cạnh tạo được tam giác (tổng hai cạnh bất kỳ lớn hơn cạnh còn lại), ngược lại in <code>Khong</code>.",inp:"3 4 5\n",w:"Cần cả ba điều kiện a + b > c, a + c > b, b + c > a cùng đúng.",sol:R`#include <iostream>
+using namespace std;
+
+int main() {
+    int a, b, c;
+    cin >> a >> b >> c;
+    if (a + b > c && a + c > b && b + c > a) cout << "Tam giac" << endl;
+    else cout << "Khong" << endl;
+    return 0;
+}`},
+{t:"Tiền điện: 50 số đầu giá 1800 đồng/số, từ số 51 trở đi giá 2500 đồng/số. Nhập số điện đã dùng, in ra tiền phải trả.",inp:"80\n",w:"Nếu dùng không quá 50 số thì chỉ có một mức giá. Nếu nhiều hơn thì 50 số đầu tính giá thấp, phần còn lại tính giá cao.",sol:R`#include <iostream>
+using namespace std;
+
+int main() {
+    int so;
+    cin >> so;
+    long long tien;
+    if (so <= 50) tien = so * 1800LL;
+    else tien = 50 * 1800LL + (so - 50) * 2500LL;
+    cout << tien << endl;
+    return 0;
+}`}],
+ch:{t:"Nhập ngày, tháng, năm. In ra ngày hôm sau theo dạng <code>ngay thang nam</code>. Ví dụ <code>28 2 2024</code> cho <code>29 2 2024</code>, còn <code>31 12 2025</code> cho <code>1 1 2026</code>.",inp:"28 2 2024\n",out:"29 2 2024\n",hints:["Trước hết tính số ngày của tháng đang xét: tháng 4, 6, 9, 11 có 30 ngày; tháng 2 có 29 ngày nếu năm nhuận, không thì 28; còn lại 31.","Nếu ngày nhỏ hơn số ngày của tháng thì chỉ tăng ngày. Nếu không thì về ngày 1 và tăng tháng; tháng vượt 12 thì về tháng 1 và tăng năm."],sol:R`#include <iostream>
+using namespace std;
+
+int main() {
+    int d, m, y;
+    cin >> d >> m >> y;
+    int soNgay = 31;
+    if (m == 4 || m == 6 || m == 9 || m == 11) soNgay = 30;
+    else if (m == 2) {
+        bool nhuan = (y % 400 == 0) || (y % 4 == 0 && y % 100 != 0);
+        soNgay = nhuan ? 29 : 28;
+    }
+    if (d < soNgay) d++;
+    else {
+        d = 1;
+        m++;
+        if (m > 12) { m = 1; y++; }
+    }
+    cout << d << " " << m << " " << y << endl;
+    return 0;
+}`,w:"Bài này hay gặp ở đề cấp quận. Điểm mấu chốt là chia trường hợp gọn gàng và thử đủ các ngày biên: cuối tháng 2, cuối tháng 30 ngày, cuối năm."}},
 {id:"bai-6",t:"Vòng lặp for và while",min:25,desc:"for, while, break, continue",fig:"f6",
 intro:"Vòng lặp làm một việc nhiều lần. Dùng for khi biết trước số lần, while khi lặp đến lúc điều kiện sai.",
-more:["Vòng for có ba phần trong ngoặc, cách nhau bằng dấu chấm phẩy: <b>khởi tạo</b> chạy đúng một lần lúc đầu, <b>điều kiện</b> được kiểm tra trước mỗi vòng, <b>bước nhảy</b> chạy sau mỗi vòng. Sơ đồ bên cho thấy vòng quay đó.","<code>for (int i = 0; i &lt; n; i++)</code> chính là <code>for i in range(n)</code> của Python. Bạn sẽ viết mẫu này hàng trăm lần: bắt đầu từ 0, dùng dấu &lt; chứ không phải &lt;=."],
+more:["Vòng for có ba phần trong ngoặc, cách nhau bằng dấu chấm phẩy: <b>khởi tạo</b> chạy đúng một lần lúc đầu, <b>điều kiện</b> được kiểm tra trước mỗi vòng, <b>bước nhảy</b> chạy sau mỗi vòng. Sơ đồ bên cho thấy vòng quay đó.","<code>for (int i = 0; i &lt; n; i++)</code> chính là <code>for i in range(n)</code> của Python. Bạn sẽ viết mẫu này hàng trăm lần: bắt đầu từ 0, dùng dấu &lt; chứ không phải &lt;=.","Vòng lặp lồng nhau là một vòng lặp nằm trong thân vòng lặp khác. Vòng trong chạy <b>trọn vẹn</b> cho mỗi lượt của vòng ngoài, nên hai vòng mỗi vòng n lượt thì thân trong cùng chạy n × n lần. Với n = 1000 là một triệu lần, máy vẫn chạy nhanh; nhưng n = 100000 thì thành 10 tỷ lần, quá chậm. Bài 16 sẽ dạy cách ước lượng này. Ngoài ra còn vòng <code>do { ... } while (điềuKiện);</code>, chạy thân ít nhất một lần rồi mới kiểm tra, hợp với việc hỏi lại người dùng cho tới khi nhập đúng."],
 py:R`for i in range(1, 4):
     print(i)
 
@@ -943,7 +1322,18 @@ err:[[R`for (int i = 0; i <= 5; i++) // muon 5 lan`,R`for (int i = 0; i < 5; i++
 }`,R`while (n > 0) {
     tong += n % 10;
     n /= 10;
-}`,"Quên giảm n nên vòng lặp không bao giờ dừng."]],
+}`,"Quên giảm n nên vòng lặp không bao giờ dừng."],[R`for (int i = 0; i < 5; i++);
+{
+    cout << i;
+}`,R`for (int i = 0; i < 5; i++)
+{
+    cout << i;
+}`,"Dấu ; ngay sau for làm thân vòng lặp rỗng. Khối { } bên dưới không thuộc vòng for, và i đã hết tồn tại nên g++ báo lỗi."],
+[R`for (int i = 0; i < n; i++)
+    for (int i = 0; i < n; i++)
+        cout << i;`,R`for (int i = 0; i < n; i++)
+    for (int j = 0; j < n; j++)
+        cout << j;`,"Vòng trong dùng lại tên i che mất i của vòng ngoài, rất dễ nhầm. Đặt tên khác như j, k."]],
 code:R`#include <iostream>
 using namespace std;
 
@@ -961,7 +1351,12 @@ int main() {
     return 0;
 }`,
 steps:[{l:5,d:"Khởi tạo i = 1. Kiểm tra 1 <= 3: đúng, vào vòng lặp.",s:{i:["int","1"]}},{l:6,d:"Lượt 1.",o:"3 x 1 = 3\n"},{l:5,d:"i++ thành 2. Kiểm tra 2 <= 3: đúng.",s:{i:["int","2"]}},{l:6,d:"Lượt 2.",o:"3 x 2 = 6\n"},{l:5,d:"i thành 3. 3 <= 3: vẫn đúng.",s:{i:["int","3"]}},{l:6,d:"Lượt 3.",o:"3 x 3 = 9\n"},{l:5,d:"i thành 4. 4 <= 3: sai, thoát vòng lặp.",s:{i:["int","4"]}},{l:9,d:"i chỉ sống bên trong vòng for nên biến mất. Tạo n và tong.",x:["i"],s:{n:["int","2024"],tong:["int","0"]}},{l:11,d:"2024 > 0 đúng. n % 10 = 4 là chữ số cuối, cộng vào tong.",s:{tong:["int","4"]}},{l:12,d:"n /= 10 bỏ chữ số cuối: 2024 thành 202.",s:{n:["int","202"]}},{l:11,d:"Chữ số cuối là 2, tong = 6.",s:{tong:["int","6"]}},{l:12,d:"202 thành 20.",s:{n:["int","20"]}},{l:11,d:"Chữ số cuối là 0, tong vẫn là 6.",s:{tong:["int","6"]}},{l:12,d:"20 thành 2.",s:{n:["int","2"]}},{l:11,d:"Chữ số cuối là 2, tong = 8.",s:{tong:["int","8"]}},{l:12,d:"2 thành 0.",s:{n:["int","0"]}},{l:10,d:"Kiểm tra 0 > 0: sai, thoát while."},{l:14,d:"2 + 0 + 2 + 4 = 8.",o:"Tong chu so: 8\n"}],
-qz:[["for (int i = 0; i < 5; i++) chạy bao nhiêu lần?",["4","5","6","Vô hạn"],1,"i lần lượt là 0, 1, 2, 3, 4: năm lần."],["Vòng for nào giống for i in range(2, 6) của Python?",["for (int i = 2; i <= 6; i++)","for (int i = 2; i < 6; i++)","for (int i = 0; i < 6; i++)","for (int i = 2; i < 6; i += 2)"],1,"range(2, 6) gồm 2, 3, 4, 5: dừng trước 6."]],
+qz:[["for (int i = 0; i < 5; i++) chạy bao nhiêu lần?",["4","5","6","Vô hạn"],1,"i lần lượt là 0, 1, 2, 3, 4: năm lần."],["Vòng for nào giống for i in range(2, 6) của Python?",["for (int i = 2; i <= 6; i++)","for (int i = 2; i < 6; i++)","for (int i = 0; i < 6; i++)","for (int i = 2; i < 6; i += 2)"],1,"range(2, 6) gồm 2, 3, 4, 5: dừng trước 6."],["for (int i = 10; i > 0; i -= 2) chạy bao nhiêu lượt?",["4","5","6","10"],1,"i lần lượt là 10, 8, 6, 4, 2: năm lượt, tới 0 thì dừng."],
+["range(10, 0, -1) của Python viết bằng for nào?",["for (int i = 10; i > 0; i--)","for (int i = 10; i >= 0; i--)","for (int i = 0; i < 10; i++)","for (int i = 10; i > 0; i++)"],0,"Bắt đầu 10, dừng trước 0, mỗi bước giảm 1."],
+["Hai vòng lồng nhau, mỗi vòng chạy 5 lượt. Thân vòng trong chạy bao nhiêu lần?",["5","10","25","50"],2,"Vòng trong chạy đủ 5 lần cho mỗi lượt của vòng ngoài: 5 × 5 = 25."],
+["break nằm trong vòng trong của hai vòng lồng nhau thì thoát khỏi đâu?",["Cả hai vòng","Chỉ vòng trong","Chỉ vòng ngoài","Thoát khỏi chương trình"],1,"break chỉ thoát vòng lặp gần nó nhất."],
+["Khác biệt của do-while so với while là gì?",["do-while nhanh hơn","do-while chạy thân ít nhất một lần","do-while không cần điều kiện","Không khác gì"],1,"do-while kiểm tra điều kiện ở cuối, nên thân chạy ít nhất một lần."],
+["int s = 0; for (int i = 1; i <= 100; i++) s += i; thì s bằng?",["100","5050","5000","101"],1,"Tổng 1 đến 100 là 100 × 101 / 2 = 5050."]],
 ex:"In ra tất cả các số nguyên tố nhỏ hơn 50.",
 sol:R`#include <iostream>
 using namespace std;
@@ -976,10 +1371,91 @@ int main() {
     }
     cout << endl;
     return 0;
+}`,
+ex2:{t:"Hai vòng lặp lồng nhau in ra một hình tam giác số. Vòng ngoài chọn dòng, vòng trong in các số trên dòng đó.",code:R`#include <iostream>
+using namespace std;
+
+int main() {
+    for (int i = 1; i <= 4; i++) {
+        for (int j = 1; j <= i; j++) {
+            cout << j << " ";
+        }
+        cout << endl;
+    }
+    return 0;
+}`,out:"1 \n1 2 \n1 2 3 \n1 2 3 4 \n"},
+exs:[{t:"In ra tất cả các số nguyên tố nhỏ hơn 50.",sol:R`#include <iostream>
+using namespace std;
+
+int main() {
+    for (int n = 2; n < 50; n++) {
+        bool nguyenTo = true;
+        for (int i = 2; i * i <= n; i++) {
+            if (n % i == 0) { nguyenTo = false; break; }
+        }
+        if (nguyenTo) cout << n << " ";
+    }
+    cout << endl;
+    return 0;
 }`},
+{t:"Nhập n, tính tổng các số chẵn từ 1 tới n.",inp:"10\n",w:"Bắt đầu từ 2, mỗi bước tăng 2.",sol:R`#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    long long tong = 0;
+    for (int i = 2; i <= n; i += 2) tong += i;
+    cout << tong << endl;
+    return 0;
+}`},
+{t:"Nhập một số nguyên dương n (có thể nhiều chữ số), in ra số đảo ngược. Ví dụ 12345 cho 54321.",inp:"12345\n",w:"Lấy chữ số cuối bằng n % 10, ghép vào kết quả bằng kq = kq * 10 + chữ số, rồi bỏ chữ số cuối bằng n /= 10.",sol:R`#include <iostream>
+using namespace std;
+
+int main() {
+    long long n, kq = 0;
+    cin >> n;
+    while (n > 0) {
+        kq = kq * 10 + n % 10;
+        n /= 10;
+    }
+    cout << kq << endl;
+    return 0;
+}`},
+{t:"Nhập n, in bảng cửu chương từ 1 tới n, mỗi dòng là bảng của một số, ví dụ dòng 2 là <code>2 4 6 8 10 12 14 16 18 20</code>.",inp:"3\n",w:"Vòng ngoài chọn số i, vòng trong nhân i với 1 đến 10.",sol:R`#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    for (int i = 1; i <= n; i++) {
+        for (int j = 1; j <= 10; j++) cout << i * j << " ";
+        cout << endl;
+    }
+    return 0;
+}`}],
+ch:{t:"Một số hoàn hảo bằng tổng các ước nhỏ hơn nó, ví dụ 6 = 1 + 2 + 3. Nhập n, in ra mọi số hoàn hảo không vượt quá n, cách nhau bằng dấu cách.",inp:"10000\n",out:"6 28 496 8128 \n",hints:["Với mỗi số x, tính tổng các ước nhỏ hơn x bằng một vòng lặp, rồi so với x.","Duyệt ước đến x - 1 sẽ chậm với n = 10000 (khoảng 50 triệu phép tính, vẫn chạy được). Nhanh hơn: ước đi theo cặp i và x / i, nên chỉ cần duyệt i tới khi i * i <= x."],sol:R`#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    for (int x = 2; x <= n; x++) {
+        int tong = 1;   // 1 la uoc cua moi so
+        for (int i = 2; i * i <= x; i++) {
+            if (x % i == 0) {
+                tong += i;
+                if (i != x / i) tong += x / i;
+            }
+        }
+        if (tong == x) cout << x << " ";
+    }
+    cout << endl;
+    return 0;
+}`,w:"Mẹo duyệt ước theo cặp tới căn bậc hai sẽ gặp lại ở bài 20 (Số học). Nhớ xử lý trường hợp i bằng x / i để khỏi cộng hai lần."}},
 {id:"bai-7",t:"Mảng và vector",min:30,desc:"Mảng tĩnh, vector, duyệt phần tử",fig:"f7",
 intro:"Mảng lưu nhiều giá trị cùng kiểu dưới một tên, xếp thành dãy ô liền nhau. vector là phiên bản tự co giãn, giống list của Python.",
-more:["Mảng là một dãy ô nhớ nằm sát nhau. Vì các ô cách đều nhau, máy tính tính ngay ra vị trí của <code>diem[3]</code>: địa chỉ ô đầu cộng 3 lần kích thước một ô. Đó cũng là lý do chỉ số bắt đầu từ 0: ô đầu tiên cách chính nó 0 bước.","Mảng tĩnh có kích thước cố định từ lúc khai báo. <code>vector</code> giống list của Python: thêm bớt thoải mái, biết độ dài của mình. Khi mới học, cứ dùng vector cho tiện. Khác list ở chỗ mọi phần tử phải cùng kiểu."],
+more:["Mảng là một dãy ô nhớ nằm sát nhau. Vì các ô cách đều nhau, máy tính tính ngay ra vị trí của <code>diem[3]</code>: địa chỉ ô đầu cộng 3 lần kích thước một ô. Đó cũng là lý do chỉ số bắt đầu từ 0: ô đầu tiên cách chính nó 0 bước.","Mảng tĩnh có kích thước cố định từ lúc khai báo. <code>vector</code> giống list của Python: thêm bớt thoải mái, biết độ dài của mình. Khi mới học, cứ dùng vector cho tiện. Khác list ở chỗ mọi phần tử phải cùng kiểu.","Có ba cách tạo vector hay dùng: <code>vector&lt;int&gt; v;</code> (rỗng, thêm dần bằng <code>push_back</code>), <code>vector&lt;int&gt; v(n);</code> (có sẵn n ô, mỗi ô bằng 0, rồi đọc vào <code>v[i]</code>), và <code>vector&lt;int&gt; v(n, x);</code> (n ô đều bằng x). Thư viện <code>&lt;algorithm&gt;</code> có sẵn nhiều hàm làm việc trên cả vector: <code>sort</code> sắp xếp, <code>reverse</code> đảo ngược, <code>max_element</code> tìm phần tử lớn nhất. Bài 13 sẽ học kỹ sắp xếp."],
 py:R`a = [4, 2, 7]
 a.append(9)
 print(len(a))     # 4
@@ -997,7 +1473,14 @@ err:[[R`int a[5];
 a[5] = 1;`,R`int a[5];
 a[4] = 1;`,"Chỉ số lớn nhất là 4. Ghi vào a[5] làm hỏng bộ nhớ."],[R`vector<int> v;
 v[0] = 3;`,R`vector<int> v;
-v.push_back(3);`,"vector rỗng chưa có ô số 0 để gán."]],
+v.push_back(3);`,"vector rỗng chưa có ô số 0 để gán."],[R`vector<int> a(5);
+for (int i = 1; i <= 5; i++) cin >> a[i];`,R`vector<int> a(5);
+for (int i = 0; i < 5; i++) cin >> a[i];`,"Chỉ số chạy từ 0 đến 4. Vòng sai ghi vào a[5] nằm ngoài vector."],
+[R`int n;
+cin >> n;
+int a[n];`,R`int n;
+cin >> n;
+vector<int> a(n);`,"Mảng có kích thước là biến không thuộc chuẩn C++, có trình biên dịch không chấp nhận và dễ tràn bộ nhớ với n lớn. Dùng vector."]],
 code:R`#include <iostream>
 #include <vector>
 using namespace std;
@@ -1020,7 +1503,12 @@ int main() {
     return 0;
 }`,
 steps:[{l:6,d:"Mảng 5 ô liền nhau, đánh số từ 0 đến 4.",s:{diem:D(-1)}},{l:7,d:"Tạm coi ô đầu tiên diem[0] = 7 là lớn nhất.",s:{diem:D(0),lonNhat:["int","7"]}},{l:9,d:"i = 1: diem[1] = 9 > 7, cập nhật lonNhat = 9.",s:{i:["int","1"],diem:D(1),lonNhat:["int","9"]}},{l:9,d:"i = 2: diem[2] = 6 không lớn hơn 9, giữ nguyên.",s:{i:["int","2"],diem:D(2)}},{l:9,d:"i = 3: diem[3] = 8 không lớn hơn 9.",s:{i:["int","3"],diem:D(3)}},{l:9,d:"i = 4: diem[4] = 10 > 9, cập nhật lonNhat = 10.",s:{i:["int","4"],diem:D(4),lonNhat:["int","10"]}},{l:11,d:"i = 5 thì 5 < 5 sai, thoát vòng lặp. In kết quả.",x:["i"],s:{diem:D(-1)},o:"Diem cao nhat: 10\n"},{l:13,d:"vector rỗng, giống a = [] trong Python.",s:{v:["vector<int>",{arr:[]}]}},{l:14,d:"push_back thêm 4 vào cuối, giống append.",s:{v:["vector<int>",{arr:[4],hi:0}]}},{l:15,d:"Thêm 2, vector tự dài ra.",s:{v:["vector<int>",{arr:[4,2],hi:1}]}},{l:16,d:"Thêm 7.",s:{v:["vector<int>",{arr:[4,2,7],hi:2}]}},{l:17,d:"size() cho biết số phần tử, giống len().",o:"So phan tu: 3\n"},{l:18,d:"Duyệt lần lượt từng phần tử x trong v.",o:"4 2 7 "},{l:19,d:"Xuống dòng. Xong.",o:"\n"}],
-qz:[["int a[5]; phần tử cuối cùng là?",["a[5]","a[4]","a[-1]","a[6]"],1,"Chỉ số chạy từ 0 đến 4, và C++ không có chỉ số âm."],["a.append(x) của Python viết trong C++ là?",["a.add(x)","a.push_back(x)","a.append(x)","a[a.size()] = x"],1,"push_back thêm vào cuối vector."]],
+qz:[["int a[5]; phần tử cuối cùng là?",["a[5]","a[4]","a[-1]","a[6]"],1,"Chỉ số chạy từ 0 đến 4, và C++ không có chỉ số âm."],["a.append(x) của Python viết trong C++ là?",["a.add(x)","a.push_back(x)","a.append(x)","a[a.size()] = x"],1,"push_back thêm vào cuối vector."],["vector<int> v(4); thì v có gì?",["Một phần tử bằng 4","4 phần tử đều bằng 0","Rỗng","4 phần tử giá trị rác"],1,"Ngoặc tròn với một số là số phần tử, vector tự gán 0 cho mỗi ô."],
+["vector<int> v = {3, 8, 1}; v.push_back(5); thì v.size() bằng?",["3","4","5","8"],1,"Thêm một phần tử vào 3 phần tử sẵn có, thành 4."],
+["Cách nào lấy phần tử cuối của vector v (không rỗng)?",["v[-1]","v[v.size()]","v.back()","v.last()"],2,"C++ không có chỉ số âm. v.back() hoặc v[v.size() - 1]."],
+["for (int x : v) x = 0; có làm mọi phần tử của v bằng 0 không?",["Có","Không, vì x chỉ là bản sao","Báo lỗi","Chỉ phần tử đầu bằng 0"],1,"x là bản sao. Muốn sửa phải viết for (int &x : v), sẽ học ở bài 10."],
+["Mảng int a[100]; khai báo bên ngoài main thì các ô bằng bao nhiêu?",["Giá trị rác","0","100","Báo lỗi"],1,"Biến và mảng toàn cục được tự gán 0. Trong main thì không."],
+["sort(a.begin(), a.end()); với a = {5, 2, 8} thì a thành?",["{8, 5, 2}","{2, 5, 8}","{5, 2, 8}","{2, 8, 5}"],1,"sort mặc định sắp tăng dần."]],
 ex:"Nhập n, rồi nhập n số nguyên. In ra trung bình cộng và số lượng số chẵn.",
 sol:R`#include <iostream>
 #include <vector>
@@ -1040,10 +1528,111 @@ int main() {
     cout << "Trung binh: " << (double)tong / n << endl;
     cout << "So chan: " << soChan << endl;
     return 0;
+}`,
+ex2:{t:"Đọc n số vào vector có sẵn n ô, rồi dùng các hàm có sẵn để sắp xếp, đảo ngược và tìm số lớn nhất.",code:R`#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    vector<int> a(n);
+    for (int i = 0; i < n; i++) cin >> a[i];
+    sort(a.begin(), a.end());
+    for (int x : a) cout << x << " ";
+    cout << endl;
+    reverse(a.begin(), a.end());
+    cout << "Dau tien: " << a[0] << endl;
+    cout << "Lon nhat: " << *max_element(a.begin(), a.end()) << endl;
+    return 0;
+}`,out:"[[5]]\n[[4 1 9 3 7]]\n1 3 4 7 9 \nDau tien: 9\nLon nhat: 9\n"},
+exs:[{t:"Nhập n, rồi nhập n số nguyên. In ra trung bình cộng và số lượng số chẵn.",inp:"4\n2 7 4 9\n",sol:R`#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    vector<int> a(n);
+    long long tong = 0;
+    int soChan = 0;
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+        tong += a[i];
+        if (a[i] % 2 == 0) soChan++;
+    }
+    cout << "Trung binh: " << (double)tong / n << endl;
+    cout << "So chan: " << soChan << endl;
+    return 0;
 }`},
+{t:"Nhập n số, in ra chúng theo thứ tự ngược lại.",inp:"5\n1 2 3 4 5\n",w:"Duyệt i từ n - 1 về 0.",sol:R`#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    vector<int> a(n);
+    for (int i = 0; i < n; i++) cin >> a[i];
+    for (int i = n - 1; i >= 0; i--) cout << a[i] << " ";
+    cout << endl;
+    return 0;
+}`},
+{t:"Nhập n số, in ra vị trí (đánh số từ 1) của số lớn nhất. Nếu có nhiều số bằng nhau thì in vị trí đầu tiên.",inp:"6\n3 9 2 9 5 1\n",w:"Lưu cả giá trị lớn nhất và vị trí của nó. Chỉ cập nhật khi gặp số lớn hơn hẳn (dấu >), không cập nhật khi bằng.",sol:R`#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    vector<int> a(n);
+    for (int i = 0; i < n; i++) cin >> a[i];
+    int vt = 0;
+    for (int i = 1; i < n; i++)
+        if (a[i] > a[vt]) vt = i;
+    cout << vt + 1 << endl;
+    return 0;
+}`},
+{t:"Nhập n số và một số x. Đếm xem x xuất hiện bao nhiêu lần, và in ra các vị trí (từ 1) mà x xuất hiện.",inp:"7\n4 2 4 4 1 2 4\n4\n",w:"Một vòng lặp vừa đếm, vừa cất vị trí vào một vector khác.",sol:R`#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    int n, x;
+    cin >> n;
+    vector<int> a(n);
+    for (int i = 0; i < n; i++) cin >> a[i];
+    cin >> x;
+    vector<int> vt;
+    for (int i = 0; i < n; i++)
+        if (a[i] == x) vt.push_back(i + 1);
+    cout << vt.size() << endl;
+    for (int p : vt) cout << p << " ";
+    cout << endl;
+    return 0;
+}`}],
+ch:{t:"Nhập n số nguyên. In ra độ dài của <b>đoạn liên tiếp tăng dần dài nhất</b>. Ví dụ <code>1 3 5 4 6 8 9 2</code> có đoạn <code>4 6 8 9</code> dài 4.",inp:"8\n1 3 5 4 6 8 9 2\n",out:"4\n",hints:["Đi từ trái sang phải, giữ độ dài của đoạn tăng đang kết thúc tại vị trí hiện tại.","Nếu a[i] > a[i-1] thì đoạn hiện tại dài thêm 1, ngược lại bắt đầu lại từ 1. Sau mỗi bước, cập nhật đáp án lớn nhất."],sol:R`#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    vector<int> a(n);
+    for (int i = 0; i < n; i++) cin >> a[i];
+    int dai = 1, best = 1;
+    for (int i = 1; i < n; i++) {
+        if (a[i] > a[i - 1]) dai++;
+        else dai = 1;
+        if (dai > best) best = dai;
+    }
+    cout << best << endl;
+    return 0;
+}`,w:"Chỉ một vòng lặp O(n). Ý tưởng giữ trạng thái \"đoạn tốt nhất kết thúc tại i\" sẽ quay lại ở bài Quy hoạch động."}},
 {id:"bai-8",t:"Hàm",min:25,desc:"Tham số, return, void",fig:"f8",
 intro:"Hàm gói một đoạn code thành một khối có tên, gọi lại bao nhiêu lần cũng được. Giống def trong Python, nhưng phải ghi rõ kiểu.",
-more:["Hàm nhận đầu vào (tham số), xử lý, rồi trả ra kết quả bằng <code>return</code>. Trong C++, bạn ghi rõ kiểu của từng tham số và kiểu của kết quả, như dán nhãn trên cửa vào và cửa ra của cỗ máy.","Khi gọi hàm, giá trị được <b>chép</b> vào tham số. Hàm làm việc với bản chép đó, nên sửa tham số bên trong hàm không ảnh hưởng biến bên ngoài. Bài 10 sẽ chỉ cách thay đổi điều này."],
+more:["Hàm nhận đầu vào (tham số), xử lý, rồi trả ra kết quả bằng <code>return</code>. Trong C++, bạn ghi rõ kiểu của từng tham số và kiểu của kết quả, như dán nhãn trên cửa vào và cửa ra của cỗ máy.","Khi gọi hàm, giá trị được <b>chép</b> vào tham số. Hàm làm việc với bản chép đó, nên sửa tham số bên trong hàm không ảnh hưởng biến bên ngoài. Bài 10 sẽ chỉ cách thay đổi điều này.","Một hàm có thể gọi một hàm khác, và <code>return</code> kết thúc hàm <b>ngay lập tức</b>, kể cả khi đang ở giữa vòng lặp. Mẹo này giúp viết hàm kiểm tra rất gọn: gặp trường hợp sai thì <code>return false;</code> luôn, đi hết vòng lặp mà không sai thì <code>return true;</code>. Chia bài toán thành nhiều hàm nhỏ, mỗi hàm làm một việc và có tên nói rõ việc đó, giúp code dễ đọc và dễ tìm lỗi hơn nhiều so với viết tất cả trong main."],
 py:R`def binh_phuong(x):
     return x * x
 
@@ -1063,7 +1652,19 @@ err:[[R`int tong(int a, b)`,R`int tong(int a, int b)`,"Mỗi tham số phải c�
     x * 2;
 }`,R`int gapDoi(int x) {
     return x * 2;
-}`,"Quên return thì kết quả là rác."]],
+}`,"Quên return thì kết quả là rác."],[R`int main() {
+    cout << gapDoi(4);
+}
+int gapDoi(int x) { return x * 2; }`,R`int gapDoi(int x) { return x * 2; }
+int main() {
+    cout << gapDoi(4);
+}`,"g++ đọc từ trên xuống, tới dòng gọi gapDoi vẫn chưa biết hàm này. Viết hàm lên trên main, hoặc khai báo trước bằng int gapDoi(int x);"],
+[R`bool chan(int n) {
+    if (n % 2 == 0) return true;
+}`,R`bool chan(int n) {
+    if (n % 2 == 0) return true;
+    return false;
+}`,"Với n lẻ, hàm chạy hết mà không có return, kết quả là rác. g++ cảnh báo control reaches end of non-void function."]],
 code:R`#include <iostream>
 #include <string>
 using namespace std;
@@ -1083,7 +1684,12 @@ int main() {
     return 0;
 }`,
 steps:[{l:13,d:"Chương trình vẫn bắt đầu từ main(). Các hàm phía trên chỉ chạy khi được gọi."},{l:14,d:"Gọi binhPhuong(7): nhảy lên hàm, mang theo số 7."},{l:5,d:"Tham số x nhận giá trị 7.",s:{x:["int · tham số","7"]}},{l:6,d:"Tính x * x = 49 rồi trả về chỗ gọi."},{l:14,d:"Hàm xong thì x biến mất. Giá trị 49 được cất vào k.",x:["x"],s:{k:["int","49"]}},{l:15,d:"In k.",o:"49\n"},{l:16,d:"Gọi chao(\"Lan\")."},{l:9,d:"Tham số ten nhận \"Lan\".",s:{ten:["string · tham số","\"Lan\""]}},{l:10,d:"Hàm void chỉ làm việc, không trả về gì.",o:"Chao Lan!\n"},{l:17,d:"Quay về main và kết thúc.",x:["ten"]}],
-qz:[["Hàm không trả về giá trị nào có kiểu gì?",["int","void","None","empty"],1,"void nghĩa là không trả về gì, giống hàm Python không có return."],["binhPhuong(3) + binhPhuong(4) bằng bao nhiêu?",["7","25","49","12"],1,"9 + 16 = 25."]],
+qz:[["Hàm không trả về giá trị nào có kiểu gì?",["int","void","None","empty"],1,"void nghĩa là không trả về gì, giống hàm Python không có return."],["binhPhuong(3) + binhPhuong(4) bằng bao nhiêu?",["7","25","49","12"],1,"9 + 16 = 25."],["Gọi tong(2, 3) với int tong(int a, int b) { return a + b; } trả về gì?",["23","5","2","Không trả về gì"],1,"a = 2, b = 3, trả về 5."],
+["Hàm nào sau đây khai báo đúng?",["int f(x) { return x; }","f(int x) { return x; }","int f(int x) { return x; }","def f(int x) { return x; }"],2,"Phải có kiểu trả về trước tên hàm và kiểu trước mỗi tham số."],
+["void inDong() { cout << \"-\"; } Gọi int k = inDong(); thì sao?",["k = 0","k = \"-\"","Báo lỗi vì hàm void không trả về gì","k bằng giá trị rác"],2,"Hàm void không có giá trị để gán."],
+["Trong một hàm, câu lệnh nằm ngay sau return (cùng khối) thì sao?",["Vẫn chạy","Không bao giờ chạy","Chạy hai lần","Báo lỗi biên dịch"],1,"return kết thúc hàm ngay, các dòng phía sau bị bỏ qua."],
+["Biến khai báo bên trong hàm f thì main có dùng được không?",["Có","Không, nó chỉ sống trong f","Có, nếu cùng tên","Chỉ khi f là void"],1,"Biến cục bộ chỉ tồn tại trong hàm chứa nó."],
+["Viết hàm ở dưới main mà không khai báo trước thì sao?",["Chạy bình thường","g++ báo lỗi chưa khai báo khi main gọi hàm","Hàm chạy chậm hơn","Chỉ lỗi với hàm void"],1,"C++ đọc từ trên xuống, nên hàm phải được viết hoặc khai báo trước chỗ gọi."]],
 ex:"Viết hàm ucln(a, b) tìm ước chung lớn nhất bằng thuật toán Euclid, rồi in ucln(12, 18).",
 sol:R`#include <iostream>
 using namespace std;
@@ -1100,10 +1706,106 @@ int ucln(int a, int b) {
 int main() {
     cout << ucln(12, 18) << endl;   // 6
     return 0;
+}`,
+ex2:{t:"Hàm <code>laNguyenTo</code> dùng <code>return</code> sớm để dừng ngay khi tìm thấy một ước. main chỉ việc gọi hàm cho từng số.",code:R`#include <iostream>
+using namespace std;
+
+bool laNguyenTo(int n) {
+    if (n < 2) return false;
+    for (int i = 2; i * i <= n; i++) {
+        if (n % i == 0) return false;
+    }
+    return true;
+}
+
+int main() {
+    for (int x = 1; x <= 20; x++) {
+        if (laNguyenTo(x)) cout << x << " ";
+    }
+    cout << endl;
+    return 0;
+}`,out:"2 3 5 7 11 13 17 19 \n"},
+exs:[{t:"Viết hàm <code>ucln(a, b)</code> tìm ước chung lớn nhất bằng thuật toán Euclid, rồi in <code>ucln(12, 18)</code>.",sol:R`#include <iostream>
+using namespace std;
+
+int ucln(int a, int b) {
+    while (b != 0) {
+        int r = a % b;
+        a = b;
+        b = r;
+    }
+    return a;
+}
+
+int main() {
+    cout << ucln(12, 18) << endl;   // 6
+    return 0;
 }`},
+{t:"Viết hàm <code>int lonNhat(int a, int b, int c)</code> trả về số lớn nhất trong ba số. Nhập ba số và in kết quả.",inp:"4 11 7\n",w:"Có thể viết thêm hàm lon2(a, b) rồi gọi lon2(lon2(a, b), c).",sol:R`#include <iostream>
+using namespace std;
+
+int lon2(int a, int b) { return a > b ? a : b; }
+int lonNhat(int a, int b, int c) { return lon2(lon2(a, b), c); }
+
+int main() {
+    int a, b, c;
+    cin >> a >> b >> c;
+    cout << lonNhat(a, b, c) << endl;
+    return 0;
+}`},
+{t:"Viết hàm <code>int tongChuSo(long long n)</code>. Nhập n và in ra tổng chữ số của n.",inp:"98765\n",w:"Dùng vòng while lấy n % 10 rồi n /= 10 như bài 6.",sol:R`#include <iostream>
+using namespace std;
+
+int tongChuSo(long long n) {
+    int s = 0;
+    while (n > 0) {
+        s += n % 10;
+        n /= 10;
+    }
+    return s;
+}
+
+int main() {
+    long long n;
+    cin >> n;
+    cout << tongChuSo(n) << endl;
+    return 0;
+}`},
+{t:"Viết hàm <code>void veHang(int n, char c)</code> in n ký tự c trên một dòng. Dùng nó để vẽ hình chữ nhật 3 dòng, mỗi dòng 6 dấu <code>#</code>.",w:"Hàm void không cần return. main gọi veHang ba lần.",sol:R`#include <iostream>
+using namespace std;
+
+void veHang(int n, char c) {
+    for (int i = 0; i < n; i++) cout << c;
+    cout << endl;
+}
+
+int main() {
+    for (int i = 0; i < 3; i++) veHang(6, '#');
+    return 0;
+}`}],
+ch:{t:"Viết hàm <code>bool doiXung(int n)</code> cho biết số n đọc xuôi và ngược có giống nhau không (như 12321). Nhập a và b, in ra số lượng số đối xứng trong đoạn [a, b].",inp:"1 200\n",out:"28\n",hints:["Trong hàm, đảo ngược n như bài 6 rồi so với n ban đầu. Nhớ giữ lại bản gốc trước khi chia n.","main chỉ cần một vòng for từ a đến b và đếm các lần doiXung(x) đúng."],sol:R`#include <iostream>
+using namespace std;
+
+bool doiXung(int n) {
+    int goc = n, dao = 0;
+    while (n > 0) {
+        dao = dao * 10 + n % 10;
+        n /= 10;
+    }
+    return dao == goc;
+}
+
+int main() {
+    int a, b, dem = 0;
+    cin >> a >> b;
+    for (int x = a; x <= b; x++)
+        if (doiXung(x)) dem++;
+    cout << dem << endl;
+    return 0;
+}`,w:"Từ 1 đến 200 có 9 số một chữ số, 9 số hai chữ số (11, 22, …, 99) và 10 số ba chữ số (101, 111, …, 191), tổng 28."}},
 {id:"bai-9",t:"Chuỗi string",min:25,desc:"length, substr, nối chuỗi",fig:"f9",wg:"str",
 intro:"string lưu một đoạn văn bản, giống một mảng ký tự kèm nhiều hàm tiện lợi. Mỗi ký tự, kể cả dấu cách, chiếm một ô có số thứ tự.",
-more:["string là một dãy ký tự, mỗi ký tự là một <code>char</code> nằm trong một ô có số thứ tự từ 0. Bạn lấy từng ký tự bằng <code>s[i]</code>, giống hệt Python.","Điểm hay nhầm: <code>substr(vị trí, số ký tự)</code> nhận <b>số lượng</b> ký tự cần lấy, không phải vị trí kết thúc như <code>s[6:9]</code> của Python. Ngoài ra string trong C++ sửa được trực tiếp: <code>s[0] = 'h';</code> là hợp lệ, còn Python thì báo lỗi."],
+more:["string là một dãy ký tự, mỗi ký tự là một <code>char</code> nằm trong một ô có số thứ tự từ 0. Bạn lấy từng ký tự bằng <code>s[i]</code>, giống hệt Python.","Điểm hay nhầm: <code>substr(vị trí, số ký tự)</code> nhận <b>số lượng</b> ký tự cần lấy, không phải vị trí kết thúc như <code>s[6:9]</code> của Python. Ngoài ra string trong C++ sửa được trực tiếp: <code>s[0] = 'h';</code> là hợp lệ, còn Python thì báo lỗi.","Mỗi ký tự thật ra là một con số (mã ASCII): <code>'A'</code> là 65, <code>'a'</code> là 97, <code>'0'</code> là 48. Các chữ cái và chữ số nằm liền nhau theo thứ tự, nên <code>c - '0'</code> đổi ký tự chữ số thành số (<code>'7' - '0' = 7</code>), và <code>c - 'a'</code> cho thứ tự của chữ cái (a là 0, b là 1…). Hai mẹo này dùng rất nhiều trong bài đếm chữ. Thư viện <code>&lt;cctype&gt;</code> có sẵn <code>isdigit</code>, <code>isalpha</code>, <code>toupper</code>, <code>tolower</code>."],
 py:R`s = "Hello C++"
 print(len(s))     # 9
 print(s[6:9])     # C++
@@ -1115,7 +1817,12 @@ s += " World";`,
 dif:["<code>len(s)</code> ↔ <code>s.length()</code> hoặc <code>s.size()</code>.","<code>s[i:j]</code> ↔ <code>s.substr(i, j - i)</code>: tham số thứ hai là độ dài.","<code>s[i]</code> trả về <code>char</code>, so sánh với nháy đơn: <code>s[0] == 'H'</code>.","String C++ sửa được từng ký tự: <code>s[0] = 'h';</code>"],
 ana:"Chuỗi giống một chuỗi hạt: mỗi hạt là một ký tự, đánh số từ 0. <code>substr</code> giống cắt ra một đoạn hạt. Gõ chữ của bạn và kéo thanh trượt để thử.",
 keys:["<code>s.length()</code> cho độ dài.","<code>s[i]</code> lấy ký tự thứ i (từ 0).","<code>s.substr(vịTrí, sốKýTự)</code> cắt một đoạn.","<code>+</code> hoặc <code>+=</code> để nối chuỗi."],
-err:[[R`s.substr(6, 9) // muon "C++"`,R`s.substr(6, 3)`,"Tham số thứ hai là SỐ ký tự, không phải vị trí kết thúc."],[R`if (s[0] == "H")`,R`if (s[0] == 'H')`,"s[0] là char nên so với nháy đơn."]],
+err:[[R`s.substr(6, 9) // muon "C++"`,R`s.substr(6, 3)`,"Tham số thứ hai là SỐ ký tự, không phải vị trí kết thúc."],[R`if (s[0] == "H")`,R`if (s[0] == 'H')`,"s[0] là char nên so với nháy đơn."],[R`string s = "abc";
+for (int i = 0; i <= s.length(); i++)
+    cout << s[i];`,R`string s = "abc";
+for (int i = 0; i < s.length(); i++)
+    cout << s[i];`,"Chỉ số cuối là length() - 1. Dấu <= đọc thêm ô ngoài chuỗi."],
+[R`if (s.find("x") != -1)`,R`if (s.find("x") != string::npos)`,"find trả về string::npos, một số không dấu rất lớn. Viết -1 vẫn chạy vì -1 đổi sang kiểu không dấu đúng bằng npos, nhưng người đọc dễ hiểu nhầm. Dùng npos cho rõ."]],
 code:R`#include <iostream>
 #include <string>
 using namespace std;
@@ -1130,7 +1837,12 @@ int main() {
     return 0;
 }`,
 steps:[{l:6,d:"Chuỗi là dãy ký tự, mỗi ký tự có số thứ tự từ 0. Dấu cách cũng là một ký tự.",s:{s:["string",{str:"Hello C++"}]}},{l:7,d:"Có 9 ký tự: H e l l o, dấu cách, C + +.",o:"9\n"},{l:8,d:"s[0] là ký tự đầu tiên.",s:{s:["string",{str:"Hello C++",hi:[0,1]}]},o:"H\n"},{l:9,d:"substr(6, 3): bắt đầu ở ô 6, lấy 3 ký tự. Python sẽ viết s[6:9].",s:{s:["string",{str:"Hello C++",hi:[6,9]}]},o:"C++\n"},{l:10,d:"+= nối thêm \" World\" vào cuối.",s:{s:["string",{str:"Hello C++ World",hi:[9,15]}]}},{l:11,d:"In cả chuỗi.",s:{s:["string",{str:"Hello C++ World"}]},o:"Hello C++ World\n"},{l:12,d:"Kết thúc."}],
-qz:[["s[2:5] của Python viết trong C++ là?",["s.substr(2, 5)","s.substr(2, 3)","s.substr(5, 2)","s[2, 5]"],1,"Lấy từ ô 2, độ dài 5 - 2 = 3."],["Đọc cả một dòng có dấu cách vào s dùng lệnh nào?",["cin >> s;","getline(cin, s);","s = input();","read(s);"],1,"getline đọc đến hết dòng."]],
+qz:[["s[2:5] của Python viết trong C++ là?",["s.substr(2, 5)","s.substr(2, 3)","s.substr(5, 2)","s[2, 5]"],1,"Lấy từ ô 2, độ dài 5 - 2 = 3."],["Đọc cả một dòng có dấu cách vào s dùng lệnh nào?",["cin >> s;","getline(cin, s);","s = input();","read(s);"],1,"getline đọc đến hết dòng."],["string s = \"abc\"; s += \"de\"; s.size() bằng?",["3","5","2","6"],1,"Nối thêm 2 ký tự vào 3 ký tự."],
+["'7' - '0' bằng bao nhiêu?",["'7'","7","55","Báo lỗi"],1,"Các ký tự chữ số liền nhau, nên hiệu của chúng bằng đúng giá trị số."],
+["s.find(\"lo\") với s = \"hello\" trả về?",["2","3","true","-1"],1,"\"lo\" bắt đầu ở ô số 3 (h=0, e=1, l=2, l=3)."],
+["Không tìm thấy, s.find trả về gì?",["-1","0","string::npos","false"],2,"So sánh với string::npos để biết không tìm thấy."],
+["Cách nào so sánh hai chuỗi a và b có giống nhau?",["a.equals(b)","a == b","strcmp(a, b)","a is b"],1,"string trong C++ so sánh được bằng ==, giống Python."],
+["toupper('g') trả về?",["'G'","'g'","71 luôn được in thành số","Báo lỗi"],0,"toupper đổi chữ thường thành chữ hoa. In ra nên ép về char nếu cần."]],
 ex:"Nhập một chuỗi (không dấu cách), cho biết nó có đối xứng không, ví dụ \"level\" là đối xứng.",
 sol:R`#include <iostream>
 #include <string>
@@ -1146,10 +1858,102 @@ int main() {
     }
     cout << (doiXung ? "Doi xung" : "Khong doi xung") << endl;
     return 0;
+}`,
+ex2:{t:"Duyệt từng ký tự để đếm chữ số, chữ hoa và tính tổng các chữ số trong một chuỗi.",code:R`#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string s = "Cream2026C++";
+    int soChuSo = 0, soHoa = 0, tong = 0;
+    for (char c : s) {
+        if (c >= '0' && c <= '9') {
+            soChuSo++;
+            tong += c - '0';
+        }
+        if (c >= 'A' && c <= 'Z') soHoa++;
+    }
+    cout << soChuSo << " " << soHoa << " " << tong << endl;
+    return 0;
+}`,out:"4 2 10\n"},
+exs:[{t:"Nhập một chuỗi (không dấu cách), cho biết nó có đối xứng không, ví dụ \"level\" là đối xứng.",inp:"level\n",sol:R`#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string s;
+    cin >> s;
+    bool doiXung = true;
+    int n = s.length();
+    for (int i = 0; i < n / 2; i++) {
+        if (s[i] != s[n - 1 - i]) { doiXung = false; break; }
+    }
+    cout << (doiXung ? "Doi xung" : "Khong doi xung") << endl;
+    return 0;
 }`},
+{t:"Nhập một dòng, đếm số nguyên âm (a, e, i, o, u, không phân biệt hoa thường).",inp:"Hoc Cpp Rat Vui\n",w:"Đổi từng ký tự về chữ thường bằng tolower rồi so với 5 nguyên âm.",sol:R`#include <iostream>
+#include <string>
+#include <cctype>
+using namespace std;
+
+int main() {
+    string s;
+    getline(cin, s);
+    int dem = 0;
+    for (char c : s) {
+        char t = tolower(c);
+        if (t == 'a' || t == 'e' || t == 'i' || t == 'o' || t == 'u') dem++;
+    }
+    cout << dem << endl;
+    return 0;
+}`},
+{t:"Nhập một dòng họ tên viết thường, in ra với chữ cái đầu mỗi từ viết hoa. Ví dụ <code>nguyen van an</code> thành <code>Nguyen Van An</code>.",inp:"nguyen van an\n",w:"Một ký tự cần viết hoa nếu nó đứng đầu chuỗi hoặc đứng ngay sau dấu cách.",sol:R`#include <iostream>
+#include <string>
+#include <cctype>
+using namespace std;
+
+int main() {
+    string s;
+    getline(cin, s);
+    for (int i = 0; i < (int)s.size(); i++)
+        if (i == 0 || s[i - 1] == ' ') s[i] = toupper(s[i]);
+    cout << s << endl;
+    return 0;
+}`},
+{t:"Nhập một dòng, đếm số từ. Các từ cách nhau bằng một hoặc nhiều dấu cách.",inp:"  hoc   C++   that vui \n",w:"Một từ bắt đầu ở ký tự khác dấu cách mà đứng đầu chuỗi hoặc ngay sau dấu cách.",sol:R`#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string s;
+    getline(cin, s);
+    int dem = 0;
+    for (int i = 0; i < (int)s.size(); i++)
+        if (s[i] != ' ' && (i == 0 || s[i - 1] == ' ')) dem++;
+    cout << dem << endl;
+    return 0;
+}`}],
+ch:{t:"Nén chuỗi: nhập một chuỗi chữ cái, thay mỗi nhóm ký tự giống nhau liên tiếp bằng ký tự đó kèm số lần. Ví dụ <code>aaabccdddd</code> thành <code>a3b1c2d4</code>.",inp:"aaabccdddd\n",out:"a3b1c2d4\n",hints:["Dùng biến i đi qua chuỗi. Tại mỗi i, cho j chạy tiếp tới khi s[j] khác s[i].","Nhóm có độ dài j - i. Ghép s[i] và to_string(j - i) vào kết quả, rồi nhảy i = j."],sol:R`#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string s, kq;
+    cin >> s;
+    int n = s.size(), i = 0;
+    while (i < n) {
+        int j = i;
+        while (j < n && s[j] == s[i]) j++;
+        kq += s[i];
+        kq += to_string(j - i);
+        i = j;
+    }
+    cout << kq << endl;
+    return 0;
+}`,w:"Mẫu hai biến i, j chạy cùng chiều này chính là kỹ thuật hai con trỏ ở bài 19, mỗi ký tự chỉ được xem một lần nên chạy O(n)."}},
 {id:"bai-10",t:"Tham chiếu và con trỏ",min:30,desc:"&, *, địa chỉ bộ nhớ",fig:"f10",addr:{a:"0x61fe1c",x:"0x61fdf0",p:"0x61fe10"},
 intro:"Thường thì hàm nhận bản sao của biến. Tham chiếu & và con trỏ * cho phép làm việc thẳng với biến gốc. Đây là phần Python giấu đi, còn C++ cho bạn tự điều khiển.",
-more:["Mỗi biến nằm ở một địa chỉ trong bộ nhớ, giống mỗi ngôi nhà có một số nhà. <code>&amp;a</code> cho biết số nhà của a. <b>Con trỏ</b> là biến chuyên cất số nhà: <code>int *p = &amp;a;</code>, và <code>*p</code> nghĩa là đi tới ngôi nhà đó.","Tham chiếu đơn giản hơn: <code>int &amp;x = a;</code> chỉ đặt thêm một biệt danh cho a. Dùng làm tham số hàm, tham chiếu giúp hàm sửa được biến gốc mà không phải chép, rất hay dùng với vector lớn."],
+more:["Mỗi biến nằm ở một địa chỉ trong bộ nhớ, giống mỗi ngôi nhà có một số nhà. <code>&amp;a</code> cho biết số nhà của a. <b>Con trỏ</b> là biến chuyên cất số nhà: <code>int *p = &amp;a;</code>, và <code>*p</code> nghĩa là đi tới ngôi nhà đó.","Tham chiếu đơn giản hơn: <code>int &amp;x = a;</code> chỉ đặt thêm một biệt danh cho a. Dùng làm tham số hàm, tham chiếu giúp hàm sửa được biến gốc mà không phải chép, rất hay dùng với vector lớn.","Hai chỗ bạn sẽ dùng tham chiếu nhiều nhất trong thi: <b>truyền vector vào hàm</b> và <b>duyệt để sửa phần tử</b>. Viết <code>void f(vector&lt;int&gt; a)</code> thì mỗi lần gọi, cả vector bị chép, với 10<sup>6</sup> phần tử là rất chậm. Viết <code>void f(vector&lt;int&gt; &amp;a)</code> thì không chép gì, và hàm sửa được vector gốc; nếu chỉ đọc mà không sửa thì thêm <code>const</code>: <code>const vector&lt;int&gt; &amp;a</code>. Tương tự, <code>for (int &amp;x : v) x *= 2;</code> nhân đôi mọi phần tử thật, còn thiếu dấu <code>&amp;</code> thì chỉ nhân đôi bản sao."],
 py:R`def tang(x):
     x += 1
 
@@ -1169,7 +1973,11 @@ keys:["<code>void f(int &amp;x)</code>: truyền tham chiếu, sửa được bi
 err:[[R`int *p;
 *p = 5;`,R`int a;
 int *p = &a;
-*p = 5;`,"p chưa trỏ vào đâu, ghi vào là chương trình có thể sập."],[R`void doiCho(int a, int b)`,R`void doiCho(int &a, int &b)`,"Không có & thì chỉ đổi bản sao, biến gốc giữ nguyên."]],
+*p = 5;`,"p chưa trỏ vào đâu, ghi vào là chương trình có thể sập."],[R`void doiCho(int a, int b)`,R`void doiCho(int &a, int &b)`,"Không có & thì chỉ đổi bản sao, biến gốc giữ nguyên."],[R`for (int x : v) x *= 2;`,R`for (int &x : v) x *= 2;`,"Không có & thì x là bản sao, vector v không đổi."],
+[R`int &r;
+r = 5;`,R`int a = 0;
+int &r = a;
+r = 5;`,"Tham chiếu phải gắn với một biến ngay khi khai báo, không có tham chiếu trống."]],
 code:R`#include <iostream>
 using namespace std;
 
@@ -1189,7 +1997,12 @@ int main() {
     return 0;
 }`,
 steps:[{l:8,d:"Biến a nằm ở một địa chỉ trong bộ nhớ, giống một số nhà.",s:{a:["int","5"]}},{l:9,d:"Gọi tangBanSao(a)."},{l:4,d:"x là một hộp MỚI ở địa chỉ khác, chép số 5 từ a rồi tăng lên 6. Hộp a không đổi.",s:{x:["int · bản sao","6"]}},{l:10,d:"Hàm xong, bản sao x bị xóa. a vẫn là 5, giống hệt Python.",x:["x"],o:"5\n"},{l:11,d:"Gọi tangThat(a)."},{l:5,d:"int &x: x chỉ là tên khác của a, chung một hộp. Tăng x chính là tăng a.",s:{x:["int& · tham chiếu",{ref:"a"}],a:["int","6"]}},{l:12,d:"a đã thành 6.",x:["x"],o:"6\n"},{l:14,d:"p là con trỏ: nó cất địa chỉ của a.",s:{p:["int*",{ptr:"a"}]}},{l:15,d:"*p là “hộp mà p trỏ tới”. Gán 100 vào đó chính là sửa a.",s:{a:["int","100"]}},{l:16,d:"a đã thành 100.",o:"100\n"}],
-qz:[["Trong void f(int &x), dấu & nghĩa là gì?",["Lấy địa chỉ","Truyền tham chiếu, sửa được biến gốc","Phép AND","Con trỏ rỗng"],1,"Ở vị trí tham số, & nghĩa là tham chiếu."],["int a = 3; int *p = &a; thì *p bằng?",["Địa chỉ của a","3","Địa chỉ của p","Báo lỗi"],1,"*p là giá trị tại nơi p trỏ tới, tức là a."]],
+qz:[["Trong void f(int &x), dấu & nghĩa là gì?",["Lấy địa chỉ","Truyền tham chiếu, sửa được biến gốc","Phép AND","Con trỏ rỗng"],1,"Ở vị trí tham số, & nghĩa là tham chiếu."],["int a = 3; int *p = &a; thì *p bằng?",["Địa chỉ của a","3","Địa chỉ của p","Báo lỗi"],1,"*p là giá trị tại nơi p trỏ tới, tức là a."],["int a = 5; int &r = a; r = 9; thì a bằng?",["5","9","14","Báo lỗi"],1,"r là tên khác của a, gán r là gán a."],
+["void f(int x) { x = 0; } Gọi f(a) với a = 7. Sau đó a bằng?",["0","7","Giá trị rác","Báo lỗi"],1,"Không có &, hàm làm việc với bản sao."],
+["Vì sao nên viết void in(const vector<int> &v) thay vì void in(vector<int> v)?",["Để in nhanh hơn ra màn hình","Để khỏi chép cả vector mỗi lần gọi mà vẫn không cho sửa","Vì không có & thì không biên dịch được","Để in theo thứ tự ngược"],1,"& tránh chép, const bảo đảm hàm không lỡ tay sửa vector."],
+["int a = 4; int *p = &a; *p += 1; cout << a; in ra?",["4","5","Địa chỉ của a","Báo lỗi"],1,"*p chính là a, cộng thêm 1 thành 5."],
+["for (int &x : v) x = 0; làm gì với vector v?",["Không đổi gì","Mọi phần tử thành 0","Xóa hết phần tử","Báo lỗi"],1,"Có & nên x là chính phần tử, gán 0 sửa vector thật."],
+["Con trỏ chưa trỏ vào đâu nên được gán giá trị nào cho an toàn?",["0 hoặc nullptr","-1","1","Không cần gán"],0,"nullptr nghĩa là không trỏ vào đâu, kiểm tra được trước khi dùng."]],
 ex:"Viết hàm doiCho(int &a, int &b) đổi giá trị hai biến cho nhau (Python viết a, b = b, a, C++ thì phải tự làm).",
 sol:R`#include <iostream>
 using namespace std;
@@ -1205,7 +2018,121 @@ int main() {
     doiCho(x, y);
     cout << x << " " << y << endl;   // 8 3
     return 0;
-}`}
+}`,
+ex2:{t:"Truyền vector bằng tham chiếu để hàm sửa được vector gốc, và dùng <code>const &amp;</code> cho hàm chỉ đọc. Vòng <code>for (int &amp;x : v)</code> sửa thẳng từng phần tử.",code:R`#include <iostream>
+#include <vector>
+using namespace std;
+
+void tangMoiSo(vector<int> &v, int k) {
+    for (int &x : v) x += k;
+}
+
+long long tong(const vector<int> &v) {
+    long long s = 0;
+    for (int x : v) s += x;
+    return s;
+}
+
+int main() {
+    vector<int> v = {1, 2, 3};
+    tangMoiSo(v, 10);
+    for (int x : v) cout << x << " ";
+    cout << endl;
+    cout << "Tong: " << tong(v) << endl;
+    return 0;
+}`,out:"11 12 13 \nTong: 36\n"},
+exs:[{t:"Viết hàm <code>doiCho(int &amp;a, int &amp;b)</code> đổi giá trị hai biến cho nhau (Python viết <code>a, b = b, a</code>, C++ thì phải tự làm).",sol:R`#include <iostream>
+using namespace std;
+
+void doiCho(int &a, int &b) {
+    int tam = a;
+    a = b;
+    b = tam;
+}
+
+int main() {
+    int x = 3, y = 8;
+    doiCho(x, y);
+    cout << x << " " << y << endl;   // 8 3
+    return 0;
+}`},
+{t:"Viết hàm <code>void chiaDu(int a, int b, int &amp;thuong, int &amp;du)</code> trả về cả thương và số dư qua tham chiếu. Nhập a, b và in hai kết quả.",inp:"17 5\n",w:"Hàm chỉ return được một giá trị; muốn trả nhiều kết quả thì ghi vào các tham số tham chiếu.",sol:R`#include <iostream>
+using namespace std;
+
+void chiaDu(int a, int b, int &thuong, int &du) {
+    thuong = a / b;
+    du = a % b;
+}
+
+int main() {
+    int a, b, q, r;
+    cin >> a >> b;
+    chiaDu(a, b, q, r);
+    cout << q << " " << r << endl;
+    return 0;
+}`},
+{t:"Nhập n số vào vector. Viết hàm <code>void binhPhuong(vector&lt;int&gt; &amp;v)</code> thay mỗi phần tử bằng bình phương của nó, rồi in vector.",inp:"4\n1 -2 3 4\n",w:"Bên trong hàm dùng for (int &x : v).",sol:R`#include <iostream>
+#include <vector>
+using namespace std;
+
+void binhPhuong(vector<int> &v) {
+    for (int &x : v) x = x * x;
+}
+
+int main() {
+    int n;
+    cin >> n;
+    vector<int> v(n);
+    for (int &x : v) cin >> x;
+    binhPhuong(v);
+    for (int x : v) cout << x << " ";
+    cout << endl;
+    return 0;
+}`},
+{t:"Viết hàm <code>void minMax(const vector&lt;int&gt; &amp;v, int &amp;mn, int &amp;mx)</code> tìm số nhỏ nhất và lớn nhất trong một lần duyệt.",inp:"5\n4 -1 9 3 0\n",w:"Gán mn = mx = v[0] rồi so với từng phần tử còn lại.",sol:R`#include <iostream>
+#include <vector>
+using namespace std;
+
+void minMax(const vector<int> &v, int &mn, int &mx) {
+    mn = mx = v[0];
+    for (int x : v) {
+        if (x < mn) mn = x;
+        if (x > mx) mx = x;
+    }
+}
+
+int main() {
+    int n;
+    cin >> n;
+    vector<int> v(n);
+    for (int &x : v) cin >> x;
+    int a, b;
+    minMax(v, a, b);
+    cout << a << " " << b << endl;
+    return 0;
+}`}],
+ch:{t:"Viết hàm <code>void xoay(vector&lt;int&gt; &amp;v, int k)</code> xoay vector sang phải k bước: phần tử cuối lên đầu, lặp k lần. Ví dụ <code>1 2 3 4 5</code> xoay 2 bước thành <code>4 5 1 2 3</code>. k có thể lớn hơn số phần tử.",inp:"5 2\n1 2 3 4 5\n",out:"4 5 1 2 3 \n",hints:["Xoay n bước thì về như cũ, nên chỉ cần xoay k % n bước.","Phần tử ở vị trí i sẽ đi tới vị trí (i + k) % n. Tạo một vector mới để ghi vào, rồi gán ngược lại cho v."],sol:R`#include <iostream>
+#include <vector>
+using namespace std;
+
+void xoay(vector<int> &v, int k) {
+    int n = v.size();
+    k %= n;
+    vector<int> b(n);
+    for (int i = 0; i < n; i++) b[(i + k) % n] = v[i];
+    v = b;
+}
+
+int main() {
+    int n, k;
+    cin >> n >> k;
+    vector<int> v(n);
+    for (int &x : v) cin >> x;
+    xoay(v, k);
+    for (int x : v) cout << x << " ";
+    cout << endl;
+    return 0;
+}`,w:"Xoay từng bước một mất O(n·k), với k lớn sẽ chậm. Tính thẳng vị trí mới chỉ mất O(n). Thư viện còn có sẵn hàm rotate."}}
 ];
 
 const P=[
@@ -1285,7 +2212,58 @@ cout << a;`,o:["2","9","11","Báo lỗi"],a:1,w:"r là tên khác của a."},
 int *p = &a;
 *p += 1;
 cout << a;`,o:["4","5","Địa chỉ của a","1"],a:1,w:"*p chính là a, cộng thêm 1."},
-{b:10,k:"fill",q:"Điền ký hiệu lấy địa chỉ của biến a.",c:R`int *p = ___a;`,ans:["&"],w:"&a là địa chỉ của a."}
+{b:10,k:"fill",q:"Điền ký hiệu lấy địa chỉ của biến a.",c:R`int *p = ___a;`,ans:["&"],w:"&a là địa chỉ của a."},
+{b:1,k:"out",q:"Đoạn code in ra gì?",c:R`cout << "1 + 1 = " << 1 + 1;`,o:["1 + 1 = 1 + 1","1 + 1 = 2","2 = 2","Báo lỗi"],a:1,w:"Phần trong ngoặc kép in nguyên văn, phần 1 + 1 bên ngoài được tính thành 2."},
+{b:1,k:"mc",q:"Dòng nào là chú thích hợp lệ trong C++?",o:["# day la chu thich","// day la chu thich","-- day la chu thich","%% day la chu thich"],a:1,w:"C++ dùng // cho chú thích một dòng."},
+{b:1,k:"fill",q:"Điền từ còn thiếu để kết thúc main và báo chạy thành công.",c:R`int main() {
+    cout << "Hi";
+    ___ 0;
+}`,ans:["return"],w:"return 0; kết thúc main và báo chương trình chạy xong bình thường."},
+{b:2,k:"out",q:"Đoạn code in ra gì?",c:R`char c = 'A';
+bool b = false;
+cout << c << b;`,o:["A0","Afalse","A false","65 0"],a:0,w:"char in ra chính ký tự, bool false in ra 0."},
+{b:2,k:"fill",q:"Điền kiểu để lưu được số 5 tỷ.",c:R`___ dan = 5000000000;`,ans:["long long","long long int"],w:"int chỉ tới khoảng 2,1 tỷ, số lớn hơn dùng long long."},
+{b:3,k:"out",q:"Người dùng gõ 5 8. Đoạn code in ra gì?",c:R`int a, b;
+cin >> a >> b;
+cout << b << a;`,inp:"5 8\n",o:["58","85","13","5 8"],a:1,w:"a = 5, b = 8, in b trước rồi a, không có dấu cách."},
+{b:3,k:"mc",q:"Gọi lệnh nào để bỏ ký tự xuống dòng còn sót trước khi getline?",o:["cin.clear();","cin.ignore();","cout << endl;","getline(cin);"],a:1,w:"cin.ignore() bỏ một ký tự trong bộ đệm, thường là Enter vừa gõ."},
+{b:3,k:"out",q:"Người dùng gõ 3.9. Đoạn code in ra gì?",c:R`int n;
+cin >> n;
+cout << n * 2;`,inp:"3.9\n",o:["7.8","6","8","Báo lỗi"],a:1,w:"n là int nên chỉ lấy 3, 3 × 2 = 6."},
+{b:4,k:"out",q:"Đoạn code in ra gì?",c:R`cout << 2 + 3 * 4;`,o:["20","14","24","9"],a:1,w:"Nhân trước cộng sau."},
+{b:4,k:"out",q:"Đoạn code in ra gì?",c:R`int n = 538;
+cout << n / 10 % 10;`,o:["3","8","53","5"],a:0,w:"538 / 10 = 53, 53 % 10 = 3."},
+{b:5,k:"out",q:"Đoạn code in ra gì?",c:R`int x = 3;
+if (x > 5)
+    cout << "A";
+    cout << "B";`,o:["AB","B","A","Không in gì"],a:1,w:"Không có ngoặc nhọn, chỉ dòng cout << \"A\" thuộc về if. Dòng in B luôn chạy dù thụt lề."},
+{b:5,k:"mc",q:"Python viết and. C++ viết?",o:["and","&&","&","||"],a:1,w:"&& là và, || là hoặc, ! là không."},
+{b:6,k:"out",q:"Đoạn code in ra gì?",c:R`for (int i = 1; i <= 2; i++)
+    for (int j = 1; j <= 3; j++)
+        cout << i;`,o:["123123","111222","12","112233"],a:1,w:"Mỗi lượt của i, vòng trong chạy 3 lần và in i."},
+{b:7,k:"out",q:"Đoạn code in ra gì?",c:R`vector<int> v(3, 7);
+v.push_back(1);
+cout << v.size() << v[0];`,o:["37","47","41","31"],a:1,w:"v(3, 7) có 3 số 7, thêm 1 thành 4 phần tử, v[0] = 7."},
+{b:7,k:"mc",q:"Hàm nào sắp xếp vector a tăng dần?",o:["a.sort();","sort(a);","sort(a.begin(), a.end());","sorted(a);"],a:2,w:"sort nhận vị trí đầu và vị trí sau cuối."},
+{b:8,k:"out",q:"Đoạn code in ra gì?",c:R`int f(int x) {
+    if (x > 5) return 1;
+    return 2;
+}
+cout << f(9) << f(3);`,o:["12","21","11","9"],a:0,w:"f(9) gặp return 1 ngay, f(3) đi xuống return 2."},
+{b:8,k:"fill",q:"Điền kiểu trả về cho hàm chỉ in ra mà không trả về gì.",c:R`___ chao() {
+    cout << "Xin chao";
+}`,ans:["void"],w:"void nghĩa là không trả về giá trị."},
+{b:9,k:"out",q:"Đoạn code in ra gì?",c:R`string s = "abcdef";
+cout << s.substr(1, 3) << s[5];`,o:["bcdf","abcf","bcde","bcd5"],a:0,w:"substr(1, 3) lấy 3 ký tự từ ô 1 là bcd, s[5] là f."},
+{b:9,k:"mc",q:"Đổi ký tự chữ số c thành số nguyên thì viết?",o:["(int)c","c - '0'","c + '0'","stoi(c)"],a:1,w:"Trừ đi '0' vì các chữ số liền nhau trong bảng mã."},
+{b:10,k:"out",q:"Đoạn code in ra gì?",c:R`void f(int &x) { x *= 3; }
+int a = 2;
+f(a);
+f(a);
+cout << a;`,o:["6","18","2","12"],a:1,w:"Mỗi lần gọi nhân a lên 3: 2 → 6 → 18."},
+{b:10,k:"fill",q:"Điền ký hiệu để hàm sửa được biến gốc.",c:R`void tang(int ___x) {
+    x++;
+}`,ans:["&"],w:"int &x là tham chiếu, sửa x là sửa biến được truyền vào."}
 ];
 
 const CHEAT=[["Cơ bản"],["In ra","print(\"Hi\")","cout << \"Hi\" << endl;","Cần #include <iostream>"],["In nhiều giá trị","print(a, b)","cout << a << \" \" << b;","Tự chèn dấu cách"],["Nhập một số","n = int(input())","int n; cin >> n;","cin tự chuyển kiểu"],["Nhập cả dòng","s = input()","getline(cin, s);",""],["Ghi chú","# ghi chú","// ghi chú",""],["Khối lệnh","thụt lề","{ ... }","Mỗi lệnh kết thúc bằng ;"],
