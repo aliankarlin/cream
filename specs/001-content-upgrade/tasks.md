@@ -98,3 +98,11 @@ T001 tools/check-code.js  ‖  T002 tools/audit.js
 
 MVP là US1 (Phase 1–3): trang hết lỗi, có công cụ kiểm chứng. Sau đó mỗi phase là một đợt đưa lên
 web theo plan.md: US2 (bài 1–10), US3 chia ba đợt (11–15, 16–19, 20–24).
+
+## Phase 7: Convergence
+
+- [X] T046 Sửa trang chủ trong `index.html`: câu giới thiệu, ô số bài học và hai câu hỏi thường gặp ("Học hết mất bao lâu", "Học xong … thì học gì tiếp") lấy số bài và tổng thời lượng từ `L` per FR-022 (contradicts)
+- [X] T047 Phần Kiểm tra trong `index.html`: chọn sai lần đầu thì nhắc thử lại, sai từ lần hai thì hiện lời giải thích `qz[3]` dưới dạng gợi ý per FR-010 (partial)
+- [X] T048 Bổ sung bài 21 trong `index.html`: đoạn giải thích, bài tập và câu luyện tập cho "tách số trong xâu" và "đếm xâu con" per FR-020 (partial)
+- [X] T049 Bổ sung bài 16 trong `index.html`: cách bỏ freopen khi nộp trực tuyến (biến thành chú thích) và một lỗi hay gặp về việc quên bỏ per FR-020b (partial)
+- [X] T050 Thêm vào `tools/check-code.js` kiểm tra chữ ghi cứng số bài ("10 bài") trong phần trang không thuộc bài học per FR-022 (partial)

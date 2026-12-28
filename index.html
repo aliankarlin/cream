@@ -3000,7 +3000,7 @@ int main() {
 }`,w:"Sau khi xóa một số 5 vẫn còn một số 5 khác, nên lần hỏi thứ hai vẫn là 2 5. Dùng ms.erase(5) sẽ xóa cả hai và in sai 2 2."}},
 {id:"bai-16",t:"Độ phức tạp và nền tảng phòng thi",min:45,grp:"hsg",desc:"Ước lượng thời gian chạy, long long, đọc ghi nhanh, file .INP/.OUT",fig:"f16",
 intro:"Bài thi học sinh giỏi chấm cả đúng lẫn nhanh. Bài này dạy cách nhìn giới hạn của đề để biết cần thuật toán nhanh cỡ nào, và những thói quen nhỏ giúp không mất điểm oan.",
-more:["<b>Độ phức tạp</b> là cách đếm xem chương trình làm khoảng bao nhiêu phép tính khi dữ liệu có kích thước n. Một vòng lặp n lần là O(n), hai vòng lồng nhau là O(n²). Máy chấm làm được khoảng 10<sup>8</sup> phép tính mỗi giây, nên với n = 10<sup>5</sup> thì O(n²) = 10<sup>10</sup> phép là quá chậm, còn O(n log n) chỉ khoảng 2·10<sup>6</sup>.","<b>Tràn số</b> là lỗi mất điểm phổ biến nhất. <code>int</code> chỉ chứa tới khoảng 2,1·10<sup>9</sup>. Tổng của 10<sup>5</sup> số cỡ 10<sup>9</sup>, hay tích của hai số cỡ 10<sup>5</sup>, đều vượt mức đó. Dùng <code>long long</code> (tới khoảng 9,2·10<sup>18</sup>), và khi nhân hai biến int hãy viết <code>1LL * a * b</code> để phép nhân được tính bằng long long ngay từ đầu.","<b>Đọc ghi nhanh</b>: thêm hai dòng <code>ios::sync_with_stdio(false); cin.tie(nullptr);</code> ở đầu main, và in xuống dòng bằng <code>\"\\n\"</code> thay vì <code>endl</code> (endl đẩy dữ liệu ra màn hình mỗi lần nên chậm). Với hàng trăm nghìn số, chừng đó đủ nhanh gấp nhiều lần.","<b>File .INP/.OUT</b>: nhiều kỳ thi chấm bằng Themis, yêu cầu đọc từ file <code>TENBAI.INP</code> và ghi ra <code>TENBAI.OUT</code>. Thêm <code>freopen(\"TENBAI.INP\", \"r\", stdin); freopen(\"TENBAI.OUT\", \"w\", stdout);</code> ở đầu main, sau đó cin và cout dùng như bình thường. Tên file phải đúng y như đề, kể cả chữ hoa. Trang luyện trực tuyến thì đọc từ bàn phím, không cần hai dòng này."],
+more:["<b>Độ phức tạp</b> là cách đếm xem chương trình làm khoảng bao nhiêu phép tính khi dữ liệu có kích thước n. Một vòng lặp n lần là O(n), hai vòng lồng nhau là O(n²). Máy chấm làm được khoảng 10<sup>8</sup> phép tính mỗi giây, nên với n = 10<sup>5</sup> thì O(n²) = 10<sup>10</sup> phép là quá chậm, còn O(n log n) chỉ khoảng 2·10<sup>6</sup>.","<b>Tràn số</b> là lỗi mất điểm phổ biến nhất. <code>int</code> chỉ chứa tới khoảng 2,1·10<sup>9</sup>. Tổng của 10<sup>5</sup> số cỡ 10<sup>9</sup>, hay tích của hai số cỡ 10<sup>5</sup>, đều vượt mức đó. Dùng <code>long long</code> (tới khoảng 9,2·10<sup>18</sup>), và khi nhân hai biến int hãy viết <code>1LL * a * b</code> để phép nhân được tính bằng long long ngay từ đầu.","<b>Đọc ghi nhanh</b>: thêm hai dòng <code>ios::sync_with_stdio(false); cin.tie(nullptr);</code> ở đầu main, và in xuống dòng bằng <code>\"\\n\"</code> thay vì <code>endl</code> (endl đẩy dữ liệu ra màn hình mỗi lần nên chậm). Với hàng trăm nghìn số, chừng đó đủ nhanh gấp nhiều lần.","<b>File .INP/.OUT</b>: nhiều kỳ thi chấm bằng Themis, yêu cầu đọc từ file <code>TENBAI.INP</code> và ghi ra <code>TENBAI.OUT</code>. Thêm <code>freopen(\"TENBAI.INP\", \"r\", stdin); freopen(\"TENBAI.OUT\", \"w\", stdout);</code> ở đầu main, sau đó cin và cout dùng như bình thường. Tên file phải đúng y như đề, kể cả chữ hoa. Khi nộp lên trang luyện trực tuyến (VNOJ, CSES…) thì ngược lại: dữ liệu đến từ bàn phím, nên biến hai dòng freopen thành chú thích bằng <code>//</code> ở đầu dòng rồi mới nộp. Thói quen tốt: luôn giữ sẵn hai dòng đó dạng chú thích, thi giấy thì xóa <code>//</code>, nộp trực tuyến thì thêm lại."],
 sig:["Đề cho giới hạn như n ≤ 10<sup>5</sup>, n ≤ 10<sup>6</sup>: đó là gợi ý cần thuật toán nhanh cỡ nào.","Dữ liệu hoặc kết quả có thể vượt 2·10<sup>9</sup> (tổng, tích, đếm số cặp): dùng long long.","Đề ghi tên file như <code>BAI1.INP</code>, <code>BAI1.OUT</code>: thêm freopen.","Dữ liệu vào có hàng trăm nghìn số: bật đọc ghi nhanh."],
 cx:"Quy đổi nhanh giới hạn n sang độ phức tạp chạy kịp trong khoảng 1 giây:<br>n ≤ 10 → O(n!) · n ≤ 20 → O(2<sup>n</sup>) · n ≤ 500 → O(n³) · n ≤ 5000 → O(n²) · n ≤ 10<sup>6</sup> → O(n log n) hoặc O(n) · n ≤ 10<sup>18</sup> → O(log n) hoặc O(1).<br>Chương trình trong bài đọc n số một lần nên là O(n).",
 py:R`import sys
@@ -3051,6 +3051,9 @@ err:[[R`int a = 100000, b = 100000;
 long long c = a * b;`,R`int a = 100000, b = 100000;
 long long c = 1LL * a * b;`,"a * b được tính bằng int và tràn trước khi gán vào long long. Nhân với 1LL trước để cả phép nhân dùng long long."],
 [R`for (int i = 0; i < n; i++) cout << a[i] << endl;`,R`for (int i = 0; i < n; i++) cout << a[i] << "\n";`,"endl đẩy dữ liệu ra ngay mỗi lần nên rất chậm khi in hàng trăm nghìn dòng. Dùng \"\\n\"."],
+[R`freopen("BAI1.INP", "r", stdin);    // nop len VNOJ
+freopen("BAI1.OUT", "w", stdout);`,R`// freopen("BAI1.INP", "r", stdin);
+// freopen("BAI1.OUT", "w", stdout);`,"Trang trực tuyến đưa dữ liệu qua bàn phím và đọc kết quả trên màn hình. Để nguyên freopen thì chương trình tìm file không có, không đọc được gì và bị chấm sai. Thêm // trước khi nộp."],
 [R`freopen("bai1.inp", "r", stdin);   // de ghi BAI1.INP`,R`freopen("BAI1.INP", "r", stdin);`,"Máy chấm thường phân biệt chữ hoa, chữ thường trong tên file. Sai tên thì chương trình đọc không được gì và bị 0 điểm."],
 [R`for (int i = 0; i < n; i++)
     for (int j = i + 1; j < n; j++)
@@ -3916,7 +3919,7 @@ int main() {
 ext:[["Counting Divisors","CSES Problem Set, phần Mathematics"],["Common Divisors","CSES Problem Set, phần Mathematics"],["Exponentiation","CSES Problem Set, phần Mathematics"]]},
 {id:"bai-21",t:"Xâu nâng cao",min:45,grp:"hsg",desc:"Đếm ký tự, đối xứng, tách từ, số lớn dạng xâu",fig:"f21",
 intro:"Bài 9 đã dạy những thao tác cơ bản với string. Bài này đi tiếp với các mẹo hay gặp trong đề: đếm ký tự bằng mảng 26 ô, kiểm tra đối xứng, tách từ, và tính toán với những số dài hàng nghìn chữ số.",
-more:["Mỗi ký tự thật ra là một số (mã ASCII), và các chữ cái thường đứng liền nhau: <code>'a'</code> = 97, <code>'b'</code> = 98… Vì vậy <code>c − 'a'</code> cho thứ tự của chữ, từ 0 tới 25, và <code>int dem[26]</code> đếm được mọi chữ chỉ trong một lần duyệt. Tương tự, <code>c − '0'</code> đổi chữ số thành giá trị.","Các hàm hay dùng trong <code>&lt;cctype&gt;</code>: <code>isdigit</code>, <code>isalpha</code>, <code>toupper</code>, <code>tolower</code>. Đổi qua lại giữa số và xâu: <code>to_string(123)</code>, <code>stoi(\"45\")</code>, <code>stoll</code> cho số lớn. Xâu <b>đối xứng</b> (palindrome) kiểm tra bằng hai con trỏ ở hai đầu như bài 19.","<b>Tách từ</b>: đọc cả dòng bằng <code>getline</code>, rồi đưa vào <code>stringstream</code> (trong <code>&lt;sstream&gt;</code>) và đọc từng từ bằng <code>&gt;&gt;</code>. Dấu cách thừa tự được bỏ qua. Nhớ: sau <code>cin &gt;&gt; n</code> mà muốn getline thì phải <code>cin.ignore()</code> để bỏ dấu xuống dòng còn sót.","<b>Số lớn</b>: số dài hàng trăm chữ số vượt cả long long, phải giữ dưới dạng xâu và tính như cách đặt tính bằng tay: cộng từ chữ số cuối, nhớ sang hàng tiếp theo. Cộng xong các chữ số ra theo thứ tự ngược, đảo lại là được."],
+more:["Mỗi ký tự thật ra là một số (mã ASCII), và các chữ cái thường đứng liền nhau: <code>'a'</code> = 97, <code>'b'</code> = 98… Vì vậy <code>c − 'a'</code> cho thứ tự của chữ, từ 0 tới 25, và <code>int dem[26]</code> đếm được mọi chữ chỉ trong một lần duyệt. Tương tự, <code>c − '0'</code> đổi chữ số thành giá trị.","Các hàm hay dùng trong <code>&lt;cctype&gt;</code>: <code>isdigit</code>, <code>isalpha</code>, <code>toupper</code>, <code>tolower</code>. Đổi qua lại giữa số và xâu: <code>to_string(123)</code>, <code>stoi(\"45\")</code>, <code>stoll</code> cho số lớn. Xâu <b>đối xứng</b> (palindrome) kiểm tra bằng hai con trỏ ở hai đầu như bài 19.","<b>Tách từ</b>: đọc cả dòng bằng <code>getline</code>, rồi đưa vào <code>stringstream</code> (trong <code>&lt;sstream&gt;</code>) và đọc từng từ bằng <code>&gt;&gt;</code>. Dấu cách thừa tự được bỏ qua. Nhớ: sau <code>cin &gt;&gt; n</code> mà muốn getline thì phải <code>cin.ignore()</code> để bỏ dấu xuống dòng còn sót.","<b>Tách số</b> ra khỏi một dòng chữ: đi qua từng ký tự, gặp chữ số thì ghép vào số đang đọc bằng <code>so = so * 10 + (c − '0')</code>, gặp ký tự khác thì số đó kết thúc. <b>Đếm xâu con</b>: muốn biết t xuất hiện mấy lần trong s, thử mọi vị trí bắt đầu i và so <code>s.substr(i, t.size()) == t</code>. Một xâu độ dài n có n(n + 1) / 2 xâu con liên tiếp, nên đề cho n lớn thì không liệt kê hết được.","<b>Số lớn</b>: số dài hàng trăm chữ số vượt cả long long, phải giữ dưới dạng xâu và tính như cách đặt tính bằng tay: cộng từ chữ số cuối, nhớ sang hàng tiếp theo. Cộng xong các chữ số ra theo thứ tự ngược, đảo lại là được."],
 sig:["Dữ liệu là xâu, đề hỏi đếm ký tự, đối xứng, đảo chữ (hai xâu cùng các chữ cái).","Số có hàng trăm, hàng nghìn chữ số, vượt cả long long.","Một dòng có nhiều từ, cách nhau bởi một hoặc nhiều dấu cách.","Đề yêu cầu chuẩn hóa: bỏ dấu cách thừa, viết hoa chữ đầu mỗi từ."],
 cx:"Duyệt xâu độ dài n: O(n). Mảng đếm 26 ô: O(n) thời gian, bộ nhớ thêm cố định.<br>Cộng hai số lớn n chữ số: O(n). Cẩn thận <code>s = s + c</code> trong vòng lặp chép lại cả xâu mỗi lần, thành O(n²); dùng <code>s += c</code> hoặc <code>push_back</code>.",
 py:R`s = "racecar"
@@ -4064,6 +4067,36 @@ int main() {
         kq += w;
     }
     cout << kq << "\n";
+    return 0;
+}`},
+{t:"Nhập một dòng chữ có lẫn các số nguyên không âm, ví dụ <code>mua 12 qua cam va 30 qua tao</code>. In tổng các số xuất hiện trong dòng.",inp:"mua 12 qua cam, 7 qua le va 30 qua tao\n",w:"Đi qua từng ký tự. Gặp chữ số thì ghép vào số đang đọc: so = so * 10 + (c − '0'). Gặp ký tự khác thì số đang đọc kết thúc: cộng vào tổng và đặt so = 0. Nhớ cộng số cuối cùng sau vòng lặp.",sol:R`#include <iostream>
+#include <string>
+#include <cctype>
+using namespace std;
+
+int main() {
+    string s;
+    getline(cin, s);
+    long long tong = 0, so = 0;
+    for (char c : s) {
+        if (isdigit(c)) so = so * 10 + (c - '0');
+        else { tong += so; so = 0; }
+    }
+    tong += so;
+    cout << tong << "\n";
+    return 0;
+}`},
+{t:"Nhập hai xâu s và t. Đếm số lần t xuất hiện trong s, kể cả các lần chồng lên nhau (ví dụ <code>aa</code> xuất hiện 3 lần trong <code>aaaa</code>).",inp:"abababa aba\n",w:"Thử mọi vị trí bắt đầu i từ 0 tới |s| − |t|, so s.substr(i, |t|) với t. Cách này O(|s| · |t|), đủ cho xâu vài nghìn ký tự.",sol:R`#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string s, t;
+    cin >> s >> t;
+    int n = s.size(), m = t.size(), dem = 0;
+    for (int i = 0; i + m <= n; i++)
+        if (s.substr(i, m) == t) dem++;
+    cout << dem << "\n";
     return 0;
 }`}],
 ch:{t:"Nhập hai số nguyên dương, mỗi số có tới 10<sup>5</sup> chữ số. In tổng của chúng.",inp:"99999999999999999999\n1\n",out:"100000000000000000000\n",hints:["Đọc hai số bằng string. Đi từ chữ số cuối của cả hai, cộng hai chữ số và số nhớ.","Chữ số kết quả là tong % 10, số nhớ mới là tong / 10. Đẩy chữ số vào cuối xâu kết quả, cuối cùng đảo ngược. Nhớ xử lý số nhớ còn lại sau cùng."],sol:R`#include <iostream>
@@ -5031,7 +5064,16 @@ ke[1] = {2, 3};
 ke[2] = {1};
 ke[3] = {1};
 cout << ke[1].size() + ke[3].size();`,o:["3","2","4","5"],a:0,w:"Đỉnh 1 có 2 đỉnh kề, đỉnh 3 có 1."},
-{b:24,k:"mc",q:"Đồ thị 10⁵ đỉnh, 2·10⁵ cạnh. BFS tốn khoảng bao nhiêu bước?",o:["Vài trăm nghìn","10¹⁰","10⁵ · 2·10⁵","Không chạy được"],a:0,w:"O(n + m)."}
+{b:24,k:"mc",q:"Đồ thị 10⁵ đỉnh, 2·10⁵ cạnh. BFS tốn khoảng bao nhiêu bước?",o:["Vài trăm nghìn","10¹⁰","10⁵ · 2·10⁵","Không chạy được"],a:0,w:"O(n + m)."},
+{b:21,k:"out",q:"Đoạn code in ra gì?",c:R`string s = "a12b3";
+int so = 0, tong = 0;
+for (char c : s) {
+    if (isdigit(c)) so = so * 10 + (c - '0');
+    else { tong += so; so = 0; }
+}
+tong += so;
+cout << tong;`,o:["15","123","6","12"],a:0,w:"Hai số là 12 và 3."},
+{b:21,k:"mc",q:"Xâu độ dài 4 có bao nhiêu xâu con liên tiếp khác rỗng (tính cả trùng nhau)?",o:["10","4","16","6"],a:0,w:"n(n + 1) / 2 = 4 · 5 / 2 = 10."}
 ];
 
 const CHEAT=[["Cơ bản"],["In ra","print(\"Hi\")","cout << \"Hi\" << endl;","Cần #include <iostream>"],["In nhiều giá trị","print(a, b)","cout << a << \" \" << b;","Tự chèn dấu cách"],["Nhập một số","n = int(input())","int n; cin >> n;","cin tự chuyển kiểu"],["Nhập cả dòng","s = input()","getline(cin, s);",""],["Ghi chú","# ghi chú","// ghi chú",""],["Khối lệnh","thụt lề","{ ... }","Mỗi lệnh kết thúc bằng ;"],
@@ -5140,9 +5182,9 @@ a.push_back(9);`],[R`def bp(x):
 const home=()=>{const nx=nextL(),n=nDone();return `
 <section class="band hero" id="hero">${AUR}${CIRC}<div class="giant" aria-hidden="true">C++</div><div class="wrap hgrid">
 <div><h1>Đã biết <span class="nw"><span class="y">Python</span>?</span> Giờ học <span class="nw"><span class="grad">C++</span>,</span> từng dòng một.</h1>
-<p class="lead">10 bài ngắn có hình vẽ minh họa, so sánh từng câu lệnh với Python, xem code chạy từng bước trong bộ nhớ, rồi ôn lại bằng bài luyện tập có tính điểm.</p>
+<p class="lead">${NL()} bài có hình vẽ minh họa, so sánh từng câu lệnh với Python, xem code chạy từng bước trong bộ nhớ, rồi ôn lại bằng bài luyện tập có tính điểm.</p>
 <div class="cta">${n&&nx?`<a class="btn hot" href="#${nx.id}">Học tiếp: ${nx.t} →</a>`:`<a class="btn hot" href="#chuan-bi">Bắt đầu học ngay →</a>`}<a class="btn ol" href="#bai-hoc">Xem lộ trình</a></div>
-<div class="facts"><span><b>10</b>bài học</span><span><b>${P.length}</b>câu luyện tập</span><span><b>${n}</b>bài bạn đã xong</span></div></div>
+<div class="facts"><span><b>${NL()}</b>bài học</span><span><b>${P.length}</b>câu luyện tập</span><span><b>${n}</b>bài bạn đã xong</span></div></div>
 <div class="morph" aria-label="Ví dụ chuyển code Python sang C++"><span class="mtag" id="mTag">Ví dụ 1/${MORPH.length}</span>
 <div class="card pyc">${win("vi_du.py","",0,'<pre id="mPy"></pre>',"py")}</div>
 <div class="arrowB" aria-hidden="true">→</div>
@@ -5168,9 +5210,9 @@ const home=()=>{const nx=nextL(),n=nDone();return `
 <section class="band"><div class="wrap faq" style="max-width:860px"><span class="num">Câu hỏi thường gặp</span><h2>Trước khi bắt đầu</h2>
 <details><summary>Mình cần cài gì để học?</summary><p>Không bắt buộc. Bạn có thể chạy code ngay trên OnlineGDB. Nếu muốn cài, Code::Blocks trên Windows là dễ nhất. Bài Chuẩn bị có hướng dẫn cả ba cách.</p></details>
 <details><summary>Chưa học Python thì có học được không?</summary><p>Được. Phần so sánh với Python chỉ là phần thêm cho ai đã biết; mọi giải thích chính đều viết cho người mới hoàn toàn.</p></details>
-<details><summary>Học hết mất bao lâu?</summary><p>Khoảng 4 tiếng đọc và làm bài, nên chia ra mỗi ngày 1–2 bài. Tự gõ lại code và làm bài tập quan trọng hơn đọc nhanh.</p></details>
+<details><summary>Học hết mất bao lâu?</summary><p>Khoảng ${Math.round(L.reduce((a,l)=>a+(l.min||0),0)/60)} tiếng đọc và làm bài, nên chia ra mỗi ngày một bài. Phần nền tảng (bài 1–10) chỉ khoảng 4 tiếng; các bài thi học sinh giỏi dài hơn và cần làm nhiều bài tập. Tự gõ lại code và làm bài tập quan trọng hơn đọc nhanh.</p></details>
 <details><summary>Tiến độ của mình được lưu ở đâu?</summary><p>Ngay trên trình duyệt bạn đang dùng. Đổi máy hoặc xóa dữ liệu trình duyệt thì tiến độ sẽ bắt đầu lại từ đầu.</p></details>
-<details><summary>Học xong 10 bài thì học gì tiếp?</summary><p>Luyện giải bài trên VNOJ hoặc Codeforces, rồi học tiếp <code>struct</code>, <code>sort</code>, <code>map</code>, <code>set</code> và các thuật toán cơ bản như tìm kiếm nhị phân.</p></details>
+<details><summary>Học xong ${NL()} bài thì học gì tiếp?</summary><p>Luyện thật nhiều trên VNOJ, CSES hoặc Codeforces: từ bài 16, cuối mỗi bài có tên vài bài để luyện thêm. Sau đó học tiếp đường đi ngắn nhất có trọng số (Dijkstra), cây Fenwick và quy hoạch động nâng cao.</p></details>
 </div></section>
 <section class="band ctab"><div class="wrap"><h2>Sẵn sàng viết dòng C++ đầu tiên?</h2><a class="btn lt" href="#${nx?(n?nx.id:"chuan-bi"):"luyen-tap"}">${nx?(n?"Học tiếp →":"Bắt đầu ngay →"):"Vào luyện tập →"}</a></div></section>`};
 
@@ -5219,7 +5261,7 @@ ${l.ex2?`<h3>Thêm một ví dụ</h3><p>${l.ex2.t}</p><div class="cmp ex2 rv">$
 ${l.table?`<div class="tbl" style="margin-top:14px"><table class="stack"><thead><tr><th>Kiểu</th><th>Dùng cho</th><th>Phạm vi</th><th>Ví dụ</th></tr></thead><tbody>${l.table.map(r=>`<tr><td data-l="Kiểu"><code>${r[0]}</code></td><td data-l="Dùng cho">${r[1]}</td><td data-l="Phạm vi">${r[2]}</td><td data-l="Ví dụ"><code>${esc(r[3])}</code></td></tr>`).join("")}</tbody></table></div>`:""}</section>
 ${l.cx?`<section id="s-dpt"><h3>Độ phức tạp</h3><div class="ex"><p>${l.cx}</p></div></section>`:""}
 <section id="s-loi"><h3>Lỗi hay gặp</h3><div class="errs">${l.err.map(e=>`<div class="err rv"><div class="two"><div><div class="lb x">✗ Sai</div><pre class="x"><code>${hl(e[0])}</code></pre></div><div><div class="lb v">✓ Đúng</div><pre class="v"><code>${hl(e[1])}</code></pre></div></div><p>${esc(e[2])}</p></div>`).join("")}</div></section>
-<section id="s-kt"><h3>Kiểm tra nhanh</h3><p class="sub">${l.qz.length} câu. Chọn sai thì chọn lại tới khi đúng, lời giải thích hiện ra khi bạn chọn đúng.</p><div class="quiz">${l.qz.map((q,j)=>`<div class="q" data-a="${q[2]}" data-w="${esc(q[3])}"><p>${j+1}. ${esc(q[0])}</p><div class="opts">${shuffle(q[1].map((o,k)=>[o,k])).map(([o,k])=>`<button data-k="${k}">${esc(o)}</button>`).join("")}</div><div class="fb"></div></div>`).join("")}</div><div class="qsum"><span id="qScore"></span><button class="btn ghost" id="qRedo">Làm lại</button></div></section>
+<section id="s-kt"><h3>Kiểm tra nhanh</h3><p class="sub">${l.qz.length} câu. Chọn sai thì chọn lại tới khi đúng. Sai từ lần thứ hai sẽ có gợi ý, chọn đúng sẽ có lời giải thích.</p><div class="quiz">${l.qz.map((q,j)=>`<div class="q" data-a="${q[2]}" data-w="${esc(q[3])}"><p>${j+1}. ${esc(q[0])}</p><div class="opts">${shuffle(q[1].map((o,k)=>[o,k])).map(([o,k])=>`<button data-k="${k}">${esc(o)}</button>`).join("")}</div><div class="fb"></div></div>`).join("")}</div><div class="qsum"><span id="qScore"></span><button class="btn ghost" id="qRedo">Làm lại</button></div></section>
 <section id="s-bt"><h3>Bài tập tự làm</h3><p class="sub">Tự viết, chạy thử, rồi mới mở lời giải. Bài sau khó hơn bài trước.</p><div class="exs">${(l.exs||[{t:l.ex,sol:l.sol}]).map((e,j)=>`<div class="ex"><p><b class="exn">${j+1}</b>${e.t}</p>${e.w?`<details><summary>Gợi ý</summary><p>${e.w}</p></details>`:""}<details><summary>Xem lời giải gợi ý</summary>${win("bai"+(j+1)+".cpp",e.sol,1)}</details></div>`).join("")}</div></section>
 ${l.ch?`<section id="s-tt"><h3>Thử thách</h3><div class="ex ch"><p>${l.ch.t}</p>${l.ch.hints.map((h,j)=>`<details><summary>Gợi ý ${j+1}</summary><p>${h}</p></details>`).join("")}<details><summary>Xem lời giải</summary>${win("thuthach.cpp",l.ch.sol,1)}${l.ch.w?`<p style="margin-top:10px">${l.ch.w}</p>`:""}</details></div></section>`:""}
 ${l.ext?`<section id="s-them"><h3>Luyện thêm ở trang ngoài</h3><p class="sub">Tìm đúng tên bài trên trang đó để làm. Cream không chép đề.</p><ul class="keys">${l.ext.map(e=>`<li><b>${e[0]}</b> · ${e[1]}</li>`).join("")}</ul></section>`:""}
@@ -5361,7 +5403,7 @@ if(q.dataset.ok)return;
 q.querySelectorAll("button").forEach(x=>x.classList.remove("wrong"));
 if(k===a){b.classList.add("right");q.dataset.ok="1";q.querySelectorAll(".opts button").forEach(x=>x.disabled=true);fb.className="fb ok";fb.textContent="Chính xác! "+q.dataset.w;burstEl(b);qSum();
 if([...app.querySelectorAll(".quiz .q")].every(x=>x.dataset.ok)&&!done[L[cur.i].id]){done[L[cur.i].id]=true;store.set("cpp-done",done);const m=document.getElementById("markBtn");m.textContent="✓ Đã học xong bài này";m.classList.add("ghost");setTimeout(()=>burstEl(m,50),300);chrome()}}
-else{b.classList.add("wrong");q.dataset.miss="1";fb.className="fb no";fb.textContent="Chưa đúng, thử lại nhé."}});
+else{b.classList.add("wrong");const m=(+q.dataset.miss||0)+1;q.dataset.miss=m;fb.className="fb no";fb.textContent=m<2?"Chưa đúng, thử lại nhé. Sai thêm lần nữa sẽ có gợi ý.":"Chưa đúng. Gợi ý: "+q.dataset.w}});
 addEventListener("keydown",e=>{if((e.target.matches&&e.target.matches("input,textarea"))||e.altKey||e.ctrlKey||e.metaKey)return;
 if(stp&&e.key==="ArrowRight"){stp.stop();stp.go(1);e.preventDefault()}else if(stp&&e.key==="ArrowLeft"){stp.stop();stp.go(-1);e.preventDefault()}
 else if(cur.r==="pz"&&pzStage==="q"){if(/^[1-4]$/.test(e.key)&&!pz.ans){const bs=document.querySelectorAll("#pOpts button");if(bs[+e.key-1])bs[+e.key-1].click()}else if(e.key==="Enter"&&pz.ans&&e.target.id!=="pNext"){e.preventDefault();next()}}});

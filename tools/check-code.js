@@ -111,6 +111,11 @@ P.forEach((p, j) => {
 L.forEach((l, i) => { if (i && (perB[i] || 0) < (l.exs ? 5 : 1)) E(l.id, `luyện tập có ${perB[i] || 0} câu (cần ≥ 5)`); });
 
 fs.rmSync(tmp, { recursive: true, force: true });
+// FR-022: số bài phải lấy từ L, không ghi cứng (vd "10 bài", "<b>10</b>bài học").
+html.split("\n").forEach((ln, k) => {
+  const m = ln.match(new RegExp(`(?<![\\d.])(?!${L.length - 1}\\b)\\d+(?:</b>)?\\s*bài (?:học|ngắn|thì)`));
+  if (m && !only.length) E(`index.html dòng ${k + 1}`, `số bài ghi cứng "${m[0]}", hãy dùng NL()`);
+});
 console.log(`Bài: ${L.length - 1} | kiểm tra: ${stats.qz} | lỗi hay gặp: ${stats.err} | bài tập: ${stats.exs} | thử thách: ${stats.ch} | luyện tập: ${stats.P} | tra cứu: ${CHEAT.filter(r => r.length > 1).length} | đã chạy ${nRun} chương trình`);
 warns.forEach(s => console.log("⚠ " + s));
 errs.forEach(s => console.log("✗ " + s));

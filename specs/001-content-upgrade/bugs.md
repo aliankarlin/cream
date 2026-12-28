@@ -8,9 +8,18 @@ Mức độ: cao (người học vấp hoặc học sai), vừa (khó dùng), th
 | B-02 | Kiểm tra nhanh | Không có cách làm lại sau khi đã chọn hết; không biết mình đúng ngay được bao nhiêu câu | vừa | Đã sửa: nút Làm lại, đếm đúng ngay lần đầu (đợt 1) |
 | B-03 | Trang chủ, footer, mô tả trang | Ghi "Lộ trình 10 bài", "từ Hello World đến con trỏ" cố định | thấp | Đã sửa (đợt 1) |
 | B-04 | Bài 9, Lỗi hay gặp | Giải thích lỗi `s.find(...) == -1` chưa nói rõ −1 được đổi thành `npos` | thấp | Đã sửa (đợt 2) |
+| B-05 | Trang chủ | Câu giới thiệu, ô số liệu và hai câu hỏi thường gặp vẫn ghi "10 bài", "khoảng 4 tiếng" | vừa | Đã sửa: lấy số bài và thời lượng từ dữ liệu bài học; `tools/check-code.js` báo lỗi nếu còn số ghi cứng (T046, T050) |
+| B-06 | Kiểm tra trong bài | Chọn sai không có lời giải thích (FR-010) | vừa | Đã sửa: sai từ lần thứ hai hiện gợi ý (T047) |
+| B-07 | Bài 21 | Thiếu "tách số trong xâu" và "đếm xâu con" theo FR-020 | vừa | Đã sửa: thêm giải thích, 2 bài tập, 2 câu luyện tập (T048) |
+| B-08 | Bài 16 | Chưa chỉ cách bỏ freopen khi nộp trực tuyến (FR-020b) | thấp | Đã sửa: thêm hướng dẫn và một lỗi hay gặp (T049) |
 
 ## Chốt (đợt 5)
 
 - `tools/check-code.js`: 24 bài, 192 câu kiểm tra, 107 lỗi hay gặp, 96 bài tập, 24 thử thách, 125 câu luyện tập, 48 mục tra cứu; 238 chương trình biên dịch và chạy, 0 lỗi.
 - `tools/audit.js`: 32 trang × 6 tổ hợp (360/390/1280 px, sáng/tối), 0 lỗi.
 - Chưa kiểm trên iPhone thật: cần chủ dự án mở thử và báo nếu có chỗ giật hoặc vỡ hình.
+
+## Chốt (sau rà soát hội tụ)
+
+- `tools/check-code.js`: 24 bài, 192 câu kiểm tra, 108 lỗi hay gặp, 98 bài tập, 24 thử thách, 127 câu luyện tập; 241 chương trình chạy, 0 lỗi.
+- `tools/audit.js`: 32 trang × 6 tổ hợp, 0 lỗi.
