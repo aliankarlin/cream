@@ -19,8 +19,8 @@
 
 ### Session 2026-12-28
 
-- Q: Thêm những bài mới nào? → A: 5 bài nền tảng: mảng 2 chiều, struct, sắp xếp và tìm kiếm, đệ quy, map và set.
-- Q: Mỗi bài chi tiết đến mức nào? → A: Mức nhẹ: 4 câu kiểm tra, 3 lỗi hay gặp, 2 bài tập mỗi bài.
+- Q: Thêm những bài mới nào? → A: 8 bài, hướng thi học sinh giỏi: mảng 2 chiều, struct, sắp xếp và tìm kiếm, đệ quy, map và set, độ phức tạp thuật toán, mảng cộng dồn, hai con trỏ. (Chọn lại sau hai lần bấm nhầm; thay cho "5 bài".)
+- Q: Mỗi bài chi tiết đến mức nào? → A: Mức kỹ: 8 câu kiểm tra, 4 lỗi hay gặp, 4 bài tập, thêm mục "Thử thách" mỗi bài. (Thay cho "mức nhẹ".)
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -119,10 +119,11 @@ các phần của một bài, và tiến độ đếm đúng tổng số bài m�
 
 **Làm chi tiết 10 bài đã có**
 
-- **FR-010**: Mỗi bài MUST có ít nhất 4 câu kiểm tra.
+- **FR-010**: Mỗi bài MUST có ít nhất 8 câu kiểm tra.
   Mỗi câu có lời giải thích cho cả khi chọn đúng lẫn chọn sai.
-- **FR-011**: Mỗi bài MUST có ít nhất 2 bài tập, xếp từ dễ tới khó, mỗi bài có lời giải chạy được.
-- **FR-012**: Mỗi bài MUST có ít nhất 3 lỗi hay gặp, mỗi lỗi có code sai, code đúng và lời giải thích.
+- **FR-011**: Mỗi bài MUST có ít nhất 4 bài tập, xếp từ dễ tới khó, mỗi bài có lời giải chạy được.
+- **FR-011a**: Mỗi bài MUST có mục "Thử thách": 1 bài khó hơn các bài tập, có gợi ý mở dần và lời giải chạy được.
+- **FR-012**: Mỗi bài MUST có ít nhất 4 lỗi hay gặp, mỗi lỗi có code sai, code đúng và lời giải thích.
 - **FR-013**: Phần giải thích của mỗi bài MUST sâu hơn hiện tại: thêm ít nhất 1 đoạn giải thích
   mới và ít nhất 1 ví dụ code mới so với bản hiện tại.
 - **FR-014**: Khu Luyện tập MUST có ít nhất 5 câu cho mỗi bài.
@@ -131,14 +132,17 @@ các phần của một bài, và tiến độ đếm đúng tổng số bài m�
 
 **Thêm bài mới**
 
-- **FR-020**: Lộ trình MUST có thêm đúng 5 bài mới, nối tiếp sau bài 10, theo thứ tự:
+- **FR-020**: Lộ trình MUST có thêm đúng 8 bài mới, nối tiếp sau bài 10, theo thứ tự:
   - Bài 11: Mảng 2 chiều
   - Bài 12: struct
   - Bài 13: Sắp xếp và tìm kiếm
   - Bài 14: Đệ quy
   - Bài 15: map và set
+  - Bài 16: Độ phức tạp thuật toán
+  - Bài 17: Mảng cộng dồn
+  - Bài 18: Hai con trỏ
 
-  Tổng lộ trình thành 15 bài, cộng trang Chuẩn bị.
+  Tổng lộ trình thành 18 bài, cộng trang Chuẩn bị.
 - **FR-021**: Mỗi bài mới MUST có đủ các phần như bài cũ: hình minh họa, so sánh Python, ví dụ
   đời thường, ý chính, lỗi hay gặp, chạy từng dòng, kiểm tra, bài tập. Bài mới MUST đạt mức tối
   thiểu ở FR-010 tới FR-014.
@@ -175,8 +179,8 @@ các phần của một bài, và tiến độ đếm đúng tổng số bài m�
   sáng, máy tính tối.
 - **SC-002**: 100% chương trình C++ hoàn chỉnh trong trang biên dịch được và in đúng như trang ghi.
 - **SC-003**: Mỗi bài, cũ và mới, đạt đủ mức tối thiểu ở FR-010 tới FR-014. Đếm được trực tiếp trên trang.
-- **SC-004**: Câu kiểm tra trong 10 bài cũ tăng từ 20 lên ít nhất 40. Bài tập tăng từ 10 lên ít
-  nhất 20. Khu Luyện tập tăng từ 34 câu lên ít nhất 75 câu (5 câu nhân 15 bài).
+- **SC-004**: Câu kiểm tra trong 10 bài cũ tăng từ 20 lên ít nhất 80. Bài tập tăng từ 10 lên ít
+  nhất 40, cộng 10 thử thách. Khu Luyện tập tăng từ 34 câu lên ít nhất 90 câu (5 câu nhân 18 bài).
 - **SC-005**: Người học đã có tiến độ trước khi cập nhật vẫn thấy đúng các bài đã xong sau khi cập nhật.
 - **SC-006**: Mọi bài mới học trọn được trong thời lượng ghi trên bài, cộng trừ 10 phút.
 - **SC-007**: Chủ dự án xem trên iPhone thật và xác nhận không thấy lỗi hiển thị hay giật ở bài mới.

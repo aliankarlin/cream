@@ -13,7 +13,7 @@
 
 ## Requirement Completeness
 
-- [x] No [NEEDS CLARIFICATION] markers remain (đã chốt 2026-12-28: 5 bài mới, mức nhẹ)
+- [x] No [NEEDS CLARIFICATION] markers remain (đã chốt 2026-12-28: 8 bài mới, mức kỹ)
 - [x] Requirements are testable and unambiguous
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic (no implementation details)
