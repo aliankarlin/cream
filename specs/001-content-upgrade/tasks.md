@@ -1,0 +1,100 @@
+# Tasks: Nâng cấp nội dung Cream
+
+**Input**: tài liệu thiết kế trong `specs/001-content-upgrade/`
+**Prerequisites**: plan.md, spec.md, research.md, data-model.md, contracts/ui-routes.md, quickstart.md
+
+**Tests**: hai script kiểm chứng `tools/check-code.js` và `tools/audit.js` là yêu cầu của hiến chương
+(nguyên tắc IV, VI), nên được làm ở Phase 1 và chạy cuối mỗi phase.
+
+Mọi việc sửa `index.html` (cùng một file) nên làm tuần tự; [P] chỉ đánh cho việc ở file khác.
+
+## Phase 1: Setup
+
+- [ ] T001 [P] Viết `tools/check-code.js`: đọc `index.html`, lấy mảng `L` và `P`, biên dịch mọi chương trình hoàn chỉnh bằng `g++ -std=c++17 -Wall -Wextra`, chạy với `L[i].inp`, so kết quả với ghép `steps[].o`, `ex2.out`, đáp án câu `out`; đếm số lượng theo data-model.md (`Bài học.qz`, `Bài học.err`, `Bài học.exs`, `Bài học.ch`, `Bài học.sig`, `Bài học.cx`, `Câu luyện tập.b`) (R4)
+- [ ] T002 [P] Viết `tools/audit.js` gộp scan/func/wrap/fly cũ: mọi route trong contracts/ui-routes.md × 360/390/1280px × sáng/tối; kiểm lỗi trang, tràn ngang, sắc độ 10°–40°, code ngắn gãy dòng, chạy từng dòng tới cuối, chấm kiểm tra, một lượt luyện tập, tra cứu (R5)
+- [ ] T003 Chạy hai script trên bản hiện tại, ghi mọi lỗi tìm được vào `specs/001-content-upgrade/bugs.md` theo mẫu ở data-model.md (Danh sách lỗi)
+
+## Phase 2: Foundational (chặn mọi user story)
+
+- [ ] T004 Bỏ số 10 ghi cứng trong `index.html`: `i===11` → `i===L.length`, chữ "10 bài", "/10", thanh chuyển bài, trang chủ, lộ trình đều tính từ `L.length-1` (R2, FR-022)
+- [ ] T005 Mở rộng `lessonPg` trong `index.html` đọc trường mới theo data-model.md: `Bài học.exs` (dựng từ `ex`/`sol` khi thiếu), `Bài học.ch` (gợi ý mở dần), `Bài học.ex2`, `Bài học.sig`, `Bài học.cx`, `Bài học.more_ext`, `Bài học.grp`; mục lục chỉ hiện mục có thật, theo thứ tự ở contracts/ui-routes.md (R3)
+- [ ] T006 Chấm kiểm tra trong `index.html` chạy được với số câu tùy ý (≥ 8) và có nút "Làm lại"; trộn đáp án giữ nguyên
+- [ ] T007 Trang Bài học trong `index.html` chia nhóm theo `Bài học.grp` (data-model.md); route `#luyen-tap-N` chấp nhận N tới `L.length-1` (contracts/ui-routes.md)
+- [ ] T008 Chạy `tools/check-code.js` và `tools/audit.js`: 10 bài cũ hiện như trước, 0 lỗi mới
+
+**Checkpoint**: hạ tầng sẵn sàng, thêm bài không làm hỏng trang.
+
+## Phase 3: User Story 1 - Học không vấp lỗi (P1) 🎯 MVP
+
+**Goal**: mọi lỗi trong bugs.md được sửa hoặc ghi lý do.
+**Independent Test**: quickstart bước 1–2 qua với 0 lỗi trên 10 bài hiện có.
+
+- [ ] T009 [US1] Sửa mọi lỗi code C++ (không biên dịch, kết quả bước không khớp, câu `out` sai đáp án) trong `index.html` theo bugs.md (FR-002, FR-003)
+- [ ] T010 [US1] Sửa mọi lỗi giao diện và chức năng trong bugs.md ở `index.html` (FR-001)
+- [ ] T011 [US1] Cập nhật trạng thái từng lỗi trong `specs/001-content-upgrade/bugs.md` (FR-004)
+- [ ] T012 [US1] Chạy quickstart bước 1–2; đưa lên `main`, xác nhận mã băm web thật (quickstart bước 4)
+
+## Phase 4: User Story 2 - Hiểu sâu hơn ở các bài đã có (P2)
+
+**Goal**: bài 1–10 đạt mức Kỹ.
+**Independent Test**: `check-code.js` báo mỗi bài 1–10 đủ ≥ 8 `qz`, ≥ 4 `err`, ≥ 4 `exs`, có `ch`, `ex2`, ≥ 3 đoạn `more`; mọi code chạy đúng.
+
+- [ ] T013 [US2] Làm kỹ bài 1 "Chương trình đầu tiên" trong `index.html`: thêm đoạn `more`, `ex2`, nâng `qz` lên ≥ 8, `err` ≥ 4, `exs` 4 bài dễ→khó, 1 `ch` có gợi ý (data-model.md `Bài học.more`, `Bài học.ex2`, `Bài học.qz`, `Bài học.err`, `Bài học.exs`, `Bài học.ch`); giữ nguyên mọi mục cũ (FR-015)
+- [ ] T014 [US2] Làm kỹ bài 2 "Biến và kiểu dữ liệu" trong `index.html`: thêm đoạn `more`, `ex2`, nâng `qz` lên ≥ 8, `err` ≥ 4, `exs` 4 bài dễ→khó, 1 `ch` có gợi ý (data-model.md `Bài học.more`, `Bài học.ex2`, `Bài học.qz`, `Bài học.err`, `Bài học.exs`, `Bài học.ch`); giữ nguyên mọi mục cũ (FR-015)
+- [ ] T015 [US2] Làm kỹ bài 3 "Nhập dữ liệu với cin" trong `index.html`: thêm đoạn `more`, `ex2`, nâng `qz` lên ≥ 8, `err` ≥ 4, `exs` 4 bài dễ→khó, 1 `ch` có gợi ý (data-model.md `Bài học.more`, `Bài học.ex2`, `Bài học.qz`, `Bài học.err`, `Bài học.exs`, `Bài học.ch`); giữ nguyên mọi mục cũ (FR-015)
+- [ ] T016 [US2] Làm kỹ bài 4 "Toán tử và phép tính" trong `index.html`: thêm đoạn `more`, `ex2`, nâng `qz` lên ≥ 8, `err` ≥ 4, `exs` 4 bài dễ→khó, 1 `ch` có gợi ý (data-model.md `Bài học.more`, `Bài học.ex2`, `Bài học.qz`, `Bài học.err`, `Bài học.exs`, `Bài học.ch`); giữ nguyên mọi mục cũ (FR-015)
+- [ ] T017 [US2] Làm kỹ bài 5 "Rẽ nhánh if / else" trong `index.html`: thêm đoạn `more`, `ex2`, nâng `qz` lên ≥ 8, `err` ≥ 4, `exs` 4 bài dễ→khó, 1 `ch` có gợi ý (data-model.md `Bài học.more`, `Bài học.ex2`, `Bài học.qz`, `Bài học.err`, `Bài học.exs`, `Bài học.ch`); giữ nguyên mọi mục cũ (FR-015)
+- [ ] T018 [US2] Làm kỹ bài 6 "Vòng lặp for và while" trong `index.html`: thêm đoạn `more`, `ex2`, nâng `qz` lên ≥ 8, `err` ≥ 4, `exs` 4 bài dễ→khó, 1 `ch` có gợi ý (data-model.md `Bài học.more`, `Bài học.ex2`, `Bài học.qz`, `Bài học.err`, `Bài học.exs`, `Bài học.ch`); giữ nguyên mọi mục cũ (FR-015)
+- [ ] T019 [US2] Làm kỹ bài 7 "Mảng và vector" trong `index.html`: thêm đoạn `more`, `ex2`, nâng `qz` lên ≥ 8, `err` ≥ 4, `exs` 4 bài dễ→khó, 1 `ch` có gợi ý (data-model.md `Bài học.more`, `Bài học.ex2`, `Bài học.qz`, `Bài học.err`, `Bài học.exs`, `Bài học.ch`); giữ nguyên mọi mục cũ (FR-015)
+- [ ] T020 [US2] Làm kỹ bài 8 "Hàm" trong `index.html`: thêm đoạn `more`, `ex2`, nâng `qz` lên ≥ 8, `err` ≥ 4, `exs` 4 bài dễ→khó, 1 `ch` có gợi ý (data-model.md `Bài học.more`, `Bài học.ex2`, `Bài học.qz`, `Bài học.err`, `Bài học.exs`, `Bài học.ch`); giữ nguyên mọi mục cũ (FR-015)
+- [ ] T021 [US2] Làm kỹ bài 9 "Chuỗi string" trong `index.html`: thêm đoạn `more`, `ex2`, nâng `qz` lên ≥ 8, `err` ≥ 4, `exs` 4 bài dễ→khó, 1 `ch` có gợi ý (data-model.md `Bài học.more`, `Bài học.ex2`, `Bài học.qz`, `Bài học.err`, `Bài học.exs`, `Bài học.ch`); giữ nguyên mọi mục cũ (FR-015)
+- [ ] T022 [US2] Làm kỹ bài 10 "Tham chiếu và con trỏ" trong `index.html`: thêm đoạn `more`, `ex2`, nâng `qz` lên ≥ 8, `err` ≥ 4, `exs` 4 bài dễ→khó, 1 `ch` có gợi ý (data-model.md `Bài học.more`, `Bài học.ex2`, `Bài học.qz`, `Bài học.err`, `Bài học.exs`, `Bài học.ch`); giữ nguyên mọi mục cũ (FR-015)
+- [ ] T023 [US2] Thêm câu luyện tập cho bài 1–10 trong mảng `P` của `index.html` để mỗi bài ≥ 5 câu, có ít nhất 1 câu `out` (data-model.md `Câu luyện tập.b`, `Câu luyện tập.k`)
+- [ ] T024 [US2] Chạy quickstart bước 1–2; đưa lên `main`, xác nhận mã băm
+
+## Phase 5: User Story 3 - Học tiếp sau bài 10 (P3)
+
+**Goal**: bài 11–24 đầy đủ cấu trúc, lấy Sổ tay HSG làm tư liệu (FR-020a).
+**Independent Test**: lộ trình hiện 24 bài; `check-code.js` báo bài 11–24 đủ cấu trúc, bài 16–24 có `sig` và `cx`; tra cứu có lệnh mới.
+
+- [ ] T025 [US3] Viết bài 11 "Mảng 2 chiều" trong `index.html`: phần tử `L[11]` (`id` bai-11, `grp` ctdl) đủ mọi trường bắt buộc theo data-model.md (Bài học), hình `f11` trong `FIG` (R6), ≥ 5 câu luyện tập trong `P`
+- [ ] T026 [US3] Viết bài 12 "struct" trong `index.html`: phần tử `L[12]` (`id` bai-12, `grp` ctdl) đủ mọi trường bắt buộc theo data-model.md (Bài học), hình `f12` trong `FIG` (R6), ≥ 5 câu luyện tập trong `P`
+- [ ] T027 [US3] Viết bài 13 "Sắp xếp và tìm kiếm" trong `index.html`: phần tử `L[13]` (`id` bai-13, `grp` ctdl) đủ mọi trường bắt buộc theo data-model.md (Bài học), hình `f13` trong `FIG` (R6), ≥ 5 câu luyện tập trong `P`
+- [ ] T028 [US3] Viết bài 14 "Đệ quy" trong `index.html`: phần tử `L[14]` (`id` bai-14, `grp` ctdl) đủ mọi trường bắt buộc theo data-model.md (Bài học), hình `f14` trong `FIG` (R6), ≥ 5 câu luyện tập trong `P`
+- [ ] T029 [US3] Viết bài 15 "map và set" trong `index.html`: phần tử `L[15]` (`id` bai-15, `grp` ctdl) đủ mọi trường bắt buộc theo data-model.md (Bài học), hình `f15` trong `FIG` (R6), ≥ 5 câu luyện tập trong `P`
+- [ ] T030 [US3] Chạy quickstart bước 1–2 cho bài đến 15; đưa lên `main`, xác nhận mã băm
+- [ ] T031 [US3] Viết bài 16 "Độ phức tạp và nền tảng phòng thi" trong `index.html`: phần tử `L[16]` (`id` bai-16, `grp` hsg) đủ mọi trường bắt buộc theo data-model.md (Bài học), `sig` ≥ 3, `cx`, `more_ext`, hình `f16` trong `FIG` (R6), ≥ 5 câu luyện tập trong `P`
+- [ ] T032 [US3] Viết bài 17 "Mảng cộng dồn và hiệu mảng" trong `index.html`: phần tử `L[17]` (`id` bai-17, `grp` hsg) đủ mọi trường bắt buộc theo data-model.md (Bài học), `sig` ≥ 3, `cx`, `more_ext`, hình `f17` trong `FIG` (R6), ≥ 5 câu luyện tập trong `P`
+- [ ] T033 [US3] Viết bài 18 "Chặt nhị phân" trong `index.html`: phần tử `L[18]` (`id` bai-18, `grp` hsg) đủ mọi trường bắt buộc theo data-model.md (Bài học), `sig` ≥ 3, `cx`, `more_ext`, hình `f18` trong `FIG` (R6), ≥ 5 câu luyện tập trong `P`
+- [ ] T034 [US3] Viết bài 19 "Hai con trỏ và cửa sổ trượt" trong `index.html`: phần tử `L[19]` (`id` bai-19, `grp` hsg) đủ mọi trường bắt buộc theo data-model.md (Bài học), `sig` ≥ 3, `cx`, `more_ext`, hình `f19` trong `FIG` (R6), ≥ 5 câu luyện tập trong `P`
+- [ ] T035 [US3] Chạy quickstart bước 1–2 cho bài đến 19; đưa lên `main`, xác nhận mã băm
+- [ ] T036 [US3] Viết bài 20 "Số học" trong `index.html`: phần tử `L[20]` (`id` bai-20, `grp` hsg) đủ mọi trường bắt buộc theo data-model.md (Bài học), `sig` ≥ 3, `cx`, `more_ext`, hình `f20` trong `FIG` (R6), ≥ 5 câu luyện tập trong `P`
+- [ ] T037 [US3] Viết bài 21 "Xâu nâng cao" trong `index.html`: phần tử `L[21]` (`id` bai-21, `grp` hsg) đủ mọi trường bắt buộc theo data-model.md (Bài học), `sig` ≥ 3, `cx`, `more_ext`, hình `f21` trong `FIG` (R6), ≥ 5 câu luyện tập trong `P`
+- [ ] T038 [US3] Viết bài 22 "Quy hoạch động cơ bản" trong `index.html`: phần tử `L[22]` (`id` bai-22, `grp` hsg) đủ mọi trường bắt buộc theo data-model.md (Bài học), `sig` ≥ 3, `cx`, `more_ext`, hình `f22` trong `FIG` (R6), ≥ 5 câu luyện tập trong `P`
+- [ ] T039 [US3] Viết bài 23 "Tham lam" trong `index.html`: phần tử `L[23]` (`id` bai-23, `grp` hsg) đủ mọi trường bắt buộc theo data-model.md (Bài học), `sig` ≥ 3, `cx`, `more_ext`, hình `f23` trong `FIG` (R6), ≥ 5 câu luyện tập trong `P`
+- [ ] T040 [US3] Viết bài 24 "DFS và BFS" trong `index.html`: phần tử `L[24]` (`id` bai-24, `grp` hsg) đủ mọi trường bắt buộc theo data-model.md (Bài học), `sig` ≥ 3, `cx`, `more_ext`, hình `f24` trong `FIG` (R6), ≥ 5 câu luyện tập trong `P`
+- [ ] T041 [US3] Chạy quickstart bước 1–2 cho bài đến 24; đưa lên `main`, xác nhận mã băm
+- [ ] T042 [US3] Thêm nhóm tra cứu "Cấu trúc dữ liệu" và "Thi HSG" vào `CHEAT` trong `index.html` (data-model.md, Mục tra cứu; FR-023)
+
+## Phase 6: Polish
+
+- [ ] T043 Kiểm SC-004, SC-004a bằng `tools/check-code.js` (đếm tổng số câu, bài tập, thử thách, câu luyện tập)
+- [ ] T044 Cập nhật bản xem thử artifact bằng `index.html` mới
+- [ ] T045 Đánh dấu xong `specs/001-content-upgrade/checklists/requirements.md` và chốt `bugs.md`
+
+## Dependencies
+
+- Phase 1 → Phase 2 → US1 → US2 → US3 → Polish. Cùng sửa một file nên làm tuần tự.
+- T001 và T002 song song (hai file khác nhau).
+- Trong US2 và US3, mỗi bài độc lập về nội dung; có thể làm theo bất kỳ thứ tự nào trong nhóm.
+
+## Parallel Example
+
+```text
+T001 tools/check-code.js  ‖  T002 tools/audit.js
+```
+
+## Implementation Strategy
+
+MVP là US1 (Phase 1–3): trang hết lỗi, có công cụ kiểm chứng. Sau đó mỗi phase là một đợt đưa lên
+web theo plan.md: US2 (bài 1–10), US3 chia ba đợt (11–15, 16–19, 20–24).
