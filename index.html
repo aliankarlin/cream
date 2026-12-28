@@ -683,7 +683,12 @@ f6:()=>svg(240,bx(0,92,118,56,"yy","int i = 1","chạy 1 lần","t3b")+ar("M119 
 f7:()=>{const v=[7,9,6,8,10];return svg(210,v.map((x,i)=>{const X=10+i*102;return `<rect x="${X}" y="20" width="90" height="120" rx="8" class="bx"/><rect x="${X+20}" y="30" width="50" height="26" rx="6" class="${i===3?"aa":"bb"}"/>${tx(X+45,49,"["+i+"]",'text-anchor="middle" class="m w" font-weight="700"')}${tx(X+45,104,x,'text-anchor="middle" class="m" font-size="28" font-weight="700"')}<circle cx="${X+78}" cy="90" r="4" fill="var(--mute)"/>`+tx(X+45,164,"0x61fe"+(i*4).toString(16).padStart(2,"0"),'text-anchor="middle" class="m sm" fill="var(--mute)"')}).join("")+tx(0,200,"Các ô nằm sát nhau, mỗi ô cách nhau 4 byte (kích thước một int).",'class="sm"'),"Mảng như dãy tủ đồ đánh số từ 0")},
 f8:()=>svg(210,`<circle cx="50" cy="105" r="34" class="yy"/>`+tx(50,114,"7",'text-anchor="middle" class="m t3b" font-size="26" font-weight="700"')+tx(50,166,"tham số",'text-anchor="middle" class="sm"')+ar("M86 105H148")+`<polygon points="205,18 315,18 290,50 230,50" class="sf"/><rect x="150" y="50" width="220" height="120" rx="16" class="bb"/>`+tx(260,96,"binhPhuong(x)",'text-anchor="middle" class="m w" font-weight="700"')+tx(260,124,"return x * x;",'text-anchor="middle" class="m w sm"')+`<circle cx="180" cy="150" r="9" fill="none" stroke="#fff" stroke-width="3" class="flow" style="stroke-dasharray:4 3"/><circle cx="340" cy="150" r="9" fill="none" stroke="#fff" stroke-width="3" class="flow" style="stroke-dasharray:4 3"/>`+ar("M371 105H432")+`<circle cx="470" cy="105" r="34" class="aa"/>`+tx(470,114,"49",'text-anchor="middle" class="m w" font-size="24" font-weight="700"')+tx(470,166,"giá trị trả về",'text-anchor="middle" class="sm"'),"Hàm như cỗ máy"),
 f9:()=>{const s="Hello C++";return svg(150,`<path d="M10 70Q260 92 510 70" class="ar"/>`+`<path d="M344 42V34H500V42" class="ar"/>`+tx(422,24,"substr(6, 3)",'text-anchor="middle" class="m sm" fill="var(--acc)" font-weight="700"')+[...s].map((c,i)=>{const x=30+i*56,h=i>=6;return `<circle cx="${x}" cy="70" r="22" class="${h?"aa":i===5?"sf":"bx"}"/>`+tx(x,77,c===" "?"␣":c,`text-anchor="middle" class="m ${h?"w":""}" font-weight="700" font-size="18"`)+tx(x,115,i,'text-anchor="middle" class="m sm" fill="var(--mute)"')}).join("")+tx(0,142,"Dấu cách cũng là một ký tự (ô số 5).",'class="sm"'),"Chuỗi như chuỗi hạt có số thứ tự")},
-f10:()=>svg(240,`<polygon points="30,92 115,36 200,92" class="bb"/>`+tx(115,80,"a",'text-anchor="middle" class="m w" font-weight="700" font-size="20"')+`<rect x="44" y="92" width="142" height="92" rx="4" class="bx"/>`+tx(115,150,"5",'text-anchor="middle" class="m" font-size="34" font-weight="700"')+tx(115,206,"số nhà 0x61fe1c",'text-anchor="middle" class="m sm" fill="var(--mute)"')+`<g transform="rotate(-4 390 100)"><rect x="300" y="60" width="180" height="80" rx="6" class="yy"/>`+tx(316,88,"p (tờ giấy)",'class="sm t3b" font-weight="700"')+tx(316,120,"0x61fe1c",'class="m t3b" font-size="20" font-weight="700"')+`</g>`+ar("M298 110C260 110 240 130 192 132")+tx(300,172,"int *p = &amp;a;",'class="m sm" font-weight="700"')+tx(300,194,"p ghi số nhà của a",'class="sm"')+tx(0,232,"int &amp;x = a;  → x là biệt danh của a, cùng một ngôi nhà",'class="m sm"'),"Địa chỉ, con trỏ và tham chiếu như nhà và số nhà")
+f10:()=>svg(240,`<polygon points="30,92 115,36 200,92" class="bb"/>`+tx(115,80,"a",'text-anchor="middle" class="m w" font-weight="700" font-size="20"')+`<rect x="44" y="92" width="142" height="92" rx="4" class="bx"/>`+tx(115,150,"5",'text-anchor="middle" class="m" font-size="34" font-weight="700"')+tx(115,206,"số nhà 0x61fe1c",'text-anchor="middle" class="m sm" fill="var(--mute)"')+`<g transform="rotate(-4 390 100)"><rect x="300" y="60" width="180" height="80" rx="6" class="yy"/>`+tx(316,88,"p (tờ giấy)",'class="sm t3b" font-weight="700"')+tx(316,120,"0x61fe1c",'class="m t3b" font-size="20" font-weight="700"')+`</g>`+ar("M298 110C260 110 240 130 192 132")+tx(300,172,"int *p = &amp;a;",'class="m sm" font-weight="700"')+tx(300,194,"p ghi số nhà của a",'class="sm"')+tx(0,232,"int &amp;x = a;  → x là biệt danh của a, cùng một ngôi nhà",'class="m sm"'),"Địa chỉ, con trỏ và tham chiếu như nhà và số nhà"),
+f11:()=>{let s="";for(let i=0;i<3;i++)for(let j=0;j<4;j++){const x=90+j*100,y=30+i*52,h=i===1&&j===2;s+=`<rect x="${x}" y="${y}" width="92" height="44" rx="8" class="${h?"aa":i===1?"bb":"bx"}"/>`+tx(x+46,y+28,`a[${i}][${j}]`,`text-anchor="middle" class="m sm ${i===1?"w":""}" font-weight="700"`)}for(let i=0;i<3;i++)s+=tx(0,58+i*52,"hàng "+i,'class="sm" fill="var(--mute)"');for(let j=0;j<4;j++)s+=tx(136+j*100,20,"cột "+j,'text-anchor="middle" class="sm" fill="var(--mute)"');return svg(220,s+tx(0,212,"Hàng 1 là một mảng một chiều; ô a[1][2] nằm ở hàng 1, cột 2.",'class="sm"'),"Mảng hai chiều như sơ đồ chỗ ngồi")},
+f12:()=>svg(200,[["a","An","8.5"],["b","Binh","9"]].map(([v,n,d],k)=>{const x=10+k*260;return `<rect x="${x}" y="20" width="240" height="150" rx="14" class="bx"/><rect x="${x+1}" y="21" width="238" height="40" rx="13" class="bb"/>`+tx(x+120,47,"HocSinh "+v,'text-anchor="middle" class="m w" font-weight="700"')+tx(x+22,100,'<tspan fill="var(--mute)">ten </tspan> '+n,'class="m" xml:space="preserve"')+tx(x+22,140,'<tspan fill="var(--mute)">diem</tspan> '+d,'class="m" xml:space="preserve"')}).join("")+tx(0,194,"Cùng một mẫu thẻ (struct), mỗi biến điền giá trị riêng.",'class="sm"'),"struct như tấm thẻ học sinh"),
+f13:()=>{const row=(y,v,hi)=>v.map((x,i)=>`<rect x="${130+i*72}" y="${y}" width="60" height="46" rx="8" class="${i===hi?"aa":"bx"}"/>`+tx(160+i*72,y+30,x,`text-anchor="middle" class="m ${i===hi?"w":""}" font-weight="700" font-size="20"`)).join("");return svg(230,tx(0,52,"trước",'class="sm" fill="var(--mute)"')+row(24,[5,1,4,1,3],-1)+ar("M304 76V106")+tx(318,96,"sort",'class="m sm" font-weight="700"')+tx(0,140,"sau",'class="sm" fill="var(--mute)"')+row(112,[1,1,3,4,5],2)+tx(304,184,"lower_bound(3) → chỉ số 2",'text-anchor="middle" class="m sm" fill="var(--acc)" font-weight="700"')+tx(0,218,"Đã sắp xếp: số bằng nhau đứng liền nhau, tìm được bằng chặt nhị phân.",'class="sm"'),"Sắp xếp rồi tìm kiếm")},
+f14:()=>{let s="";[4,3,2,1].forEach((n,k)=>{const x=10+k*40,y=10+k*56,w=500-k*80;s+=`<rect x="${x}" y="${y}" width="${w}" height="${230-k*56}" rx="12" class="${k===3?"aa":"bx"}"/>`+tx(x+14,y+30,`giaiThua(${n})`,`class="m ${k===3?"w":""}" font-weight="700"`)+tx(x+w-14,y+30,["= 4 × 6 = 24","= 3 × 2 = 6","= 2 × 1 = 2","= 1 (cơ sở)"][k],`text-anchor="end" class="m sm ${k===3?"w":""}"`)});return svg(270,s+tx(0,264,"Mỗi lần gọi mở một tầng mới; kết quả trả ngược từ tầng trong cùng ra ngoài.",'class="sm"'),"Đệ quy như búp bê lồng nhau")},
+f15:()=>svg(220,tx(0,18,"map<string,int>: khóa → giá trị, xếp theo khóa",'font-weight="700"')+[["cho",1],["ga",1],["meo",3]].map(([k,v],i)=>{const x=10+i*170;return `<rect x="${x}" y="32" width="90" height="46" rx="8" class="bb"/>`+tx(x+45,61,k,'text-anchor="middle" class="m w" font-weight="700"')+ar(`M${x+92} 55H${x+112}`,0)+`<rect x="${x+114}" y="32" width="46" height="46" rx="8" class="bx"/>`+tx(x+137,61,v,'text-anchor="middle" class="m" font-weight="700"')}).join("")+tx(0,120,"set<int>: tự sắp tăng, bỏ phần tử trùng",'font-weight="700"')+[1,3,4,5].map((v,i)=>`<circle cx="${40+i*70}" cy="166" r="24" class="${i===0?"aa":"bx"}"/>`+tx(40+i*70,173,v,`text-anchor="middle" class="m ${i===0?"w":""}" font-weight="700" font-size="18"`)).join("")+tx(300,172,"nhỏ nhất: *s.begin()",'class="m sm" fill="var(--mute)"')+tx(0,212,"Thêm 5, 1, 4, 1, 3 vào set chỉ còn 4 phần tử.",'class="sm"'),"map như danh bạ, set như danh sách điểm danh")
 };
 
 const L=[
@@ -2132,7 +2137,858 @@ int main() {
     for (int x : v) cout << x << " ";
     cout << endl;
     return 0;
-}`,w:"Xoay từng bước một mất O(n·k), với k lớn sẽ chậm. Tính thẳng vị trí mới chỉ mất O(n). Thư viện còn có sẵn hàm rotate."}}
+}`,w:"Xoay từng bước một mất O(n·k), với k lớn sẽ chậm. Tính thẳng vị trí mới chỉ mất O(n). Thư viện còn có sẵn hàm rotate."}},
+{id:"bai-11",t:"Mảng 2 chiều",min:40,grp:"ctdl",desc:"Bảng m hàng n cột, duyệt lưới, ô kề",fig:"f11",
+intro:"Mảng hai chiều là một cái bảng: mỗi ô có số hàng và số cột. Đề thi dùng nó cho bảng điểm, bản đồ, mê cung và lưới ô vuông.",
+more:["Mảng hai chiều là một bảng: <code>a[i][j]</code> là ô ở hàng i, cột j, cả hai đều đếm từ 0. Bảng 2 hàng 3 cột có 6 ô, từ <code>a[0][0]</code> ở góc trên trái tới <code>a[1][2]</code> ở góc dưới phải.","Trong bộ nhớ, máy xếp các hàng nối đuôi nhau thành một dãy dài: hết hàng 0 mới tới hàng 1. Vì vậy duyệt theo hàng (vòng ngoài là i, vòng trong là j) đi đúng thứ tự trong bộ nhớ và chạy nhanh hơn duyệt theo cột.","Đề thi hay cho bảng m hàng n cột rồi hỏi tổng một hàng, một cột, một đường chéo, hoặc đi trong lưới. Bốn ô kề cạnh của (i, j) là (i−1, j), (i+1, j), (i, j−1), (i, j+1). Trước khi đọc ô kề, luôn kiểm tra nó còn nằm trong bảng: <code>0 &lt;= i &lt; m</code> và <code>0 &lt;= j &lt; n</code>."],
+py:R`a = [[1, 2, 3],
+     [4, 5, 6]]
+print(a[1][2])       # 6
+for hang in a:
+    print(sum(hang))`,
+cpp:R`int a[2][3] = {{1, 2, 3},
+               {4, 5, 6}};
+cout << a[1][2];     // 6
+for (int i = 0; i < 2; i++) {
+    int s = 0;
+    for (int j = 0; j < 3; j++) s += a[i][j];
+    cout << s << endl;
+}`,
+dif:["List lồng list của Python ↔ mảng hai chiều <code>int a[2][3]</code> hoặc <code>vector&lt;vector&lt;int&gt;&gt;</code>.","Kích thước đọc từ bàn phím thì dùng <code>vector&lt;vector&lt;int&gt;&gt; a(m, vector&lt;int&gt;(n));</code>, mọi ô bằng 0.","Không có <code>sum(hang)</code> sẵn: tự viết vòng lặp cộng.","Mọi hàng của mảng tĩnh có cùng số cột; list Python thì mỗi hàng dài ngắn tùy ý."],
+ana:"Mảng hai chiều giống sơ đồ chỗ ngồi trong rạp phim: muốn tìm ghế phải biết cả <b>hàng</b> và <b>số ghế</b> trong hàng. <code>a[2][5]</code> là hàng 2, ghế 5. Một hàng ghế chính là một mảng một chiều.",
+keys:["<code>int a[m][n];</code> có m hàng, n cột.","<code>a[i][j]</code>: hàng i, cột j, đều đếm từ 0.","Duyệt cả bảng: vòng ngoài <code>i</code> theo hàng, vòng trong <code>j</code> theo cột.","Bảng lớn (cỡ 1000 × 1000) khai báo ngoài main hoặc dùng vector."],
+ex2:{t:"Đọc bảng m × n từ bàn phím vào vector hai chiều, rồi tính tổng từng cột. Lần này vòng ngoài chạy theo cột j, vòng trong theo hàng i.",code:R`#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    int m, n;
+    cin >> m >> n;
+    vector<vector<int>> a(m, vector<int>(n));
+    for (int i = 0; i < m; i++)
+        for (int j = 0; j < n; j++) cin >> a[i][j];
+    for (int j = 0; j < n; j++) {
+        int s = 0;
+        for (int i = 0; i < m; i++) s += a[i][j];
+        cout << "Cot " << j << ": " << s << endl;
+    }
+    return 0;
+}`,out:"[[3 2]]\n[[1 2]]\n[[3 4]]\n[[5 6]]\nCot 0: 9\nCot 1: 12\n"},
+err:[[R`int a[3][3];
+cout << a[3][0];`,R`int a[3][3];
+cout << a[2][0];`,"Bảng 3 × 3 có chỉ số 0 đến 2. a[3][0] nằm ngoài bảng, đọc ra rác hoặc làm chương trình sập."],
+[R`int main() {
+    int a[1000][1000];
+}`,R`int a[1000][1000];
+int main() {
+}`,"Mảng một triệu ô trong main dễ tràn vùng nhớ ngăn xếp, chương trình chết không báo lý do. Khai báo ngoài main (toàn cục, tự bằng 0) hoặc dùng vector."],
+[R`vector<vector<int>> a;
+a[0][0] = 5;`,R`vector<vector<int>> a(m, vector<int>(n));
+a[0][0] = 5;`,"Vector rỗng chưa có hàng nào. Phải tạo đủ m hàng, mỗi hàng n ô rồi mới gán."],
+[R`if (a[i - 1][j] == 1 && i > 0)`,R`if (i > 0 && a[i - 1][j] == 1)`,"Phải kiểm tra biên trước. && dừng ngay khi vế trái sai, nên đặt i > 0 lên đầu thì không bao giờ đọc a[-1]."]],
+code:R`#include <iostream>
+using namespace std;
+
+int main() {
+    int a[2][3] = {{1, 2, 3},
+                   {4, 5, 6}};
+    for (int i = 0; i < 2; i++) {
+        int tong = 0;
+        for (int j = 0; j < 3; j++) tong += a[i][j];
+        cout << "Hang " << i << ": " << tong << endl;
+    }
+    cout << "Goc duoi phai: " << a[1][2] << endl;
+    return 0;
+}`,
+steps:[{l:4,d:"Bắt đầu main()."},{l:5,d:"Tạo bảng 2 hàng, 3 cột. Mỗi hàng là một mảng 3 ô, hàng 1 nằm ngay sau hàng 0 trong bộ nhớ.",s:{"a[0]":["int[3]",{arr:[1,2,3]}],"a[1]":["int[3]",{arr:[4,5,6]}]}},{l:7,d:"Vòng ngoài chọn hàng i = 0.",s:{i:["int","0"]}},{l:8,d:"Đặt tổng của hàng này về 0.",s:{tong:["int","0"]}},{l:9,d:"Vòng trong đi qua 3 cột của hàng 0: tong = 1 + 2 + 3 = 6.",s:{"a[0]":["int[3]",{arr:[1,2,3],hi:2}],tong:["int","6"]}},{l:10,d:"In tổng hàng 0.",o:"Hang 0: 6\n"},{l:7,d:"i++ thành 1, 1 < 2 vẫn đúng. tong của lượt trước biến mất.",x:["tong"],s:{i:["int","1"],"a[0]":["int[3]",{arr:[1,2,3]}]}},{l:8,d:"Tạo lại tong = 0 cho hàng 1.",s:{tong:["int","0"]}},{l:9,d:"Cộng a[1][0], a[1][1], a[1][2]: 4 + 5 + 6 = 15.",s:{"a[1]":["int[3]",{arr:[4,5,6],hi:2}],tong:["int","15"]}},{l:10,d:"In tổng hàng 1.",o:"Hang 1: 15\n"},{l:7,d:"i thành 2, 2 < 2 sai, thoát vòng ngoài. i và tong biến mất.",x:["i","tong"]},{l:12,d:"a[1][2] là hàng 1, cột 2: số 6.",o:"Goc duoi phai: 6\n"},{l:13,d:"Kết thúc."}],
+qz:[["int a[3][4]; có bao nhiêu ô?",["7","12","3","4"],1,"3 hàng nhân 4 cột."],
+["Trong int a[3][4], ô ở góc dưới phải là?",["a[3][4]","a[2][3]","a[4][3]","a[3][2]"],1,"Hàng cuối có chỉ số 2, cột cuối có chỉ số 3."],
+["a[i][j] nghĩa là?",["Hàng j, cột i","Hàng i, cột j","Ô thứ i + j","Ô thứ i × j"],1,"Chỉ số thứ nhất là hàng, thứ hai là cột."],
+["Duyệt hết bảng m hàng n cột bằng hai vòng lồng nhau thì thân chạy bao nhiêu lần?",["m + n","m × n","m","n"],1,"Mỗi ô đúng một lần."],
+["Trong bảng vuông n × n, ô (i, j) nằm trên đường chéo chính khi nào?",["i + j == n","i == j","i == 0","j == n - 1"],1,"Đường chéo chính đi từ (0, 0) tới (n−1, n−1), ở đó hàng bằng cột. Đường chéo phụ là i + j == n − 1."],
+["Tạo bảng m × n bằng vector, mọi ô bằng 0, viết thế nào?",["vector<int> a(m, n);","vector<vector<int>> a(m, vector<int>(n));","vector<vector<int>> a(m * n);","int a[m][n] = 0;"],1,"m hàng, mỗi hàng là một vector n ô bằng 0."],
+["Với bảng vector m × n, a.size() và a[0].size() lần lượt là?",["m và n","n và m","m × n và n","m và m"],0,"a có m hàng; mỗi hàng có n ô."],
+["Ô nằm ở góc bảng có bao nhiêu ô kề cạnh trong bảng?",["4","3","2","1"],2,"Hai trong bốn hướng đi ra ngoài bảng."]],
+exs:[{t:"Nhập m, n rồi bảng m × n số nguyên. In ra tổng của mỗi hàng, mỗi hàng một dòng.",inp:"2 3\n1 2 3\n4 5 6\n",sol:R`#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    int m, n;
+    cin >> m >> n;
+    vector<vector<int>> a(m, vector<int>(n));
+    for (auto &hang : a)
+        for (int &x : hang) cin >> x;
+    for (int i = 0; i < m; i++) {
+        long long s = 0;
+        for (int j = 0; j < n; j++) s += a[i][j];
+        cout << s << endl;
+    }
+    return 0;
+}`},
+{t:"Nhập bảng vuông n × n. In ra tổng đường chéo chính (ô có i = j) và tổng đường chéo phụ (ô có i + j = n − 1).",inp:"3\n1 2 3\n4 5 6\n7 8 9\n",w:"Chỉ cần một vòng lặp i: ô chéo chính là a[i][i], ô chéo phụ là a[i][n - 1 - i].",sol:R`#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    vector<vector<int>> a(n, vector<int>(n));
+    for (auto &hang : a)
+        for (int &x : hang) cin >> x;
+    long long c1 = 0, c2 = 0;
+    for (int i = 0; i < n; i++) {
+        c1 += a[i][i];
+        c2 += a[i][n - 1 - i];
+    }
+    cout << c1 << " " << c2 << endl;
+    return 0;
+}`},
+{t:"Nhập bảng m × n, in ra bảng chuyển vị: hàng thành cột, nên kết quả có n hàng, m cột.",inp:"2 3\n1 2 3\n4 5 6\n",w:"Ô (i, j) của bảng mới chính là ô (j, i) của bảng cũ.",sol:R`#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    int m, n;
+    cin >> m >> n;
+    vector<vector<int>> a(m, vector<int>(n));
+    for (auto &hang : a)
+        for (int &x : hang) cin >> x;
+    for (int j = 0; j < n; j++) {
+        for (int i = 0; i < m; i++) cout << a[i][j] << " ";
+        cout << endl;
+    }
+    return 0;
+}`},
+{t:"Bản đồ m × n gồm ký tự <code>.</code> (đất) và <code>*</code> (mìn). In bảng mới: mỗi ô đất thay bằng số mìn ở 8 ô xung quanh, ô mìn giữ nguyên.",inp:"3 4\n*...\n..*.\n....\n",w:"Đọc mỗi hàng thành một string. Với mỗi ô, thử 8 hướng di = −1..1, dj = −1..1 (bỏ di = dj = 0), nhớ kiểm tra còn trong bảng.",sol:R`#include <iostream>
+#include <vector>
+#include <string>
+using namespace std;
+
+int main() {
+    int m, n;
+    cin >> m >> n;
+    vector<string> g(m);
+    for (auto &s : g) cin >> s;
+    for (int i = 0; i < m; i++) {
+        for (int j = 0; j < n; j++) {
+            if (g[i][j] == '*') { cout << '*'; continue; }
+            int dem = 0;
+            for (int di = -1; di <= 1; di++)
+                for (int dj = -1; dj <= 1; dj++) {
+                    int x = i + di, y = j + dj;
+                    if (x >= 0 && x < m && y >= 0 && y < n && g[x][y] == '*') dem++;
+                }
+            cout << dem;
+        }
+        cout << endl;
+    }
+    return 0;
+}`}],
+ch:{t:"Nhập n, k và bảng n × n (n ≤ 100). Tìm hình vuông con k × k có tổng các số lớn nhất, in ra tổng đó.",inp:"4 2\n1 2 0 1\n3 4 1 0\n0 1 5 6\n1 0 7 8\n",out:"26\n",hints:["Mỗi hình vuông con được xác định bởi ô góc trên trái (i, j), với 0 ≤ i, j ≤ n − k.","Với mỗi góc, dùng hai vòng lặp cộng k × k ô. Tổng số phép tính khoảng n² × k², với n = 100 vẫn chạy nhanh. Bài 17 sẽ có cách tính mỗi hình vuông chỉ trong O(1)."],sol:R`#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    int n, k;
+    cin >> n >> k;
+    vector<vector<int>> a(n, vector<int>(n));
+    for (auto &hang : a)
+        for (int &x : hang) cin >> x;
+    long long best = -1e18;
+    for (int i = 0; i + k <= n; i++)
+        for (int j = 0; j + k <= n; j++) {
+            long long s = 0;
+            for (int x = i; x < i + k; x++)
+                for (int y = j; y < j + k; y++) s += a[x][y];
+            if (s > best) best = s;
+        }
+    cout << best << endl;
+    return 0;
+}`,w:"Bốn vòng lặp lồng nhau nghe đáng sợ, nhưng hai vòng trong chỉ chạy k × k lần. Đặt best ban đầu rất nhỏ để bảng toàn số âm vẫn đúng."}},
+{id:"bai-12",t:"struct và pair",min:35,grp:"ctdl",desc:"Gom nhiều giá trị thành một kiểu mới",fig:"f12",
+intro:"struct gom những giá trị đi liền với nhau, như tên và điểm của một bạn, thành một kiểu dữ liệu mới. pair là struct dựng sẵn cho đúng hai giá trị.",
+more:["struct tạo ra <b>một kiểu mới</b>. Thay vì giữ ba mảng rời <code>ten[]</code>, <code>diem[]</code>, <code>tuoi[]</code> và cố giữ chúng cùng thứ tự, bạn có một <code>vector&lt;HocSinh&gt;</code>, mỗi phần tử mang đủ thông tin của một bạn. Sắp xếp hay xóa một bạn thì cả bộ thông tin đi cùng nhau.","Gán một struct cho struct khác là chép hết mọi trường, nên hai biến độc lập với nhau. Truyền struct vào hàm cũng là chép; với struct lớn hãy dùng tham chiếu <code>const HocSinh &amp;h</code> như bài 10.","Trong thi, struct hay dùng nhất khi cần <b>sắp xếp theo nhiều tiêu chí</b> (điểm giảm dần, bằng điểm thì tên tăng dần) hoặc lưu đoạn [l, r], điểm (x, y). Với cặp hai giá trị, C++ có sẵn <code>pair&lt;int,int&gt;</code>: truy cập bằng <code>.first</code>, <code>.second</code>, và tự so sánh theo first trước rồi đến second."],
+py:R`hs = {"ten": "An", "diem": 8.5}
+hs["diem"] += 1
+print(hs["ten"], hs["diem"])
+
+p = (3, 5)
+print(p[0])`,
+cpp:R`struct HocSinh {
+    string ten;
+    double diem;
+};
+HocSinh hs = {"An", 8.5};
+hs.diem += 1;
+cout << hs.ten << " " << hs.diem;
+
+pair<int,int> p = {3, 5};
+cout << p.first;`,
+dif:["Gần giống dict của Python, nhưng các trường cố định từ trước và mỗi trường có kiểu riêng.","Lấy trường bằng dấu chấm <code>hs.diem</code> thay vì <code>hs[\"diem\"]</code>.","Định nghĩa struct kết thúc bằng <code>};</code>, quên dấu ; là lỗi.","Tuple hai phần tử của Python ↔ <code>pair</code>, dùng <code>.first</code> và <code>.second</code> thay cho <code>[0]</code>, <code>[1]</code>."],
+ana:"struct giống tấm thẻ học sinh: mẫu thẻ in sẵn các ô Họ tên, Điểm. Mỗi bạn có một tấm thẻ riêng, điền giá trị khác nhau, nhưng mẫu thì giống nhau. Định nghĩa struct là in mẫu thẻ, khai báo biến là phát cho một bạn một tấm.",
+keys:["<code>struct Ten { kiểu truong1; kiểu truong2; };</code> nhớ dấu ; cuối.","Truy cập trường bằng dấu chấm: <code>a.diem</code>.","<code>vector&lt;HocSinh&gt; ds(n);</code> lưu danh sách nhiều bạn.","<code>pair&lt;int,int&gt; p = {3, 5};</code> dùng <code>p.first</code>, <code>p.second</code>."],
+ex2:{t:"Đọc danh sách n bạn vào <code>vector&lt;HocSinh&gt;</code> rồi tìm bạn điểm cao nhất. <code>auto &amp;h</code> để C++ tự đoán kiểu HocSinh, có &amp; để đọc thẳng vào phần tử của vector.",code:R`#include <iostream>
+#include <string>
+#include <vector>
+using namespace std;
+
+struct HocSinh {
+    string ten;
+    int diem;
+};
+
+int main() {
+    int n;
+    cin >> n;
+    vector<HocSinh> ds(n);
+    for (auto &h : ds) cin >> h.ten >> h.diem;
+    HocSinh tot = ds[0];
+    for (auto &h : ds)
+        if (h.diem > tot.diem) tot = h;
+    cout << "Cao nhat: " << tot.ten << " " << tot.diem << endl;
+    return 0;
+}`,out:"[[3]]\n[[An 7]]\n[[Binh 9]]\n[[Chi 8]]\nCao nhat: Binh 9\n"},
+err:[[R`struct Diem {
+    int x, y;
+}`,R`struct Diem {
+    int x, y;
+};`,"Thiếu dấu ; sau ngoặc nhọn đóng struct, g++ báo lỗi ở dòng ngay sau."],
+[R`HocSinh a;
+cout << ten;`,R`HocSinh a;
+cout << a.ten;`,"ten là trường của a, phải viết a.ten. Đứng một mình, ten là tên lạ."],
+[R`for (HocSinh h : ds) h.diem += 1;`,R`for (HocSinh &h : ds) h.diem += 1;`,"Thiếu & thì h là bản sao, danh sách không đổi."],
+[R`pair<int,int> p = {3, 5};
+cout << p[0];`,R`pair<int,int> p = {3, 5};
+cout << p.first;`,"pair không có chỉ số [0], [1]. Dùng .first và .second."]],
+code:R`#include <iostream>
+#include <string>
+using namespace std;
+
+struct HocSinh {
+    string ten;
+    double diem;
+};
+
+int main() {
+    HocSinh a = {"An", 8.5};
+    HocSinh b;
+    b.ten = "Binh";
+    b.diem = 9;
+    if (b.diem > a.diem) cout << b.ten << " cao hon" << endl;
+    a.diem += 1;
+    cout << a.ten << ": " << a.diem << endl;
+    return 0;
+}`,
+steps:[{l:5,d:"struct định nghĩa một kiểu mới tên HocSinh gồm hai trường ten và diem. Chưa có biến nào được tạo."},{l:10,d:"Bắt đầu main()."},{l:11,d:"Tạo biến a kiểu HocSinh, gán các trường theo đúng thứ tự khai báo.",s:{"a.ten":["string","An"],"a.diem":["double","8.5"]}},{l:12,d:"Tạo b. Trường string tự là chuỗi rỗng, còn diem chưa gán nên là rác.",s:{"b.ten":["string","\"\""],"b.diem":["double","?"]}},{l:13,d:"Dấu chấm lấy ra một trường để gán.",s:{"b.ten":["string","Binh"]}},{l:14,d:"Gán điểm cho b.",s:{"b.diem":["double","9"]}},{l:15,d:"So 9 > 8.5: đúng, in tên của b.",o:"Binh cao hon\n"},{l:16,d:"Sửa một trường không ảnh hưởng trường khác.",s:{"a.diem":["double","9.5"]}},{l:17,d:"In tên và điểm mới của a.",o:"An: 9.5\n"},{l:18,d:"Kết thúc."}],
+qz:[["Truy cập trường diem của biến h kiểu HocSinh thế nào?",["h[diem]","h.diem","h[\"diem\"]","diem(h)"],1,"Dùng dấu chấm."],
+["Định nghĩa struct kết thúc bằng gì?",["}","};","end","Không cần gì"],1,"Sau ngoặc nhọn đóng phải có dấu chấm phẩy."],
+["HocSinh b = a; rồi b.diem = 10; thì a.diem thế nào?",["Thành 10","Giữ nguyên","Thành rác","Báo lỗi"],1,"Gán struct là chép, b là bản sao độc lập."],
+["pair<int,int> p = {4, 7}; p.second bằng?",["4","7","11","Báo lỗi"],1,"first là 4, second là 7."],
+["Vì sao vector<HocSinh> tốt hơn ba mảng ten[], diem[], tuoi[] riêng?",["Chạy nhanh gấp ba","Thông tin của một bạn luôn đi cùng nhau, khó bị lệch thứ tự","Tốn ít bộ nhớ hơn nhiều","Vì mảng không chứa được string"],1,"Với ba mảng rời, sắp xếp hay xóa phải sửa cả ba cùng lúc, rất dễ sai."],
+["Hai pair {2, 9} và {3, 1}, cái nào nhỏ hơn?",["{2, 9}","{3, 1}","Bằng nhau","Không so sánh được"],0,"pair so first trước: 2 < 3, không cần xét second."],
+["struct Diem { int x, y; }; Diem d = {1, 2}; thì d.y bằng?",["1","2","0","Rác"],1,"Gán theo thứ tự khai báo: x = 1, y = 2."],
+["Hàm chỉ đọc một struct lớn nên nhận tham số thế nào?",["HocSinh h","HocSinh &h","const HocSinh &h","Không truyền được struct"],2,"Không chép cả struct, và const bảo đảm hàm không sửa."]],
+exs:[{t:"Định nghĩa struct Diem gồm x, y (số nguyên). Nhập hai điểm, in ra bình phương khoảng cách giữa chúng.",inp:"1 2 4 6\n",w:"Bình phương khoảng cách là (x1 − x2)² + (y1 − y2)². Không cần lấy căn nên không dính số thực.",sol:R`#include <iostream>
+using namespace std;
+
+struct Diem {
+    long long x, y;
+};
+
+int main() {
+    Diem a, b;
+    cin >> a.x >> a.y >> b.x >> b.y;
+    long long dx = a.x - b.x, dy = a.y - b.y;
+    cout << dx * dx + dy * dy << endl;
+    return 0;
+}`},
+{t:"Nhập n bạn, mỗi bạn có tên (một từ) và điểm. In ra tên các bạn có điểm từ 8 trở lên.",inp:"4\nAn 7\nBinh 9\nChi 8\nDung 5\n",sol:R`#include <iostream>
+#include <string>
+#include <vector>
+using namespace std;
+
+struct HocSinh {
+    string ten;
+    double diem;
+};
+
+int main() {
+    int n;
+    cin >> n;
+    vector<HocSinh> ds(n);
+    for (auto &h : ds) cin >> h.ten >> h.diem;
+    for (const auto &h : ds)
+        if (h.diem >= 8) cout << h.ten << endl;
+    return 0;
+}`},
+{t:"Nhập n hình chữ nhật (dài, rộng). In ra diện tích lớn nhất và đó là hình thứ mấy (đếm từ 1).",inp:"3\n2 5\n4 4\n3 3\n",w:"Lưu vị trí của hình tốt nhất song song với diện tích của nó.",sol:R`#include <iostream>
+#include <vector>
+using namespace std;
+
+struct HCN {
+    long long dai, rong;
+};
+
+int main() {
+    int n;
+    cin >> n;
+    vector<HCN> v(n);
+    for (auto &h : v) cin >> h.dai >> h.rong;
+    int vt = 0;
+    for (int i = 1; i < n; i++)
+        if (v[i].dai * v[i].rong > v[vt].dai * v[vt].rong) vt = i;
+    cout << v[vt].dai * v[vt].rong << " " << vt + 1 << endl;
+    return 0;
+}`},
+{t:"Nhập n đoạn [l, r], lưu bằng <code>vector&lt;pair&lt;int,int&gt;&gt;</code>. Nhập x, đếm số đoạn chứa x (l ≤ x ≤ r).",inp:"4\n1 5\n3 8\n6 9\n0 2\n4\n",sol:R`#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    int n, x;
+    cin >> n;
+    vector<pair<int,int>> d(n);
+    for (auto &p : d) cin >> p.first >> p.second;
+    cin >> x;
+    int dem = 0;
+    for (auto &p : d)
+        if (p.first <= x && x <= p.second) dem++;
+    cout << dem << endl;
+    return 0;
+}`}],
+ch:{t:"Nhập n phân số a/b (a, b dương, không quá 10⁹). In ra phân số lớn nhất ở dạng tối giản <code>a/b</code>.",inp:"3\n1 2\n3 4\n6 8\n",out:"3/4\n",hints:["So sánh a/b với c/d mà không dùng số thực: a/b > c/d khi a·d > c·b (vì b, d dương). Dùng long long vì tích có thể tới 10¹⁸.","Tối giản bằng cách chia cả tử và mẫu cho ước chung lớn nhất, dùng hàm ucln ở bài 8 hoặc __gcd có sẵn."],sol:R`#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+struct PhanSo {
+    long long tu, mau;
+};
+
+int main() {
+    int n;
+    cin >> n;
+    vector<PhanSo> v(n);
+    for (auto &p : v) cin >> p.tu >> p.mau;
+    PhanSo best = v[0];
+    for (auto &p : v)
+        if (p.tu * best.mau > best.tu * p.mau) best = p;
+    long long g = __gcd(best.tu, best.mau);
+    cout << best.tu / g << "/" << best.mau / g << endl;
+    return 0;
+}`,w:"So sánh phân số bằng nhân chéo tránh hẳn sai số của số thực. Đây là mẹo được nhắc nhiều trong các đề thi."}},
+{id:"bai-13",t:"Sắp xếp và tìm kiếm",min:45,grp:"ctdl",desc:"sort, hàm so sánh, lower_bound, upper_bound",fig:"f13",
+intro:"Sắp xếp là bước đầu của rất nhiều lời giải. Dãy đã có thứ tự thì tìm một số chỉ mất vài chục bước, dù dãy dài cả triệu phần tử.",
+more:["Sắp xếp xong, dãy có thứ tự nên nhiều câu hỏi trở nên dễ: số nhỏ nhất ở đầu, lớn nhất ở cuối, các số bằng nhau đứng liền nhau. <code>sort</code> của C++ chạy O(n log n): sắp 10<sup>6</sup> số chỉ mất cỡ 0,1 giây.","Muốn sắp theo ý mình, viết <b>hàm so sánh</b> nhận hai phần tử x, y và trả về <code>true</code> khi x phải đứng trước y. Ví dụ điểm giảm dần, bằng điểm thì tuổi tăng dần. Quy tắc quan trọng: chỉ dùng <code>&lt;</code> hoặc <code>&gt;</code>, không dùng <code>&lt;=</code>, vì với hai phần tử bằng nhau hàm phải trả về false.","Trên dãy đã sắp xếp, <b>chặt nhị phân</b> tìm một giá trị trong O(log n) bước thay vì duyệt cả dãy. Thư viện có sẵn: <code>lower_bound(x)</code> cho vị trí đầu tiên có giá trị ≥ x, <code>upper_bound(x)</code> cho vị trí đầu tiên &gt; x. Số phần tử bằng x là hiệu hai vị trí đó. Bài 18 sẽ dạy tự viết chặt nhị phân cho những bài khó hơn."],
+py:R`a = [5, 1, 4, 1, 3]
+a.sort()
+a.sort(reverse=True)
+
+hs = [("An", 8), ("Binh", 9)]
+hs.sort(key=lambda h: -h[1])
+
+import bisect
+i = bisect.bisect_left(sorted(a), 3)`,
+cpp:R`vector<int> a = {5, 1, 4, 1, 3};
+sort(a.begin(), a.end());
+sort(a.begin(), a.end(), greater<int>());
+
+// hs la vector<pair<string,int>>
+sort(hs.begin(), hs.end(), [](auto &x, auto &y) {
+    return x.second > y.second;
+});
+
+sort(a.begin(), a.end());
+int i = lower_bound(a.begin(), a.end(), 3) - a.begin();`,
+dif:["<code>a.sort()</code> ↔ <code>sort(a.begin(), a.end())</code>, cần <code>#include &lt;algorithm&gt;</code>.","<code>reverse=True</code> ↔ thêm <code>greater&lt;int&gt;()</code>.","<code>key=lambda</code> ↔ hàm so sánh trả về true khi x phải đứng trước y. Có thể viết ngay tại chỗ bằng <code>[](auto &amp;x, auto &amp;y) { ... }</code>.","<code>bisect_left</code>, <code>bisect_right</code> ↔ <code>lower_bound</code>, <code>upper_bound</code>."],
+ana:"Sắp xếp giống xếp sách trên giá theo tên: mất công một lần, nhưng sau đó tìm cuốn nào cũng nhanh, vì bạn mở ở giữa giá, xem chữ cái, rồi bỏ hẳn một nửa. Đó chính là chặt nhị phân. Tìm trên giá lộn xộn thì phải xem từng cuốn một.",
+keys:["<code>sort(a.begin(), a.end());</code> tăng dần, O(n log n).","<code>sort(a.begin(), a.end(), greater&lt;int&gt;());</code> giảm dần.","Hàm so sánh trả về true khi x đứng trước y; không dùng <code>&lt;=</code>.","<code>lower_bound</code>: đầu tiên ≥ x; <code>upper_bound</code>: đầu tiên &gt; x. Dãy phải được sắp xếp trước."],
+ex2:{t:"Xếp hạng theo nhiều tiêu chí: điểm giảm dần, bằng điểm thì tuổi tăng dần. An (8 điểm, 14 tuổi), Bình (9, 15), Chi (8, 13) được xếp thành Bình, Chi, An.",code:R`#include <iostream>
+#include <vector>
+#include <string>
+#include <algorithm>
+using namespace std;
+
+struct HS {
+    string ten;
+    int diem, tuoi;
+};
+
+bool truoc(const HS &x, const HS &y) {
+    if (x.diem != y.diem) return x.diem > y.diem;   // diem cao dung truoc
+    return x.tuoi < y.tuoi;                         // bang diem: tre hon truoc
+}
+
+int main() {
+    vector<HS> v = {{"An", 8, 14}, {"Binh", 9, 15}, {"Chi", 8, 13}};
+    sort(v.begin(), v.end(), truoc);
+    for (auto &h : v) cout << h.ten << " ";
+    cout << endl;
+    return 0;
+}`,out:"Binh Chi An \n"},
+err:[[R`vector<int> a = {5, 2, 8};
+int i = lower_bound(a.begin(), a.end(), 2) - a.begin();`,R`vector<int> a = {5, 2, 8};
+sort(a.begin(), a.end());
+int i = lower_bound(a.begin(), a.end(), 2) - a.begin();`,"lower_bound chỉ đúng trên dãy đã sắp tăng. Quên sort thì kết quả sai mà không báo lỗi."],
+[R`bool cmp(int x, int y) { return x <= y; }`,R`bool cmp(int x, int y) { return x < y; }`,"Hàm so sánh dùng <= có thể làm sort chạy sai hoặc chương trình sập khi có phần tử bằng nhau."],
+[R`sort(a, a + n);   // a la vector`,R`sort(a.begin(), a.end());`,"a + n chỉ dùng cho mảng tĩnh int a[]. Với vector phải dùng a.begin(), a.end()."],
+[R`auto it = lower_bound(a.begin(), a.end(), x);
+cout << *it;`,R`auto it = lower_bound(a.begin(), a.end(), x);
+if (it != a.end()) cout << *it;`,"Nếu mọi phần tử đều nhỏ hơn x thì it bằng a.end(), không trỏ vào phần tử nào. Kiểm tra trước khi lấy *it."]],
+code:R`#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    vector<int> a = {5, 1, 4, 1, 3};
+    sort(a.begin(), a.end());
+    for (int x : a) cout << x << " ";
+    cout << endl;
+    auto it = lower_bound(a.begin(), a.end(), 3);
+    cout << "Vi tri dau tien >= 3: " << it - a.begin() << endl;
+    int dem = upper_bound(a.begin(), a.end(), 1) - lower_bound(a.begin(), a.end(), 1);
+    cout << "So lan xuat hien cua 1: " << dem << endl;
+    sort(a.begin(), a.end(), greater<int>());
+    cout << "Lon nhat: " << a[0] << endl;
+    return 0;
+}`,
+steps:[{l:6,d:"Bắt đầu main()."},{l:7,d:"Dãy ban đầu chưa có thứ tự.",s:{a:["vector<int>",{arr:[5,1,4,1,3]}]}},{l:8,d:"sort xếp tăng dần. a.begin() là vị trí đầu, a.end() là vị trí ngay sau phần tử cuối.",s:{a:["vector<int>",{arr:[1,1,3,4,5]}]}},{l:9,d:"In dãy đã sắp xếp. Hai số 1 giờ đứng liền nhau.",o:"1 1 3 4 5 "},{l:10,d:"Xuống dòng.",o:"\n"},{l:11,d:"lower_bound tìm phần tử đầu tiên ≥ 3 bằng chặt nhị phân và trả về một vị trí (iterator).",s:{a:["vector<int>",{arr:[1,1,3,4,5],hi:2}],it:["iterator","→ a[2]"]}},{l:12,d:"it − a.begin() đổi vị trí thành chỉ số.",o:"Vi tri dau tien >= 3: 2\n"},{l:13,d:"upper_bound(1) trỏ tới chỉ số 2 (số đầu tiên > 1), lower_bound(1) trỏ tới chỉ số 0. Hiệu là số lần 1 xuất hiện.",s:{dem:["int","2"]}},{l:14,d:"In kết quả.",o:"So lan xuat hien cua 1: 2\n"},{l:15,d:"Thêm greater<int>() để sắp giảm dần.",s:{a:["vector<int>",{arr:[5,4,3,1,1],hi:0}]}},{l:16,d:"Phần tử đầu giờ là lớn nhất.",o:"Lon nhat: 5\n"},{l:17,d:"Kết thúc."}],
+qz:[["sort(a.begin(), a.end()) với a = {3, 1, 2} cho kết quả?",["{3, 2, 1}","{1, 2, 3}","{1, 3, 2}","{3, 1, 2}"],1,"Mặc định sắp tăng dần."],
+["a = {1, 3, 3, 5, 8}. lower_bound của 3 ở chỉ số mấy?",["0","1","2","3"],1,"Phần tử đầu tiên ≥ 3 là a[1]."],
+["Cũng dãy đó, upper_bound của 3 ở chỉ số mấy?",["1","2","3","4"],2,"Phần tử đầu tiên > 3 là số 5 ở a[3]."],
+["Đếm số phần tử bằng x trong dãy đã sắp xếp thế nào?",["lower_bound − a.begin()","upper_bound − lower_bound","upper_bound + lower_bound","a.end() − upper_bound"],1,"Các số bằng x nằm liền nhau, từ lower_bound tới ngay trước upper_bound."],
+["Hàm so sánh return x > y; dùng với sort sẽ sắp thế nào?",["Tăng dần","Giảm dần","Giữ nguyên","Báo lỗi"],1,"x đứng trước y khi x lớn hơn, nên giảm dần."],
+["Chặt nhị phân trên dãy 10⁶ phần tử cần khoảng bao nhiêu bước?",["10⁶","1000","20","2"],2,"Mỗi bước bỏ một nửa, và 2²⁰ ≈ 10⁶."],
+["Đếm số phần tử nhỏ hơn x trong dãy đã sắp xếp a thế nào?",["lower_bound(a.begin(), a.end(), x) − a.begin()","upper_bound(a.begin(), a.end(), x) − a.begin()","a.size() − lower_bound(...)","Bắt buộc duyệt cả dãy"],0,"Mọi phần tử đứng trước vị trí đầu tiên ≥ x đều nhỏ hơn x."],
+["Sau sort, a.erase(unique(a.begin(), a.end()), a.end()); làm gì?",["Xóa phần tử đầu","Xóa phần tử trùng, mỗi giá trị còn một","Đảo ngược dãy","Xóa hết dãy"],1,"unique dồn các giá trị khác nhau lên đầu, erase xóa phần thừa phía sau."]],
+exs:[{t:"Nhập n số, in ra theo thứ tự giảm dần.",inp:"5\n3 9 1 7 5\n",sol:R`#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    vector<int> a(n);
+    for (int &x : a) cin >> x;
+    sort(a.begin(), a.end(), greater<int>());
+    for (int x : a) cout << x << " ";
+    cout << endl;
+    return 0;
+}`},
+{t:"Nhập n số, in ra số lượng giá trị khác nhau.",inp:"6\n5 3 5 1 3 5\n",w:"Sắp xếp rồi dùng unique và erase, hoặc đếm các vị trí i có a[i] khác a[i − 1].",sol:R`#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    vector<int> a(n);
+    for (int &x : a) cin >> x;
+    sort(a.begin(), a.end());
+    a.erase(unique(a.begin(), a.end()), a.end());
+    cout << a.size() << endl;
+    return 0;
+}`},
+{t:"Nhập n số và q câu hỏi. Mỗi câu hỏi là một số x, in ra có bao nhiêu số trong dãy không vượt quá x.",inp:"5 3\n4 1 7 3 9\n3\n8\n0\n",w:"Sắp xếp một lần. Số phần tử ≤ x là upper_bound(x) − a.begin(). Mỗi câu hỏi chỉ O(log n).",sol:R`#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    int n, q;
+    cin >> n >> q;
+    vector<int> a(n);
+    for (int &x : a) cin >> x;
+    sort(a.begin(), a.end());
+    while (q--) {
+        int x;
+        cin >> x;
+        cout << upper_bound(a.begin(), a.end(), x) - a.begin() << endl;
+    }
+    return 0;
+}`},
+{t:"Nhập n bạn (tên một từ, điểm). In danh sách xếp điểm giảm dần, bằng điểm thì tên theo thứ tự từ điển.",inp:"4\nDung 8\nAn 9\nChi 8\nBinh 7\n",w:"Lưu bằng vector<pair<string,int>> và viết hàm so sánh hai tiêu chí như ví dụ.",sol:R`#include <iostream>
+#include <vector>
+#include <string>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    vector<pair<string,int>> v(n);
+    for (auto &p : v) cin >> p.first >> p.second;
+    sort(v.begin(), v.end(), [](const pair<string,int> &x, const pair<string,int> &y) {
+        if (x.second != y.second) return x.second > y.second;
+        return x.first < y.first;
+    });
+    for (auto &p : v) cout << p.first << " " << p.second << endl;
+    return 0;
+}`}],
+ch:{t:"Có n người muốn thuê nhà với diện tích mong muốn a<sub>i</sub>, và m căn nhà diện tích b<sub>j</sub>. Một người nhận căn nhà nếu chênh lệch không quá k. Mỗi người tối đa một căn, mỗi căn tối đa một người. Nhiều nhất bao nhiêu người có nhà? Dòng đầu n m k, rồi hai dãy.",inp:"4 3 5\n60 45 80 60\n30 60 75\n",out:"2\n",hints:["Sắp xếp cả hai dãy tăng dần, rồi xét người nhỏ nhất và căn nhỏ nhất còn lại.","Nếu vừa nhau thì ghép và bỏ cả hai. Nếu người cần nhỏ hơn b − k thì không căn nào còn lại vừa với họ, bỏ người đó. Ngược lại căn nhà quá nhỏ với mọi người còn lại, bỏ căn đó."],sol:R`#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    int n, m;
+    long long k;
+    cin >> n >> m >> k;
+    vector<long long> a(n), b(m);
+    for (auto &x : a) cin >> x;
+    for (auto &x : b) cin >> x;
+    sort(a.begin(), a.end());
+    sort(b.begin(), b.end());
+    int i = 0, j = 0, dem = 0;
+    while (i < n && j < m) {
+        if (a[i] - k <= b[j] && b[j] <= a[i] + k) { dem++; i++; j++; }
+        else if (a[i] + k < b[j]) i++;
+        else j++;
+    }
+    cout << dem << endl;
+    return 0;
+}`,w:"Sau khi sắp xếp, mỗi bước bỏ đi ít nhất một người hoặc một căn, nên vòng lặp chỉ O(n + m). Đây là bài Apartments trên CSES; kỹ thuật hai biến cùng tiến này là bài 19."}},
+{id:"bai-14",t:"Đệ quy",min:45,grp:"ctdl",desc:"Hàm tự gọi lại, trường hợp cơ sở, vét cạn",fig:"f14",
+intro:"Đệ quy là khi một hàm tự gọi lại chính nó để giải một bài toán nhỏ hơn. Nó là chìa khóa cho các bài vét cạn, thử mọi cách chọn.",
+more:["Hàm đệ quy giải bài toán bằng cách đưa nó về <b>chính bài toán đó nhưng nhỏ hơn</b>. Mọi hàm đệ quy cần hai phần: <b>trường hợp cơ sở</b> trả lời ngay không cần gọi thêm (như n ≤ 1), và <b>bước đệ quy</b> đưa bài toán về bản nhỏ hơn (n − 1). Thiếu trường hợp cơ sở, hàm gọi mãi không dừng.","Mỗi lần gọi hàm, máy tạo một <b>tầng</b> mới có biến n riêng. Tầng trên đứng chờ tầng dưới trả kết quả rồi mới tính tiếp. Vì vậy biến n của các tầng không đè lên nhau dù cùng tên, như hình bên.","Đệ quy rất hợp với <b>vét cạn</b>: thử mọi cách chọn, ví dụ mọi tập con của n ≤ 20 phần tử (2²⁰ ≈ 10⁶ tập). Nhưng đệ quy ngây thơ có thể tính lại một việc rất nhiều lần: Fibonacci gọi fib(n − 1) và fib(n − 2) thì số lần gọi gần gấp đôi sau mỗi tầng. Lưu lại kết quả đã tính sẽ dẫn tới quy hoạch động ở bài 22."],
+py:R`def giai_thua(n):
+    if n <= 1:
+        return 1
+    return n * giai_thua(n - 1)
+
+print(giai_thua(4))   # 24`,
+cpp:R`int giaiThua(int n) {
+    if (n <= 1) return 1;
+    return n * giaiThua(n - 1);
+}
+
+cout << giaiThua(4);  // 24`,
+dif:["Viết đệ quy trong C++ giống hệt Python, chỉ thêm kiểu cho tham số và kết quả.","Python mặc định dừng ở khoảng 1000 tầng (RecursionError). C++ chịu được sâu hơn nhiều, cỡ 10⁵ tầng với hàm nhỏ, nhưng sâu quá vẫn tràn ngăn xếp và chương trình chết.","C++ chạy nhanh hơn nên vét cạn với n ≤ 20 thường vẫn kịp giờ.","Kết quả lớn như giai thừa phải dùng long long; Python tự có số nguyên lớn."],
+ana:"Đệ quy giống búp bê Nga: mở một con ra lại thấy một con nhỏ hơn bên trong, cứ thế tới con nhỏ nhất không mở được nữa (trường hợp cơ sở). Rồi bạn lắp ngược lại từ con nhỏ nhất ra ngoài, giống các tầng trả kết quả ngược lên.",
+keys:["Luôn có trường hợp cơ sở trả lời ngay, đặt ở đầu hàm.","Mỗi lần gọi phải làm bài toán nhỏ đi, tiến dần về trường hợp cơ sở.","Mỗi tầng có biến riêng; tầng trên chờ tầng dưới trả về.","Đệ quy quá sâu (cỡ 10⁶ tầng) dễ tràn ngăn xếp: khi đó viết bằng vòng lặp."],
+ex2:{t:"Vét cạn bằng đệ quy (quay lui): liệt kê mọi dãy nhị phân độ dài 3. Ở mỗi vị trí, thử lần lượt '0' và '1', gọi tiếp cho vị trí sau, rồi bỏ lựa chọn vừa thử để thử cách khác.",code:R`#include <iostream>
+#include <string>
+using namespace std;
+
+int n = 3;
+string s;
+
+void thu(int i) {
+    if (i == n) {               // da chon du n ky tu
+        cout << s << endl;
+        return;
+    }
+    for (char c : {'0', '1'}) {
+        s.push_back(c);         // chon c cho vi tri i
+        thu(i + 1);
+        s.pop_back();           // bo chon, thu cach khac
+    }
+}
+
+int main() {
+    thu(0);
+    return 0;
+}`,out:"000\n001\n010\n011\n100\n101\n110\n111\n"},
+err:[[R`int f(int n) {
+    return n * f(n - 1);
+}`,R`int f(int n) {
+    if (n <= 1) return 1;
+    return n * f(n - 1);
+}`,"Không có trường hợp cơ sở nên hàm gọi mãi tới khi tràn ngăn xếp, chương trình chết (Segmentation fault)."],
+[R`int f(int n) {
+    if (n == 0) return 0;
+    return f(n - 2) + 1;
+}   // goi f(5)`,R`int f(int n) {
+    if (n <= 0) return 0;
+    return f(n - 2) + 1;
+}`,"Với n lẻ, n − 2 nhảy qua 0 xuống −1, −3… không bao giờ bằng 0. Viết điều kiện dừng bao trùm, dùng <= thay vì ==."],
+[R`int giaiThua(int n)   // goi voi n = 20`,R`long long giaiThua(int n)`,"20! khoảng 2,4·10¹⁸, vượt xa int. long long chứa vừa tới 20!."],
+[R`long long fib(int n) {
+    if (n < 2) return n;
+    return fib(n - 1) + fib(n - 2);
+}   // n = 50`,R`long long f[51];
+f[0] = 0; f[1] = 1;
+for (int i = 2; i <= 50; i++) f[i] = f[i - 1] + f[i - 2];`,"Đệ quy này tính lại cùng một việc rất nhiều lần, fib(50) cần hàng chục tỷ lần gọi. Tính từ dưới lên bằng mảng chỉ mất 50 bước."]],
+code:R`#include <iostream>
+using namespace std;
+
+int giaiThua(int n) {
+    if (n <= 1) return 1;
+    return n * giaiThua(n - 1);
+}
+
+int main() {
+    cout << giaiThua(4) << endl;
+    return 0;
+}`,
+steps:[{l:9,d:"Bắt đầu main()."},{l:10,d:"Gọi giaiThua(4). main đứng chờ kết quả."},{l:4,d:"Một tầng giaiThua mới được tạo với n = 4.",s:{"n (tầng 1)":["int","4"]}},{l:6,d:"4 > 1 nên chưa dừng. Cần 4 × giaiThua(3): gọi tiếp, tầng 1 đứng chờ."},{l:4,d:"Tầng 2 có n riêng bằng 3. n của tầng 1 vẫn còn nguyên, chỉ đang chờ.",s:{"n (tầng 2)":["int","3"]}},{l:6,d:"Cần 3 × giaiThua(2): gọi xuống tầng 3."},{l:4,d:"Tầng 3: n = 2.",s:{"n (tầng 3)":["int","2"]}},{l:6,d:"Cần 2 × giaiThua(1): gọi xuống tầng 4."},{l:4,d:"Tầng 4: n = 1.",s:{"n (tầng 4)":["int","1"]}},{l:5,d:"n <= 1: trường hợp cơ sở, trả về 1 mà không gọi thêm. Tầng 4 kết thúc.",x:["n (tầng 4)"]},{l:6,d:"Tầng 3 nhận 1, tính 2 × 1 = 2 rồi trả về.",x:["n (tầng 3)"]},{l:6,d:"Tầng 2 nhận 2, tính 3 × 2 = 6 rồi trả về.",x:["n (tầng 2)"]},{l:6,d:"Tầng 1 nhận 6, tính 4 × 6 = 24 rồi trả về cho main.",x:["n (tầng 1)"]},{l:10,d:"main nhận 24 và in ra.",o:"24\n"},{l:11,d:"Kết thúc."}],
+qz:[["Phần nào bắt buộc phải có trong hàm đệ quy?",["Vòng lặp for","Trường hợp cơ sở trả lời ngay","Biến toàn cục","Lệnh cout"],1,"Không có trường hợp cơ sở thì hàm không bao giờ dừng."],
+["giaiThua(5) với hàm trong bài bằng?",["24","120","5","720"],1,"5 × 4 × 3 × 2 × 1 = 120."],
+["Gọi giaiThua(4) tạo ra tất cả bao nhiêu tầng hàm?",["1","3","4","5"],2,"Các tầng có n = 4, 3, 2, 1."],
+["int f(int n) { if (n == 0) return 0; return n + f(n - 1); } thì f(4) bằng?",["4","10","24","0"],1,"4 + 3 + 2 + 1 + 0 = 10."],
+["Vì sao các tầng đệ quy có biến n không đè lên nhau?",["Vì C++ tự đổi tên biến","Mỗi lần gọi hàm có một bản biến riêng","Vì n là biến toàn cục","Thật ra chúng có đè lên nhau"],1,"Mỗi tầng được cấp vùng nhớ riêng trên ngăn xếp."],
+["Liệt kê mọi tập con của n phần tử bằng đệ quy có bao nhiêu tập?",["n","n²","2ⁿ","n!"],2,"Mỗi phần tử có 2 cách: chọn hoặc không, nhân lên n lần."],
+["Fibonacci đệ quy ngây thơ chậm vì sao?",["Vì phép cộng chậm","Vì tính lại cùng một fib(k) rất nhiều lần","Vì C++ không hỗ trợ đệ quy","Vì dùng long long"],1,"fib(n − 2) được tính cả trong fib(n − 1) lẫn trong fib(n). Lưu kết quả lại sẽ hết chậm."],
+["void in(int n) { if (n == 0) return; in(n - 1); cout << n; } Gọi in(3) in ra?",["321","123","3","0123"],1,"Gọi xuống tới đáy trước, rồi mới in khi quay lên, nên 1 được in đầu tiên."]],
+exs:[{t:"Viết hàm đệ quy <code>tongChuSo(n)</code>: bằng n % 10 cộng tổng chữ số của n / 10, và bằng 0 khi n = 0. Nhập n và in kết quả.",inp:"2026\n",sol:R`#include <iostream>
+using namespace std;
+
+int tongChuSo(long long n) {
+    if (n == 0) return 0;
+    return n % 10 + tongChuSo(n / 10);
+}
+
+int main() {
+    long long n;
+    cin >> n;
+    cout << tongChuSo(n) << endl;
+    return 0;
+}`},
+{t:"Viết hàm đệ quy <code>luyThua(a, b)</code> tính a<sup>b</sup> với a<sup>0</sup> = 1 và a<sup>b</sup> = a × a<sup>b−1</sup>. Nhập a, b (b ≤ 30) và in kết quả.",inp:"2 10\n",w:"Kết quả có thể lớn, dùng long long.",sol:R`#include <iostream>
+using namespace std;
+
+long long luyThua(long long a, int b) {
+    if (b == 0) return 1;
+    return a * luyThua(a, b - 1);
+}
+
+int main() {
+    long long a;
+    int b;
+    cin >> a >> b;
+    cout << luyThua(a, b) << endl;
+    return 0;
+}`},
+{t:"Nhập n (n ≤ 8), in ra mọi hoán vị của 1, 2, …, n theo thứ tự từ điển, mỗi hoán vị một dòng.",inp:"3\n",w:"Giống ví dụ dãy nhị phân, nhưng ở mỗi vị trí thử mọi số chưa dùng. Mảng daDung[] đánh dấu số nào đã có trong hoán vị.",sol:R`#include <iostream>
+#include <vector>
+using namespace std;
+
+int n;
+vector<int> hv;
+bool daDung[10];
+
+void thu() {
+    if ((int)hv.size() == n) {
+        for (int x : hv) cout << x << " ";
+        cout << endl;
+        return;
+    }
+    for (int x = 1; x <= n; x++) {
+        if (daDung[x]) continue;
+        daDung[x] = true; hv.push_back(x);
+        thu();
+        daDung[x] = false; hv.pop_back();
+    }
+}
+
+int main() {
+    cin >> n;
+    thu();
+    return 0;
+}`},
+{t:"Đếm số cách lên n bậc thang, mỗi bước đi 1 hoặc 2 bậc (n ≤ 80). Dùng đệ quy có lưu kết quả: tính xong cach(i) thì cất vào mảng, lần sau dùng lại.",inp:"10\n",w:"cach(0) = cach(1) = 1, cach(i) = cach(i − 1) + cach(i − 2). Mảng nho[i] = −1 nghĩa là chưa tính.",sol:R`#include <iostream>
+using namespace std;
+
+long long nho[81];
+
+long long cach(int i) {
+    if (i <= 1) return 1;
+    if (nho[i] != -1) return nho[i];
+    return nho[i] = cach(i - 1) + cach(i - 2);
+}
+
+int main() {
+    int n;
+    cin >> n;
+    for (int i = 0; i <= 80; i++) nho[i] = -1;
+    cout << cach(n) << endl;
+    return 0;
+}`}],
+ch:{t:"Nhập n (n ≤ 20), số S và dãy n số nguyên. Đếm số tập con (chọn một số phần tử bất kỳ) có tổng đúng bằng S.",inp:"5 10\n2 3 5 7 8\n",out:"3\n",hints:["Viết hàm dem(i, tong): đã xét xong i phần tử đầu và tổng các số đã chọn là tong.","Khi i == n thì trả về 1 nếu tong == S, ngược lại 0. Nếu chưa hết thì cộng hai nhánh: bỏ a[i], hoặc chọn a[i]."],sol:R`#include <iostream>
+#include <vector>
+using namespace std;
+
+int n;
+long long S;
+vector<long long> a;
+
+long long dem(int i, long long tong) {
+    if (i == n) return tong == S ? 1 : 0;
+    return dem(i + 1, tong) + dem(i + 1, tong + a[i]);
+}
+
+int main() {
+    cin >> n >> S;
+    a.resize(n);
+    for (auto &x : a) cin >> x;
+    cout << dem(0, 0) << endl;
+    return 0;
+}`,w:"Ba tập con là {2, 3, 5}, {2, 8} và {3, 7}. Hàm có 2ⁿ nhánh, n = 20 khoảng một triệu nhánh, chạy dưới 0,1 giây. Đây là cách lấy điểm subtask nhỏ khi chưa nghĩ ra lời giải tối ưu."}},
+{id:"bai-15",t:"map và set",min:45,grp:"ctdl",desc:"Đếm theo khóa, tập hợp tự sắp xếp, multiset",fig:"f15",
+intro:"map lưu cặp khóa → giá trị như dict của Python, set lưu tập hợp không trùng. Cả hai luôn tự sắp xếp và tìm kiếm trong O(log n).",
+more:["<code>map&lt;K, V&gt;</code> lưu các cặp khóa → giá trị, mỗi khóa xuất hiện một lần. Nó hợp khi cần <b>đếm</b> hoặc tra cứu theo khóa lớn, hoặc khóa không phải số: đếm số lần mỗi từ xuất hiện, hay số lần mỗi giá trị tới 10<sup>18</sup> xuất hiện (không làm được mảng đếm cỡ 10<sup>18</sup>).","<code>set&lt;T&gt;</code> là tập hợp luôn tự sắp tăng và không chứa phần tử trùng. Thêm, xóa, tìm đều O(log n). Lấy nhỏ nhất bằng <code>*s.begin()</code>, lớn nhất bằng <code>*s.rbegin()</code>. Không truy cập bằng chỉ số <code>s[0]</code>; muốn đi qua từng phần tử thì dùng vòng for.","Hai công cụ hay dùng trong thi: <code>multiset</code> giữ cả phần tử trùng (xóa đúng một phần tử bằng <code>ms.erase(ms.find(x))</code>, vì <code>ms.erase(x)</code> xóa <b>tất cả</b> các x), và <code>s.lower_bound(x)</code> tìm phần tử nhỏ nhất ≥ x ngay trên tập đang thay đổi. Đây là cách làm các bài vừa thêm, vừa xóa, vừa hỏi."],
+py:R`dem = {}
+for t in ["meo", "cho", "meo"]:
+    dem[t] = dem.get(t, 0) + 1
+
+s = {5, 1, 4, 1, 3}
+print(len(s), min(s))
+print(4 in s)`,
+cpp:R`map<string, int> dem;
+for (string t : {"meo", "cho", "meo"}) dem[t]++;
+
+set<int> s = {5, 1, 4, 1, 3};
+cout << s.size() << " " << *s.begin();
+cout << s.count(4);`,
+dif:["dict ↔ <code>map</code>, set ↔ <code>set</code>. Cần <code>#include &lt;map&gt;</code>, <code>&lt;set&gt;</code>.","<code>dem[k]</code> với khóa chưa có tự tạo giá trị 0, không báo KeyError như Python.","map và set của C++ luôn <b>sắp xếp</b> theo khóa; dict và set của Python thì không.","<code>x in s</code> ↔ <code>s.count(x)</code> (1 hoặc 0), hoặc <code>s.find(x) != s.end()</code>."],
+ana:"map giống danh bạ điện thoại: tra tên (khóa) ra số (giá trị), và danh bạ luôn xếp theo vần. set giống danh sách điểm danh: mỗi bạn chỉ ghi tên một lần, ai đến rồi thì ghi lại cũng không thêm dòng mới.",
+keys:["<code>map&lt;string,int&gt; m; m[k]++;</code> đếm theo khóa, khóa mới tự bằng 0.","Duyệt map: <code>for (auto [k, v] : m)</code>, theo khóa tăng dần.","<code>s.insert(x)</code>, <code>s.count(x)</code>, <code>s.erase(x)</code> đều O(log n).","<code>multiset</code> giữ phần tử trùng; xóa một phần tử: <code>ms.erase(ms.find(x))</code>."],
+ex2:{t:"Bán vé: mỗi khách trả tối đa m đồng và mua vé đắt nhất không quá m. Giá vé có thể trùng nên dùng multiset. <code>upper_bound(m)</code> rồi lùi một bước cho vé đắt nhất ≤ m.",code:R`#include <iostream>
+#include <set>
+using namespace std;
+
+int main() {
+    multiset<int> ve = {5, 3, 7, 8, 5};
+    int khach[3] = {4, 8, 3};
+    for (int m : khach) {
+        auto it = ve.upper_bound(m);   // ve dau tien dat hon m
+        if (it == ve.begin()) {
+            cout << -1 << endl;        // khong co ve nao <= m
+        } else {
+            --it;                      // lui mot buoc: ve dat nhat <= m
+            cout << *it << endl;
+            ve.erase(it);              // ban ve nay
+        }
+    }
+    return 0;
+}`,out:"3\n8\n-1\n"},
+err:[[R`set<int> s = {3, 1, 2};
+cout << s[0];`,R`set<int> s = {3, 1, 2};
+cout << *s.begin();`,"set không có chỉ số. Phần tử nhỏ nhất là *s.begin()."],
+[R`multiset<int> ms = {1, 1, 2};
+ms.erase(1);   // muon xoa mot so 1`,R`multiset<int> ms = {1, 1, 2};
+ms.erase(ms.find(1));`,"ms.erase(1) xóa mọi số 1. Muốn xóa đúng một phần tử thì xóa qua iterator."],
+[R`if (m[k] == 0) cout << "khong co";`,R`if (m.count(k) == 0) cout << "khong co";`,"Đọc m[k] với khóa chưa có sẽ tạo luôn khóa đó với giá trị 0, làm map phình ra. Kiểm tra bằng count hoặc find."],
+[R`auto it = lower_bound(s.begin(), s.end(), x);`,R`auto it = s.lower_bound(x);`,"Hàm lower_bound chung chạy O(n) trên set. Dùng hàm của chính set để được O(log n)."]],
+code:R`#include <iostream>
+#include <map>
+#include <set>
+#include <string>
+using namespace std;
+
+int main() {
+    map<string, int> dem;
+    string tu[5] = {"meo", "cho", "meo", "ga", "meo"};
+    for (string t : tu) dem[t]++;
+    for (auto [k, v] : dem) cout << k << ": " << v << endl;
+    set<int> s = {5, 1, 4, 1, 3};
+    cout << "Co " << s.size() << " so khac nhau, nho nhat " << *s.begin() << endl;
+    cout << (s.count(4) ? "Co 4" : "Khong co 4") << endl;
+    return 0;
+}`,
+steps:[{l:7,d:"Bắt đầu main()."},{l:8,d:"Tạo map rỗng: khóa là một chữ (string), giá trị là số lần đếm (int).",s:{dem:["map<string,int>","{}"]}},{l:9,d:"Mảng 5 từ cần đếm.",s:{tu:["string[5]",{arr:["meo","cho","meo","ga","meo"]}]}},{l:10,d:"dem[\"meo\"]++: khóa chưa có nên map tự tạo với giá trị 0, rồi tăng thành 1.",s:{tu:["string[5]",{arr:["meo","cho","meo","ga","meo"],hi:0}],dem:["map<string,int>","{meo: 1}"]}},{l:10,d:"Thêm cho. map tự xếp khóa theo thứ tự từ điển nên cho đứng trước meo.",s:{tu:["string[5]",{arr:["meo","cho","meo","ga","meo"],hi:1}],dem:["map<string,int>","{cho: 1, meo: 1}"]}},{l:10,d:"meo đã có, tăng lên 2.",s:{tu:["string[5]",{arr:["meo","cho","meo","ga","meo"],hi:2}],dem:["map<string,int>","{cho: 1, meo: 2}"]}},{l:10,d:"Thêm ga, chen vào giữa cho đúng thứ tự.",s:{tu:["string[5]",{arr:["meo","cho","meo","ga","meo"],hi:3}],dem:["map<string,int>","{cho: 1, ga: 1, meo: 2}"]}},{l:10,d:"meo lần thứ ba.",s:{tu:["string[5]",{arr:["meo","cho","meo","ga","meo"],hi:4}],dem:["map<string,int>","{cho: 1, ga: 1, meo: 3}"]}},{l:11,d:"Duyệt map theo khóa tăng dần: k là khóa, v là giá trị.",o:"cho: 1\nga: 1\nmeo: 3\n"},{l:12,d:"set bỏ phần tử trùng và tự sắp tăng: {5, 1, 4, 1, 3} thành {1, 3, 4, 5}.",s:{s:["set<int>","{1, 3, 4, 5}"]}},{l:13,d:"size() là 4; *s.begin() là phần tử nhỏ nhất.",o:"Co 4 so khac nhau, nho nhat 1\n"},{l:14,d:"count(4) bằng 1 vì 4 có trong set. Mỗi lần tìm chỉ mất O(log n).",o:"Co 4\n"},{l:15,d:"Kết thúc."}],
+qz:[["set<int> s = {4, 2, 4, 1}; s.size() bằng?",["4","3","2","1"],1,"Số 4 trùng bị bỏ, còn {1, 2, 4}."],
+["Duyệt set {4, 2, 1} bằng for in ra thứ tự nào?",["4 2 1","1 2 4","2 4 1","Ngẫu nhiên"],1,"set luôn sắp tăng dần."],
+["map<string,int> m; cout << m[\"a\"]; in ra gì?",["Báo lỗi KeyError","0","Giá trị rác","Chuỗi rỗng"],1,"Khóa chưa có được tự tạo với giá trị mặc định 0."],
+["Lấy phần tử lớn nhất của set s (không rỗng) thế nào?",["s[s.size() - 1]","*s.rbegin()","s.max()","*s.end()"],1,"rbegin trỏ tới phần tử cuối; s.end() là vị trí sau cuối, không lấy * được."],
+["multiset {1, 1, 3}. Sau ms.erase(1) còn gì?",["{1, 3}","{3}","{1, 1, 3}","{}"],1,"erase theo giá trị xóa tất cả các số 1."],
+["Thêm một phần tử vào set có n phần tử mất bao lâu?",["O(1)","O(log n)","O(n)","O(n log n)"],1,"set giữ thứ tự bằng một cây cân bằng nên mỗi thao tác O(log n)."],
+["Đếm số lần xuất hiện của các số tới 10¹⁸ thì nên dùng gì?",["Mảng đếm cỡ 10¹⁸","map<long long,int>","set<long long>","string"],1,"Không có mảng nào cỡ 10¹⁸; map chỉ lưu những số thật sự xuất hiện."],
+["s = {1, 3, 4, 5}. *s.lower_bound(2) là?",["1","3","2","4"],1,"Phần tử nhỏ nhất ≥ 2 là 3."]],
+exs:[{t:"Nhập n số, in ra số lượng giá trị khác nhau bằng set.",inp:"6\n5 3 5 1 3 5\n",sol:R`#include <iostream>
+#include <set>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    set<long long> s;
+    for (int i = 0; i < n; i++) {
+        long long x;
+        cin >> x;
+        s.insert(x);
+    }
+    cout << s.size() << endl;
+    return 0;
+}`},
+{t:"Nhập một dòng chữ thường không dấu. In ra mỗi chữ cái xuất hiện bao nhiêu lần, theo thứ tự a → z, bỏ qua dấu cách.",inp:"hoc cpp\n",w:"map<char,int> tự xếp theo thứ tự chữ cái.",sol:R`#include <iostream>
+#include <map>
+#include <string>
+using namespace std;
+
+int main() {
+    string s;
+    getline(cin, s);
+    map<char, int> dem;
+    for (char c : s)
+        if (c != ' ') dem[c]++;
+    for (auto [c, k] : dem) cout << c << " " << k << endl;
+    return 0;
+}`},
+{t:"Nhập n số và số k. Cho biết có hai vị trí khác nhau i, j mà a[i] + a[j] = k hay không (in <code>Co</code> hoặc <code>Khong</code>).",inp:"5 9\n2 7 11 15 1\n",w:"Đi từ trái sang phải. Với mỗi a[i], hỏi set các số đã đi qua xem có k − a[i] không, rồi mới thêm a[i] vào set.",sol:R`#include <iostream>
+#include <set>
+using namespace std;
+
+int main() {
+    int n;
+    long long k;
+    cin >> n >> k;
+    set<long long> daGap;
+    bool co = false;
+    for (int i = 0; i < n; i++) {
+        long long x;
+        cin >> x;
+        if (daGap.count(k - x)) co = true;
+        daGap.insert(x);
+    }
+    cout << (co ? "Co" : "Khong") << endl;
+    return 0;
+}`},
+{t:"Nhập n tên học sinh (có thể trùng). In ra tên xuất hiện nhiều nhất; nếu bằng nhau thì in tên đứng trước theo từ điển.",inp:"6\nAn Binh An Chi Binh An\n",w:"Đếm bằng map rồi duyệt map. Vì map đi theo thứ tự từ điển, chỉ cập nhật khi gặp số lần lớn hơn hẳn.",sol:R`#include <iostream>
+#include <map>
+#include <string>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    map<string, int> dem;
+    for (int i = 0; i < n; i++) {
+        string t;
+        cin >> t;
+        dem[t]++;
+    }
+    string best;
+    int nhieu = 0;
+    for (auto [t, k] : dem)
+        if (k > nhieu) { nhieu = k; best = t; }
+    cout << best << " " << nhieu << endl;
+    return 0;
+}`}],
+ch:{t:"Có q thao tác: <code>+ x</code> thêm số x; <code>- x</code> xóa một số x (chắc chắn đang có); <code>?</code> in số nhỏ nhất và lớn nhất đang có, hoặc -1 nếu rỗng.",inp:"6\n+ 5\n+ 2\n+ 5\n?\n- 5\n?\n",out:"2 5\n2 5\n",hints:["Các số có thể trùng, nên dùng multiset để không mất phần tử.","Xóa một số x bằng ms.erase(ms.find(x)). Nhỏ nhất là *ms.begin(), lớn nhất là *ms.rbegin(); nhớ kiểm tra ms.empty() trước."],sol:R`#include <iostream>
+#include <set>
+using namespace std;
+
+int main() {
+    int q;
+    cin >> q;
+    multiset<long long> ms;
+    while (q--) {
+        char c;
+        cin >> c;
+        if (c == '+') { long long x; cin >> x; ms.insert(x); }
+        else if (c == '-') { long long x; cin >> x; ms.erase(ms.find(x)); }
+        else {
+            if (ms.empty()) cout << -1 << endl;
+            else cout << *ms.begin() << " " << *ms.rbegin() << endl;
+        }
+    }
+    return 0;
+}`,w:"Sau khi xóa một số 5 vẫn còn một số 5 khác, nên lần hỏi thứ hai vẫn là 2 5. Dùng ms.erase(5) sẽ xóa cả hai và in sai 2 2."}}
 ];
 
 const P=[
@@ -2263,7 +3119,68 @@ f(a);
 cout << a;`,o:["6","18","2","12"],a:1,w:"Mỗi lần gọi nhân a lên 3: 2 → 6 → 18."},
 {b:10,k:"fill",q:"Điền ký hiệu để hàm sửa được biến gốc.",c:R`void tang(int ___x) {
     x++;
-}`,ans:["&"],w:"int &x là tham chiếu, sửa x là sửa biến được truyền vào."}
+}`,ans:["&"],w:"int &x là tham chiếu, sửa x là sửa biến được truyền vào."},
+{b:11,k:"out",q:"Đoạn code in ra gì?",c:R`int a[2][2] = {{1, 2}, {3, 4}};
+cout << a[1][0] + a[0][1];`,o:["5","3","4","7"],a:0,w:"a[1][0] = 3, a[0][1] = 2."},
+{b:11,k:"mc",q:"int a[4][5]; hàng cuối có chỉ số mấy?",o:["4","3","5","0"],a:1,w:"4 hàng đánh số 0 đến 3."},
+{b:11,k:"out",q:"Đoạn code in ra gì?",c:R`int s = 0;
+for (int i = 0; i < 3; i++)
+    for (int j = 0; j < 3; j++)
+        if (i == j) s++;
+cout << s;`,o:["3","9","6","0"],a:0,w:"Chỉ 3 ô trên đường chéo chính có i == j."},
+{b:11,k:"fill",q:"Điền để tạo bảng m hàng, n cột toàn số 0.",c:R`vector<vector<int>> a(m, ___(n));`,ans:["vector<int>"],w:"Mỗi hàng là một vector<int> có n ô."},
+{b:11,k:"out",q:"Đoạn code in ra gì?",c:R`vector<vector<int>> a(3, vector<int>(4, 1));
+cout << a.size() << a[0].size();`,o:["34","43","12","31"],a:0,w:"3 hàng, mỗi hàng 4 ô."},
+{b:12,k:"out",q:"Đoạn code in ra gì?",c:R`struct P { int x, y; };
+P a = {2, 5};
+P b = a;
+b.x = 9;
+cout << a.x << b.x;`,o:["29","99","22","92"],a:0,w:"b là bản sao, sửa b không đổi a."},
+{b:12,k:"mc",q:"Lấy giá trị đầu của pair p bằng cách nào?",o:["p[0]","p.first","p.x","first(p)"],a:1,w:"pair có hai trường first và second."},
+{b:12,k:"fill",q:"Điền ký hiệu để in điểm của bạn thứ i trong vector ds.",c:R`cout << ds[i]___diem;`,ans:["."],w:"ds[i] là một HocSinh, lấy trường bằng dấu chấm."},
+{b:12,k:"out",q:"Đoạn code in ra gì?",c:R`pair<int,int> p = {3, 8};
+cout << p.second - p.first;`,o:["5","-5","11","38"],a:0,w:"8 − 3 = 5."},
+{b:12,k:"mc",q:"Câu nào đúng về struct?",o:["Mọi trường phải cùng kiểu","Mỗi trường có thể có kiểu khác nhau","struct không chứa được string","struct phải khai báo trong main"],a:1,w:"Mỗi trường tự chọn kiểu của mình, như string ten và double diem."},
+{b:13,k:"out",q:"Đoạn code in ra gì?",c:R`vector<int> a = {4, 1, 3};
+sort(a.begin(), a.end());
+cout << a[0] << a[2];`,o:["14","41","13","43"],a:0,w:"Sau khi sắp: 1 3 4."},
+{b:13,k:"out",q:"Đoạn code in ra gì?",c:R`vector<int> a = {1, 3, 3, 5};
+cout << lower_bound(a.begin(), a.end(), 3) - a.begin();`,o:["1","2","3","0"],a:0,w:"Số 3 đầu tiên ở chỉ số 1."},
+{b:13,k:"mc",q:"Sắp xếp giảm dần vector a thì viết?",o:["sort(a.begin(), a.end(), greater<int>());","sort(a.end(), a.begin());","sort(a, reverse);","a.sort(-1);"],a:0,w:"Thêm greater<int>() làm tham số thứ ba."},
+{b:13,k:"fill",q:"Điền tên hàm tìm vị trí đầu tiên có giá trị lớn hơn hẳn x.",c:R`auto it = ___(a.begin(), a.end(), x);`,ans:["upper_bound"],w:"upper_bound: đầu tiên > x; lower_bound: đầu tiên ≥ x."},
+{b:13,k:"out",q:"Đoạn code in ra gì?",c:R`vector<int> a = {2, 2, 2, 7};
+cout << upper_bound(a.begin(), a.end(), 2) - lower_bound(a.begin(), a.end(), 2);`,o:["3","1","4","0"],a:0,w:"Có ba số 2."},
+{b:14,k:"out",q:"Đoạn code in ra gì?",c:R`int f(int n) {
+    if (n <= 1) return 1;
+    return n * f(n - 1);
+}
+cout << f(3);`,o:["6","3","1","9"],a:0,w:"3 × 2 × 1 = 6."},
+{b:14,k:"out",q:"Đoạn code in ra gì?",c:R`void g(int n) {
+    if (n == 0) return;
+    cout << n;
+    g(n - 1);
+}
+g(3);`,o:["321","123","3","0"],a:0,w:"In n trước rồi mới gọi xuống, nên in 3, 2, 1."},
+{b:14,k:"mc",q:"Trường hợp cơ sở của hàm đệ quy là gì?",o:["Lần gọi đầu tiên từ main","Trường hợp trả lời ngay, không gọi đệ quy nữa","Trường hợp n lớn nhất","Dòng return cuối cùng của hàm"],a:1,w:"Nó giúp đệ quy dừng lại."},
+{b:14,k:"out",q:"Đoạn code in ra gì?",c:R`int s(int n) {
+    if (n == 0) return 0;
+    return n % 10 + s(n / 10);
+}
+cout << s(123);`,o:["6","123","321","3"],a:0,w:"3 + 2 + 1 + 0 = 6."},
+{b:14,k:"fill",q:"Điền phép so sánh để hàm dừng khi n về 0.",c:R`int f(int n) {
+    if (n ___ 0) return 0;
+    return 1 + f(n - 1);
+}`,ans:["==","<="],w:"n == 0 hoặc n <= 0 đều dừng được ở đây."},
+{b:15,k:"out",q:"Đoạn code in ra gì?",c:R`set<int> s = {3, 1, 3, 2};
+cout << s.size() << *s.begin();`,o:["31","41","33","43"],a:0,w:"{1, 2, 3}: 3 phần tử, nhỏ nhất là 1."},
+{b:15,k:"out",q:"Đoạn code in ra gì?",c:R`map<char,int> m;
+for (char c : string("abca")) m[c]++;
+cout << m['a'] << m['b'];`,o:["21","11","12","20"],a:0,w:"a xuất hiện 2 lần, b 1 lần."},
+{b:15,k:"mc",q:"Kiểm tra x có trong set s không, cách nào đúng?",o:["s.count(x)","s[x]","x in s","s.has(x)"],a:0,w:"count trả về 1 nếu có, 0 nếu không."},
+{b:15,k:"out",q:"Đoạn code in ra gì?",c:R`multiset<int> ms = {2, 2, 2, 5};
+ms.erase(ms.find(2));
+cout << ms.size();`,o:["3","1","4","2"],a:0,w:"Chỉ xóa một số 2."},
+{b:15,k:"fill",q:"Điền kiểu tập hợp giữ được phần tử trùng.",c:R`___<int> ms;`,ans:["multiset","std::multiset"],w:"multiset giống set nhưng giữ cả phần tử trùng."}
 ];
 
 const CHEAT=[["Cơ bản"],["In ra","print(\"Hi\")","cout << \"Hi\" << endl;","Cần #include <iostream>"],["In nhiều giá trị","print(a, b)","cout << a << \" \" << b;","Tự chèn dấu cách"],["Nhập một số","n = int(input())","int n; cin >> n;","cin tự chuyển kiểu"],["Nhập cả dòng","s = input()","getline(cin, s);",""],["Ghi chú","# ghi chú","// ghi chú",""],["Khối lệnh","thụt lề","{ ... }","Mỗi lệnh kết thúc bằng ;"],
