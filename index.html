@@ -525,6 +525,20 @@ nav.side a.on i{background:var(--sf,var(--ink));color:#fff;border-color:var(--sf
 @keyframes halo{0%{box-shadow:0 0 0 2px var(--card),0 0 0 3px color-mix(in srgb,var(--sf) 40%,transparent)}100%{box-shadow:0 0 0 2px var(--card),0 0 0 10px transparent}}
 .route{padding:20px 16px 8px}
 #app:empty{min-height:100vh}
+.chipsW .swb{font:inherit;font-size:14px;color:inherit;cursor:pointer;padding:4px 12px;border-radius:999px;background:var(--card);border:1px dashed color-mix(in srgb,var(--sf,var(--ink)) 60%,transparent);display:inline-flex;align-items:center;gap:6px}
+.chipsW .swb:hover{border-style:solid}
+.chipsW .swb svg{width:13px;height:13px}
+.swo{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
+.swo .swx{pointer-events:auto;position:absolute;top:78px;right:16px;font-weight:600;font-size:14px;line-height:1;font-family:inherit;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.swc{position:absolute;left:0;top:0;will-change:transform}
+.swc svg{display:block;width:18px;height:20px}
+.swc i{position:absolute;left:14px;top:16px;font:600 11px/1 "Be Vietnam Pro",sans-serif;font-style:normal;color:#fff;padding:4px 7px;border-radius:6px 6px 6px 2px;white-space:nowrap}
+.swf{position:absolute;left:0;top:0;border:1.5px solid;transform-origin:0 0}
+.swh{position:absolute;left:-4.5px;top:-4.5px;width:7px;height:7px;background:var(--card);border:1.5px solid currentColor}
+.swf em{position:absolute;left:-1.5px;bottom:100%;margin-bottom:6px;font:600 11px/1 "JetBrains Mono",monospace;font-style:normal;color:#fff;padding:3px 6px;border-radius:4px;white-space:nowrap}
+.swg{position:absolute;left:0;top:0;opacity:.75}
+.swk{position:absolute;left:0;top:0;width:2px;animation:swk 1s steps(1) infinite}
+@keyframes swk{50%{opacity:0}}
 .rail{min-width:max-content}.rail::before,.rail .fill{left:39px}.rail::before{right:39px}.st{flex:0 0 78px}.st span{max-width:74px;font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.st.on span{-webkit-line-clamp:3}.opts{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}}
 .rarr{top:22px}
 .say{background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 12%,var(--card)),color-mix(in srgb,var(--hf2) 6%,var(--card)))}
@@ -5331,7 +5345,7 @@ const setupPg=()=>head(`<a href="#trang-chu">Trang chủ</a> / <a href="#bai-hoc
 <ul class="keys"><li><b>Hình minh họa:</b> đọc sơ đồ trước, rồi mới đọc code.</li><li><b>So với Python:</b> nếu đã biết Python, xem chỗ nào khác là học nhanh gấp đôi.</li><li><b>Chạy từng dòng:</b> bấm Bước tiếp (hoặc phím →) để xem bộ nhớ thay đổi.</li><li><b>Lỗi hay gặp:</b> đọc trước để khỏi mất công tìm lỗi sau này.</li></ul>
 <div class="nav2"><a class="btn ghost" href="#bai-hoc">← Lộ trình</a><a class="btn hot" href="#bai-1">Vào bài 1 →</a></div></article></div></section>`;
 
-const lessonPg=i=>{const l=L[i];return head(`<a href="#trang-chu">Trang chủ</a> / <a href="#bai-hoc">Bài học</a> / Bài ${i}`,l.t,l.intro,`<div class="chipsW"><span>Bài ${i}/${NL()}</span><span>${l.min} phút</span><span>${l.steps.length} bước chạy thử</span><span>${l.qz.length} câu hỏi</span></div>`+railHtml(i))+`<section class="band"><div class="wrap main">${sideHtml(i)}<article>
+const lessonPg=i=>{const l=L[i];return head(`<a href="#trang-chu">Trang chủ</a> / <a href="#bai-hoc">Bài học</a> / Bài ${i}`,l.t,l.intro,`<div class="chipsW"><span>Bài ${i}/${NL()}</span><span>${l.min} phút</span><span>${l.steps.length} bước chạy thử</span><span>${l.qz.length} câu hỏi</span>${RM?"":`<button class="swb" type="button"><svg viewBox="0 0 18 20" aria-hidden="true"><path d="M1.5 1.5v15l4.2-3.8 2.7 6 2.6-1.2-2.7-5.8h5.9z" fill="currentColor"/></svg>Xem bầy dựng bài</button>`}</div>`+railHtml(i))+`<section class="band"><div class="wrap main">${sideHtml(i)}<article>
 <div class="toc">${[["s-hinh","Hình dung"],l.sig&&["s-nhan","Khi nào nhận ra"],["s-py","So với Python"],["s-chay","Chạy từng dòng"],["s-vd","Ví dụ"],l.cx&&["s-dpt","Độ phức tạp"],["s-loi","Lỗi hay gặp"],["s-kt","Kiểm tra"],["s-bt","Bài tập"],l.ch&&["s-tt","Thử thách"]].filter(Boolean).map(s=>`<button data-go="${s[0]}">${s[1]}</button>`).join("")}</div>
 <section id="s-hinh"><h3 style="margin-top:8px">Hình dung</h3><div class="explain"><div>${l.more.map(p=>`<p>${p}</p>`).join("")}</div><figure class="figbox rv">${FIG[l.fig]()}</figure></div></section>
 ${l.sig?`<section id="s-nhan"><h3>Khi nào nhận ra</h3><p class="sub">Đọc đề thấy những dấu hiệu này thì nghĩ ngay tới bài hôm nay.</p><ul class="keys sig">${l.sig.map(k=>`<li>${k}</li>`).join("")}</ul></section>`:""}
@@ -5492,6 +5506,61 @@ else{b.classList.add("wrong");const m=(+q.dataset.miss||0)+1;q.dataset.miss=m;fb
 addEventListener("keydown",e=>{if((e.target.matches&&e.target.matches("input,textarea"))||e.altKey||e.ctrlKey||e.metaKey)return;
 if(stp&&e.key==="ArrowRight"){stp.stop();stp.go(1);e.preventDefault()}else if(stp&&e.key==="ArrowLeft"){stp.stop();stp.go(-1);e.preventDefault()}
 else if(cur.r==="pz"&&pzStage==="q"){if(/^[1-4]$/.test(e.key)&&!pz.ans){const bs=document.querySelectorAll("#pOpts button");if(bs[+e.key-1])bs[+e.key-1].click()}else if(e.key==="Enter"&&pz.ans&&e.target.id!=="pNext"){e.preventDefault();next()}}});
+// Hiệu ứng "bầy con trỏ dựng bài": tự viết cho Cream. Chỉ chạy khi bấm nút, không sửa nội dung thật.
+let swRun=null;
+const swarm=btn=>{if(swRun||RM)return;
+const hd=app.querySelector(".head .wrap");if(!hd)return;
+const run={alive:true};swRun=run;const STOP={};
+const T=[["crumb",hd.querySelector(".crumb")],["text",hd.querySelector("h1")],["text",hd.querySelector(":scope > p")],["box",hd.querySelector(".chipsW")],["box",hd.querySelector(".routeW")]].filter(t=>t[1]);
+const de=document.documentElement,oldOv=de.style.overflow;scrollTo({top:0,behavior:"instant"});de.style.overflow="hidden";
+T.forEach(([,el])=>{el.style.clipPath="inset(0 100% 100% 0)"});
+const ov=document.createElement("div");ov.className="swo";ov.innerHTML='<button class="swx" type="button">Xong (Esc)</button>';document.body.append(ov);
+const ROLE=["Bố cục","Chữ","Lưới","Màu","Khoảng cách","Nút","Kiểm tra","Căn lề","Biểu tượng","Tiêu đề"];
+const W=innerWidth,H=innerHeight,N=W<700?8:10;
+const C=Array.from({length:N},(_,k)=>{const col=RB[k%6][0];const e=document.createElement("div");e.className="swc";
+e.innerHTML=`<svg viewBox="0 0 18 20" aria-hidden="true"><path d="M1.5 1.5v15l4.2-3.8 2.7 6 2.6-1.2-2.7-5.8h5.9z" fill="${col}" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><i style="background:${col}">${ROLE[k]}</i>`;ov.append(e);
+const side=k%4,x=side===1?W+30:side===3?-40:Math.random()*W,y=side===0?-40:side===2?H+30:Math.random()*H;
+return {e,col,x,y,gx:x,gy:y,vx:0,vy:0,busy:false,next:0}});
+const box=(el)=>el.getBoundingClientRect();
+let raf=0,last=0;
+const loop=now=>{const dt=Math.min(.033,last?(now-last)/1000:.016);last=now;
+C.forEach(c=>{if(!c.busy&&now>c.next){const r=box(T[Math.floor(Math.random()*T.length)][1]);c.gx=Math.max(10,Math.min(W-90,r.left+Math.random()*Math.min(r.width,W-100)));c.gy=Math.max(10,Math.min(H-40,r.top+r.height+20+Math.random()*90));c.next=now+900+Math.random()*1400}
+const k=c.busy?170:60,d=c.busy?26:15;c.vx+=(k*(c.gx-c.x)-d*c.vx)*dt;c.vy+=(k*(c.gy-c.y)-d*c.vy)*dt;c.x+=c.vx*dt;c.y+=c.vy*dt;c.e.style.transform=`translate3d(${c.x.toFixed(1)}px,${c.y.toFixed(1)}px,0)`});
+raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop);
+const chk=()=>{if(!run.alive)throw STOP};
+const wait=ms=>new Promise(r=>setTimeout(r,ms)).then(chk);
+const tween=(ms,f)=>new Promise(res=>{const t0=performance.now();const st=n=>{if(!run.alive)return res();const t=Math.min(1,(n-t0)/ms);f(t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,t);t<1?requestAnimationFrame(st):res()};requestAnimationFrame(st)}).then(chk);
+const goTo=async(c,x,y)=>{c.busy=true;c.gx=x;c.gy=y;for(let n=0;n<40&&Math.hypot(c.x-x,c.y-y)>14;n++)await wait(16)};
+const mk=(cls,col)=>{const e=document.createElement("div");e.className=cls;e.style.color=col;ov.append(e);return e};
+const lines=el=>{const R=document.createRange();R.selectNodeContents(el);const r0=box(el),out=[];
+[...R.getClientRects()].forEach(q=>{if(q.width<1)return;const t=q.top-r0.top,b=q.bottom-r0.top,L0=out.find(o=>Math.abs(o.t-t)<q.height*.5);if(L0){L0.l=Math.min(L0.l,q.left-r0.left);L0.r=Math.max(L0.r,q.right-r0.left);L0.t=Math.min(L0.t,t);L0.b=Math.max(L0.b,b)}else out.push({t,b,l:q.left-r0.left,r:q.right-r0.left})});
+return out.sort((a,b)=>a.t-b.t)};
+const build=async(i,[kind,el])=>{const r0=box(el),ls0=kind==="box"?null:lines(el),r=ls0&&ls0.length?{left:r0.left+Math.min(...ls0.map(q=>q.l)),top:r0.top,width:Math.max(...ls0.map(q=>q.r))-Math.min(...ls0.map(q=>q.l)),height:r0.height}:r0,c=C[i%N],g=C[(i+3)%N],col=c.col;
+// kéo khung kèm nhãn kích thước, cùng lúc một con trỏ khác kẻ đường gióng
+await goTo(c,r.left,r.top);
+const f=mk("swf",col);f.innerHTML=`<em style="background:${col}"></em>`;f.style.cssText+=`;width:${r.width}px;height:${r.height}px;transform:translate3d(${r.left}px,${r.top}px,0);clip-path:inset(-30px 100% 100% -6px)`;const lab=f.querySelector("em");
+const h1e=mk("swh",col),h2e=mk("swh",col);h1e.style.transform=`translate3d(${r.left}px,${r.top}px,0)`;
+const gv=mk("swg",g.col),gh=mk("swg",g.col);gv.style.cssText+=`;width:1px;height:${H}px;background:${g.col};transform:translate3d(${r.left}px,0,0) scaleY(0);transform-origin:0 ${r.top}px`;gh.style.cssText+=`;height:1px;width:${W}px;background:${g.col};transform:translate3d(0,${r.top}px,0) scaleX(0);transform-origin:${r.left}px 0`;
+g.busy=true;g.gx=r.left+r.width*.6;g.gy=Math.max(12,r.top-24);
+await tween(kind==="crumb"?300:420,e=>{const w=Math.max(2,r.width*e),h=Math.max(2,r.height*e);f.style.clipPath=`inset(-30px ${(r.width-w).toFixed(1)}px ${(r.height-h).toFixed(1)}px -6px)`;h2e.style.transform=`translate3d(${r.left+w}px,${r.top+h}px,0)`;lab.textContent=`${Math.round(w)} × ${Math.round(h)}`;c.gx=r.left+w;c.gy=r.top+h;
+gv.style.transform=`translate3d(${r.left}px,0,0) scaleY(${e})`;gh.style.transform=`translate3d(0,${r.top}px,0) scaleX(${e})`});
+g.busy=false;
+// hiện nội dung: chữ thì gõ từng dòng có con trỏ nhấp nháy, khối thì quét từ trái sang
+if(kind==="box"){await goTo(c,r.left,r.top+r.height/2);await tween(420,e=>{el.style.clipPath=`inset(0 ${(100-e*100).toFixed(2)}% 0 0)`;c.gx=r.left+r.width*e;c.gy=r.top+r.height/2})}
+else{const ls=ls0,k=mk("swk",col);k.style.background=col;const sp=kind==="crumb"?1.4:el.tagName==="H1"?1.1:2.6;
+for(let j=0;j<ls.length;j++){const L1=ls[j];k.style.height=(L1.b-L1.t)+"px";
+await tween(Math.max(120,(L1.r-L1.l)/sp),e=>{const x=L1.l+(L1.r-L1.l)*e;el.style.clipPath=`polygon(0 0,100% 0,100% ${L1.t}px,${x}px ${L1.t}px,${x}px ${L1.b}px,0 ${L1.b}px)`;k.style.transform=`translate3d(${r0.left+x}px,${r0.top+L1.t}px,0)`;c.gx=r0.left+x+4;c.gy=r0.top+L1.b-4})}
+k.remove()}
+el.style.clipPath="";c.busy=false;
+tween(260,e=>{f.style.opacity=gv.style.opacity=gh.style.opacity=h1e.style.opacity=h2e.style.opacity=String(1-e)}).catch(()=>{}).finally(()=>{f.remove();gv.remove();gh.remove();h1e.remove();h2e.remove()})};
+const stop=()=>{run.alive=false};
+const onKey=e=>{if(e.key==="Escape")stop()};
+ov.querySelector(".swx").onclick=stop;addEventListener("keydown",onKey);addEventListener("hashchange",stop);
+ov.querySelector(".swx").focus({preventScroll:true});
+(async()=>{try{await wait(300);for(let i=0;i<T.length;i++)await build(i,T[i]);
+C.forEach((c,k)=>{c.busy=true;c.gx=k%2?W+60:-60;c.gy=c.y+(Math.random()-.5)*200});await wait(700)}catch(e){if(e!==STOP)console.error(e)}
+finally{run.alive=false;cancelAnimationFrame(raf);T.forEach(([,el])=>{el.style.clipPath=""});ov.remove();de.style.overflow=oldOv;removeEventListener("keydown",onKey);removeEventListener("hashchange",stop);swRun=null;if(btn.isConnected)btn.focus({preventScroll:true})}})()};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".swb");if(b)swarm(b)});
 addEventListener("hashchange",route);
 route();
 }

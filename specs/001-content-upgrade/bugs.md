@@ -41,3 +41,9 @@ Mức độ: cao (người học vấp hoặc học sai), vừa (khó dùng), th
 - CLS trang chủ (điện thoại, mạng chậm, CPU chậm 4 lần): 0,617 → 0. Khối việc dài nhất khi mở bài 24: khoảng 300 → 260 ms (CPU chậm 4 lần).
 - `tools/check-code.js`: 199 câu kiểm tra, 111 lỗi hay gặp, 101 bài tập, 132 câu luyện tập, 52 dòng tra cứu; 247 chương trình chạy, 0 lỗi.
 - `tools/audit.js`: 32 trang × 6 tổ hợp, 0 lỗi.
+
+## Chốt (bầy con trỏ dựng bài)
+
+- Hiệu ứng chạy khoảng 7,5 s (điện thoại) đến 9 s (máy tính); thoát bằng nút "Xong (Esc)", phím Esc hoặc đổi trang đều trả lại trang nguyên vẹn, tiêu điểm về nút.
+- Điện thoại giả lập CPU chậm 4 lần: 455 khung hình, trung vị 16,7 ms, chỉ 1 khung quá 33 ms; CLS 0. Bật giảm chuyển động thì không hiện nút.
+- `tools/check-code.js`: 247 chương trình, 0 lỗi. `tools/audit.js`: 1 báo "còn ẩn sau khi cuộn" ở bài 13 (máy tính, sáng) khi máy đang bận; chạy lại riêng 18 lượt không lặp lại, xếp là báo nhầm do thời gian đo.

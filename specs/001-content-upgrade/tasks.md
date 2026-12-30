@@ -135,3 +135,12 @@ Theo yêu cầu "Thêm priority_queue" và "tối ưu lại trang web". Đo trê
 - [X] T062 Giữ chỗ cho nội dung chính trước khi vẽ (`#app:empty{min-height:100vh}`) để chân trang không nhảy, đưa CLS trang chủ về dưới 0,1 per Constitution V (contradicts)
 - [X] T063 Thêm `preconnect` tới fonts.gstatic.com (crossorigin) để tải phông sớm hơn per Constitution V (partial)
 - [X] T064 Bỏ ép trình duyệt tính lại bố cục ở lần vẽ đầu của phần chạy từng dòng (chỉ chạy hiệu ứng nảy khi bấm bước) per Constitution V (partial)
+
+## Phase 11: Hiệu ứng "bầy con trỏ dựng bài" (bản gọn)
+
+Theo yêu cầu "Làm bản gọn". Ý tưởng lấy từ mô tả công khai của extension Swarm Rebuild; code tự viết từ đầu, không chép hay mở code của swarm-cursors hay trang Swarm (cả hai chưa có giấy phép).
+
+- [X] T065 [US2] Thêm nút "Xem bầy dựng bài" vào hàng thẻ ở đầu mỗi bài trong `index.html`; ẩn khi người dùng bật giảm chuyển động per Constitution II
+- [X] T066 [US2] Viết lớp phủ trong `index.html`: 8 con trỏ (điện thoại) hoặc 10 (máy tính), màu lấy từ bảng màu bài (không vàng, không cam, không nâu), lần lượt kéo khung có nhãn kích thước, kẻ đường gióng, "gõ" đường dẫn, tiêu đề, đoạn giới thiệu, hiện hàng thẻ và thanh chọn bài; không nhạc; không sửa nội dung thật; chỉ dùng transform và clip-path, không blur hay bóng động per Constitution I, II, V
+- [X] T067 [US2] Thoát được bằng nút "Xong" và phím Esc, tự dừng khi đổi trang; trả lại trang nguyên vẹn (vị trí cuộn, tiêu điểm) per Constitution V
+- [X] T068 Kiểm tra: không lỗi trang, không tràn ngang, CLS vẫn 0, khung hình mượt trên điện thoại giả lập chậm; chạy `tools/audit.js` và `tools/check-code.js` per SC-001
