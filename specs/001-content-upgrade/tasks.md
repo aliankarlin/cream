@@ -169,3 +169,12 @@ Mintoo mở trên Windows không thấy nút "Xem bầy dựng bài". Nguyên nh
 - [X] T076 Khi giảm chuyển động: con trỏ hiện sẵn gần chỗ làm, không bay từ ngoài vào, không lượn lờ, không lò xo; vẫn kẻ khung, gõ chữ, quét hiện per Constitution II (partial)
 - [X] T077 Kiểm tra cả hai chế độ ở 390/1280 px, sáng/tối: nút hiện, chạy xong, trang trả lại nguyên vẹn, không lỗi; `tools/audit.js`, `tools/check-code.js` per SC-001
 - [X] T078 Hiện luôn các đoạn hiện-dần bị lướt qua khi cuộn quá nhanh hoặc nhảy thẳng xuống (trước: 47 đoạn còn ẩn ở 4 bài, sau: 0) — nguyên nhân thật của báo "còn ẩn sau khi cuộn" lặp lại per Constitution VI (contradicts)
+
+## Phase 15: Bầy con trỏ tự chạy trên mọi trang
+
+Mintoo: "ý mình muốn là hiệu ứng này là mặc định mỗi lần mở trang mà và làm cái này với mọi trang á".
+
+- [X] T079 Tự chạy hiệu ứng mỗi lần mở trang (tải lần đầu và mỗi lần đổi trang) trong `index.html`, không cần bấm nút; nút "Xem bầy dựng bài" giữ lại để xem lại per yêu cầu Mintoo (missing)
+- [X] T080 Áp dụng cho mọi trang: trang chủ (tiêu đề, đoạn dẫn, nút, số liệu, khung ví dụ), Bài học, Chuẩn bị, các bài, Tra cứu, Luyện tập; chỉ dựng phần đang thấy trên màn hình per yêu cầu Mintoo (missing)
+- [X] T081 Không khóa trang: cuộn, chạm, bấm hoặc gõ phím là bỏ qua ngay; giữ nút Xong/Esc; đổi trang giữa chừng thì dừng bản cũ; bật giảm chuyển động thì không tự chạy (vẫn có nút) per Constitution II (partial)
+- [X] T082 Rút thời gian còn khoảng 0,65 lần; đo trước/sau trên điện thoại giả lập chậm: vẽ đầu, lúc tiêu đề hiện đủ, khối việc dài nhất, CLS, khung hình; `tools/audit.js`, `tools/check-code.js` per SC-001

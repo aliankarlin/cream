@@ -5470,7 +5470,7 @@ els.forEach(el=>el.classList.add("fx"));
 fxio=new IntersectionObserver(es=>{let n=0;es.forEach(e=>{if(e.isIntersecting){e.target.style.transitionDelay=Math.min(n++,6)*80+"ms";e.target.classList.add("in");fxio.unobserve(e.target);setTimeout(()=>{e.target.style.transitionDelay=""},1400)}})},{rootMargin:"0px 0px -10% 0px"});
 els.forEach(el=>fxio.observe(el))};
 document.addEventListener("click",e=>{const h=e.target.closest&&e.target.closest("[data-shint]");if(h){const t=app.querySelector("article,#pz");if(t)scrollTo({top:t.getBoundingClientRect().top+scrollY-80,behavior:"smooth"})}const c=e.target.closest&&e.target.closest("[data-cg]");if(c){const g=document.querySelector(`.cgrp[data-g="${c.dataset.cg}"]`);if(g)g.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"})}});
-const route=()=>{if(stp)stp.stop();stp=null;timers.forEach(clearTimeout);timers=[];links.classList.remove("open");burger.setAttribute("aria-expanded","false");
+const route=()=>{if(swRun)swRun.end();if(stp)stp.stop();stp=null;timers.forEach(clearTimeout);timers=[];links.classList.remove("open");burger.setAttribute("aria-expanded","false");
 const h0=location.hash.slice(1)||"trang-chu";const h=({"lo-trinh":"bai-hoc","bai-0":"chuan-bi"})[h0]||h0;const pm=h.match(/^luyen-tap(?:-(\d+))?$/);const li=L.findIndex(l=>l.id===h);
 if(h==="trang-chu"){cur={r:"home",i:-1};app.innerHTML=home();mountHome()}
 else if(h==="bai-hoc"){cur={r:"learn",i:-1};app.innerHTML=learn()}
@@ -5481,7 +5481,7 @@ else if(li>0){cur={r:"learn",i:li};const l=L[li];app.innerHTML=lessonPg(li);moun
 else{cur={r:"",i:-1};app.innerHTML=notFound()}
 setHue(pm?11:li>=0?li:-1);fxMount(li>=0&&!pm||!!pm);kwMount(pm?"Luyện tập":li===0?"công cụ":li>0?KEYW[li]:"",pm?app.querySelector("#pz h3"):li===0?app.querySelector("article h3"):li>0?app.querySelector("#s-hinh h3"):null);
 document.title=li>0?`Bài ${li}: ${L[li].t} · Cream`:li===0?"Chuẩn bị công cụ · Cream":pm?"Luyện tập · Cream":h==="bai-hoc"?"Lộ trình "+NL()+" bài · Cream":h==="tra-cuu"?"Tra cứu Python → C++ · Cream":h==="trang-chu"?"Cream · Học C++ từng dòng một":"Không tìm thấy trang · Cream";
-app.classList.remove("in");void app.offsetWidth;app.classList.add("in");chrome();scrollTo(0,0);fitRail();fitToc();app.querySelectorAll("p code,li code,td code,small code,.fb code,.sub code").forEach(c=>{if(!c.closest("pre")&&c.textContent.length<=26)c.classList.add("nwr")});requestAnimationFrame(reveal)};
+app.classList.remove("in");void app.offsetWidth;app.classList.add("in");chrome();scrollTo(0,0);fitRail();fitToc();if(!RM)swarm(null);app.querySelectorAll("p code,li code,td code,small code,.fb code,.sub code").forEach(c=>{if(!c.closest("pre")&&c.textContent.length<=26)c.classList.add("nwr")});requestAnimationFrame(reveal)};
 
 burger.onclick=()=>{const o=links.classList.toggle("open");burger.setAttribute("aria-expanded",o)};
 links.addEventListener("click",e=>{if(e.target.closest("a")){links.classList.remove("open");burger.setAttribute("aria-expanded","false")}});
@@ -5521,10 +5521,11 @@ else if(cur.r==="pz"&&pzStage==="q"){if(/^[1-4]$/.test(e.key)&&!pz.ans){const bs
 // Hiệu ứng "bầy con trỏ dựng bài": tự viết cho Cream. Chỉ chạy khi bấm nút, không sửa nội dung thật.
 let swRun=null;
 const swarm=btn=>{if(swRun)return;
-const hd=app.querySelector(".head .wrap");if(!hd)return;
+const hd=app.querySelector(".head .wrap, .hero .wrap");if(!hd)return;
 const run={alive:true};swRun=run;const STOP={};
-const T=[["crumb",hd.querySelector(".crumb")],["text",hd.querySelector("h1")],["text",hd.querySelector(":scope > p")],["box",hd.querySelector(".chipsW")],["box",hd.querySelector(".routeW")]].filter(t=>t[1]);
-const de=document.documentElement,oldOv=de.style.overflow;scrollTo({top:0,behavior:"instant"});de.style.overflow="hidden";
+const T=[["crumb",".crumb"],["text","h1"],["text",":scope > p, .lead"],["box",".chipsW"],["box",".cta"],["box",".facts"],["box",".morph"],["box",".routeW"]].map(([k,q])=>[k,hd.querySelector(q)]).filter(t=>t[1]&&t[1].getBoundingClientRect().top<innerHeight);
+if(!T.length){swRun=null;return}
+if(btn)scrollTo({top:0,behavior:"instant"});
 T.forEach(([,el])=>{el.style.clipPath="inset(0 100% 100% 0)"});
 const ov=document.createElement("div");ov.className="swo";ov.innerHTML='<button class="swx" type="button">Xong (Esc)</button>';document.body.append(ov);
 const ROLE=["Bố cục","Chữ","Lưới","Màu","Khoảng cách","Nút","Kiểm tra","Căn lề","Biểu tượng","Tiêu đề"];
@@ -5540,8 +5541,8 @@ C.forEach(c=>{if(RM){c.x=c.gx;c.y=c.gy;c.e.style.transform=`translate3d(${c.x.to
 const k=c.busy?170:60,d=c.busy?26:15;c.vx+=(k*(c.gx-c.x)-d*c.vx)*dt;c.vy+=(k*(c.gy-c.y)-d*c.vy)*dt;c.x+=c.vx*dt;c.y+=c.vy*dt;c.e.style.transform=`translate3d(${c.x.toFixed(1)}px,${c.y.toFixed(1)}px,0)`});
 raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop);
 const chk=()=>{if(!run.alive)throw STOP};
-const wait=ms=>new Promise(r=>setTimeout(r,ms)).then(chk);
-const tween=(ms,f)=>new Promise(res=>{const t0=performance.now();const st=n=>{if(!run.alive)return res();const t=Math.min(1,(n-t0)/ms);f(t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,t);t<1?requestAnimationFrame(st):res()};requestAnimationFrame(st)}).then(chk);
+const SPD=.65,wait=ms=>new Promise(r=>setTimeout(r,ms*SPD)).then(chk);
+const tween=(ms,f)=>new Promise(res=>{const t0=performance.now();const st=n=>{if(!run.alive)return res();const t=Math.min(1,(n-t0)/(ms*SPD));f(t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,t);t<1?requestAnimationFrame(st):res()};requestAnimationFrame(st)}).then(chk);
 const goTo=async(c,x,y)=>{c.busy=true;c.gx=x;c.gy=y;for(let n=0;n<40&&Math.hypot(c.x-x,c.y-y)>14;n++)await wait(16)};
 const mk=(cls,col)=>{const e=document.createElement("div");e.className=cls;e.style.color=col;ov.append(e);return e};
 const lines=el=>{const R=document.createRange();R.selectNodeContents(el);const r0=box(el),out=[];
@@ -5565,13 +5566,15 @@ await tween(Math.max(120,(L1.r-L1.l)/sp),e=>{const x=L1.l+(L1.r-L1.l)*e;el.style
 k.remove()}
 el.style.clipPath="";c.busy=false;
 tween(260,e=>{f.style.opacity=gv.style.opacity=gh.style.opacity=h1e.style.opacity=h2e.style.opacity=String(1-e)}).catch(()=>{}).finally(()=>{f.remove();gv.remove();gh.remove();h1e.remove();h2e.remove()})};
-const stop=()=>{run.alive=false};
-const onKey=e=>{if(e.key==="Escape")stop()};
-ov.querySelector(".swx").onclick=stop;addEventListener("keydown",onKey);addEventListener("hashchange",stop);
-ov.querySelector(".swx").focus({preventScroll:true});
+let fin=0;const end=()=>{if(fin)return;fin=1;run.alive=false;cancelAnimationFrame(raf);T.forEach(([,el])=>{el.style.clipPath=""});ov.remove();UE.forEach(t=>removeEventListener(t,stop,true));removeEventListener("keydown",onKey,true);if(swRun===run)swRun=null;if(btn&&btn.isConnected)btn.focus({preventScroll:true})};run.end=end;
+const stop=()=>{if(run.alive){run.alive=false;end()}};
+// người học cuộn, chạm, bấm hay gõ phím là bỏ qua ngay, trang hiện đủ
+const UE=["wheel","touchstart","pointerdown"],onKey=e=>{if(!e.repeat)stop()};
+ov.querySelector(".swx").onclick=stop;UE.forEach(t=>addEventListener(t,stop,{capture:true,passive:true}));addEventListener("keydown",onKey,true);
+if(btn)ov.querySelector(".swx").focus({preventScroll:true});
 (async()=>{try{await wait(300);for(let i=0;i<T.length;i++)await build(i,T[i]);
 C.forEach((c,k)=>{c.busy=true;c.gx=k%2?W+60:-60;c.gy=c.y+(Math.random()-.5)*200});await wait(700)}catch(e){if(e!==STOP)console.error(e)}
-finally{run.alive=false;cancelAnimationFrame(raf);T.forEach(([,el])=>{el.style.clipPath=""});ov.remove();de.style.overflow=oldOv;removeEventListener("keydown",onKey);removeEventListener("hashchange",stop);swRun=null;if(btn.isConnected)btn.focus({preventScroll:true})}})()};
+finally{end()}})()};
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".swb");if(b)swarm(b)});
 // Tạm dừng hiệu ứng lặp vô hạn khi không ai nhìn thấy (khuất khỏi màn hình hoặc trong suốt), chạy lại khi thấy
 const animGate=()=>{if(document.hidden)return;const H=innerHeight;document.getAnimations().forEach(a=>{const ef=a.effect;if(!ef||ef.getTiming().iterations!==Infinity)return;const t=ef.target;if(!t||!t.isConnected||t.closest(".kfly2,.swo"))return;

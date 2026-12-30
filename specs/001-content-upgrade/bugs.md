@@ -65,3 +65,9 @@ Mức độ: cao (người học vấp hoặc học sai), vừa (khó dùng), th
 - B-18 (Mintoo tìm ra trên Windows): không thấy nút "Xem bầy dựng bài". Nguyên nhân: Windows tắt "Hiệu ứng hoạt ảnh" → trình duyệt báo giảm chuyển động → trang ẩn nút. Sửa: luôn hiện nút; ở chế độ giảm chuyển động con trỏ hiện sẵn, nhảy thẳng tới chỗ, không bay lượn. Chạy xong 5,2–5,5 s, trang trả lại nguyên vẹn.
 - B-19: báo "còn ẩn sau khi cuộn" lặp lại không phải báo nhầm. Cuộn quá nhanh hoặc nhảy thẳng xuống thì đoạn bị lướt qua không bao giờ được hiện. Sửa: đoạn đã nằm trên màn hình thì hiện luôn. Cuộn nhanh qua 4 bài: 47 → 0 đoạn ẩn.
 - `tools/check-code.js` 0 lỗi; `tools/audit.js` 32 trang × 6 tổ hợp: 0 lỗi.
+
+## Chốt (bầy con trỏ tự chạy mọi trang)
+
+- Thời gian cả màn: điện thoại 3,0–6,4 s, máy tính 3,1–7,3 s (Tra cứu ngắn nhất, Trang chủ dài nhất). Cuộn/chạm/bấm/phím bỏ qua ngay.
+- Điện thoại giả lập CPU chậm 4 lần + mạng chậm, trung vị 3 lượt, trước → sau: vẽ đầu ~580 → ~560 ms (không đổi); khối việc dài nhất 137–262 → 146–253 ms (không đổi); CLS 0 → 0; khung p95 16,8 ms; tiêu đề hiện đủ chậm thêm 4–6 s (đúng bằng thời lượng hiệu ứng, phần dưới vẫn đọc được ngay).
+- `tools/check-code.js` 0 lỗi; `tools/audit.js` 32 trang × 6 tổ hợp: 0 lỗi.
