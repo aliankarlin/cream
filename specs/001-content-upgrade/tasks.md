@@ -144,3 +144,11 @@ Theo yêu cầu "Làm bản gọn". Ý tưởng lấy từ mô tả công khai c
 - [X] T066 [US2] Viết lớp phủ trong `index.html`: 8 con trỏ (điện thoại) hoặc 10 (máy tính), màu lấy từ bảng màu bài (không vàng, không cam, không nâu), lần lượt kéo khung có nhãn kích thước, kẻ đường gióng, "gõ" đường dẫn, tiêu đề, đoạn giới thiệu, hiện hàng thẻ và thanh chọn bài; không nhạc; không sửa nội dung thật; chỉ dùng transform và clip-path, không blur hay bóng động per Constitution I, II, V
 - [X] T067 [US2] Thoát được bằng nút "Xong" và phím Esc, tự dừng khi đổi trang; trả lại trang nguyên vẹn (vị trí cuộn, tiêu điểm) per Constitution V
 - [X] T068 Kiểm tra: không lỗi trang, không tràn ngang, CLS vẫn 0, khung hình mượt trên điện thoại giả lập chậm; chạy `tools/audit.js` và `tools/check-code.js` per SC-001
+
+## Phase 12: Convergence (tối ưu lần hai)
+
+Theo yêu cầu "Xong nhớ tối ưu lại". Đo trên điện thoại giả lập CPU chậm 4 lần: khi trang đứng yên, các hiệu ứng CSS lặp vô hạn vẫn chạy cả khi đã cuộn khuất hoặc đang trong suốt (giữa bài 12: 895 ms CPU mỗi 5 s; trang chủ: khoảng 2 000 ms).
+
+- [X] T069 Tạm dừng hiệu ứng lặp vô hạn khi phần tử ra khỏi tầm nhìn (lề 150 px) hoặc trong suốt, chạy lại khi quay vào, trong `index.html`; không bỏ hiệu ứng nào per Constitution II, V (partial)
+- [X] T070 Cho các bản sao chữ bay (`.kfly2`) chỉ chạy hiệu ứng màu khi đang bay per Constitution II, V (partial)
+- [X] T071 Đo lại trước/sau: CPU khi đứng yên, khối việc dài nhất lúc mở, khung hình khi cuộn, CLS; chạy `tools/audit.js`, `tools/check-code.js` per SC-001

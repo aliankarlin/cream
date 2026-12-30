@@ -47,3 +47,10 @@ Mức độ: cao (người học vấp hoặc học sai), vừa (khó dùng), th
 - Hiệu ứng chạy khoảng 7,5 s (điện thoại) đến 9 s (máy tính); thoát bằng nút "Xong (Esc)", phím Esc hoặc đổi trang đều trả lại trang nguyên vẹn, tiêu điểm về nút.
 - Điện thoại giả lập CPU chậm 4 lần: 455 khung hình, trung vị 16,7 ms, chỉ 1 khung quá 33 ms; CLS 0. Bật giảm chuyển động thì không hiện nút.
 - `tools/check-code.js`: 247 chương trình, 0 lỗi. `tools/audit.js`: 1 báo "còn ẩn sau khi cuộn" ở bài 13 (máy tính, sáng) khi máy đang bận; chạy lại riêng 18 lượt không lặp lại, xếp là báo nhầm do thời gian đo.
+
+## Chốt (tối ưu lần hai)
+
+- B-16: hiệu ứng lặp vô hạn vẫn chạy khi đã cuộn khuất hoặc đang trong suốt (kể cả 4 bản sao chữ bay đứng chờ). Sửa: tạm dừng khi ra khỏi tầm nhìn, chạy lại khi quay vào; không bỏ hiệu ứng nào.
+- Điện thoại giả lập CPU chậm 4 lần, đứng yên 5 s ở giữa trang (3 lượt): trang chủ 872–965 → 215–249 ms; bài 12 824–894 → 4–5 ms; luyện tập 648–715 → 4–5 ms.
+- Hiệu ứng bầy con trỏ: 457 khung, không khung nào quá 17 ms; CLS 0.
+- `tools/check-code.js` 0 lỗi; `tools/audit.js` 32 trang × 6 tổ hợp, 0 lỗi.

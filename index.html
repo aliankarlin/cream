@@ -562,7 +562,7 @@ mark.kw0.kslot2::before,mark.kw0.kfly2::before{transform:skewX(-14deg) scaleX(1)
 mark.kw0.kslot2::after,mark.kw0.kfly2::after{animation:none;opacity:1}
 mark.kw0.kslot2.got::after{animation:kspark 1s ease-out}
 mark.kfly2{position:absolute;left:0;top:0;z-index:40;pointer-events:none;transform-origin:0 0;color:var(--ink);white-space:nowrap;opacity:0;will-change:transform;margin:0;transition:none}
-mark.kfly2.on{opacity:1}
+mark.kfly2.on{opacity:1}.kfly2:not(.on)::before{animation-play-state:paused}
 mark.kfly2.kt{z-index:39;opacity:.6;transition:none}
 mark.kfly2.kt.on{opacity:inherit}
 /* ===== Mở đầu bài học chiếm trọn màn hình ===== */
@@ -5561,6 +5561,12 @@ ov.querySelector(".swx").focus({preventScroll:true});
 C.forEach((c,k)=>{c.busy=true;c.gx=k%2?W+60:-60;c.gy=c.y+(Math.random()-.5)*200});await wait(700)}catch(e){if(e!==STOP)console.error(e)}
 finally{run.alive=false;cancelAnimationFrame(raf);T.forEach(([,el])=>{el.style.clipPath=""});ov.remove();de.style.overflow=oldOv;removeEventListener("keydown",onKey);removeEventListener("hashchange",stop);swRun=null;if(btn.isConnected)btn.focus({preventScroll:true})}})()};
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".swb");if(b)swarm(b)});
+// Tạm dừng hiệu ứng lặp vô hạn khi không ai nhìn thấy (khuất khỏi màn hình hoặc trong suốt), chạy lại khi thấy
+const animGate=()=>{if(document.hidden)return;const H=innerHeight;document.getAnimations().forEach(a=>{const ef=a.effect;if(!ef||ef.getTiming().iterations!==Infinity)return;const t=ef.target;if(!t||!t.isConnected||t.closest(".kfly2,.swo"))return;
+const r=t.getBoundingClientRect(),see=r.bottom>-150&&r.top<H+150&&r.width+r.height>0&&(t.checkVisibility?t.checkVisibility({opacityProperty:true,visibilityProperty:true}):parseFloat(getComputedStyle(t).opacity)>0);
+if(see){if(a.playState==="paused")a.play()}else if(a.playState==="running")a.pause()})};
+let gateT=0;const gateSoon=()=>{if(!gateT)gateT=setTimeout(()=>{gateT=0;animGate()},150)};
+addEventListener("scroll",gateSoon,{passive:true});addEventListener("resize",gateSoon);addEventListener("hashchange",()=>setTimeout(animGate,500));setInterval(animGate,2000);setTimeout(animGate,800);
 addEventListener("hashchange",route);
 route();
 }
