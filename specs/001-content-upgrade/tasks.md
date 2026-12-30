@@ -125,3 +125,13 @@ Rà soát độ đủ ý của 24 bài theo yêu cầu "kiểm tra lại toàn b
 - [X] T057 Bổ sung bài 4 trong `index.html`: thư viện `<cmath>` (sqrt, abs, floor, ceil, round, khác biệt round của Python) và in số thực với `fixed << setprecision(k)` (giống f"{x:.2f}"), kèm 2 bài tập, 3 câu kiểm tra, 1 lỗi hay gặp, 2 câu luyện tập; hiện cả trang chưa dạy định dạng số thực dù đề thi rất hay yêu cầu per FR-013, FR-033 (missing)
 - [X] T058 Thêm vào Tra cứu Python → C++ (nhóm Biến và phép tính) các dòng: in 2 chữ số thập phân, căn bậc hai, làm tròn xuống/lên per FR-023 (missing)
 - [X] T059 Bổ sung bài 8 trong `index.html`: phạm vi biến (cục bộ, toàn cục, biến toàn cục tự bằng 0, vì sao mảng lớn khai báo ngoài main), kèm 2 câu kiểm tra, 1 lỗi hay gặp, 1 câu luyện tập; các bài 7, 11, 14 đã dùng "ngoài main/toàn cục" mà chưa bài nào giải thích per FR-013 (partial)
+
+## Phase 10: Convergence
+
+Theo yêu cầu "Thêm priority_queue" và "tối ưu lại trang web". Đo trên GitHub Pages (CPU chậm 4 lần, khổ 390 px): cuộn mượt 60 khung/giây, nhưng trang chủ có CLS 0,617 (chân trang hiện ở y = 65 rồi bị đẩy xuống khi nội dung vẽ xong).
+
+- [X] T060 [US2] Thêm priority_queue vào bài 23 trong `index.html`: 1 đoạn giải thích (so với heapq của Python, greater<int>), 1 dấu hiệu, 1 bài tập (gộp đống chi phí nhỏ nhất), 2 câu kiểm tra, 1 lỗi hay gặp, 2 câu luyện tập, tô màu từ khóa priority_queue per FR-013, FR-020a (missing)
+- [X] T061 Thêm dòng "Hàng đợi ưu tiên" vào Tra cứu Python → C++ (nhóm Cấu trúc dữ liệu) per FR-023 (missing)
+- [X] T062 Giữ chỗ cho nội dung chính trước khi vẽ (`#app:empty{min-height:100vh}`) để chân trang không nhảy, đưa CLS trang chủ về dưới 0,1 per Constitution V (contradicts)
+- [X] T063 Thêm `preconnect` tới fonts.gstatic.com (crossorigin) để tải phông sớm hơn per Constitution V (partial)
+- [X] T064 Bỏ ép trình duyệt tính lại bố cục ở lần vẽ đầu của phần chạy từng dòng (chỉ chạy hiệu ứng nảy khi bấm bước) per Constitution V (partial)

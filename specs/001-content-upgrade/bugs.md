@@ -17,6 +17,8 @@ Mức độ: cao (người học vấp hoặc học sai), vừa (khó dùng), th
 | B-11 | Bài 11–24 | Mất hiệu ứng chữ bay vì danh sách từ khóa chỉ có cho bài 1–10 (chủ dự án phát hiện) | cao | Đã sửa (T054), thêm bước kiểm tra (T055) |
 | B-12 | Bài 4 | Cả trang chưa dạy in số thực với số chữ số thập phân cố định (fixed, setprecision) và các hàm <cmath>, dù đề thi rất hay yêu cầu | vừa | Đã bổ sung: 2 đoạn giải thích, 2 bài tập, 3 câu kiểm tra, 1 lỗi hay gặp, 2 câu luyện tập, 3 dòng tra cứu (T057, T058) |
 | B-13 | Bài 8 | Chưa giải thích phạm vi biến (cục bộ, toàn cục) dù bài 7, 11, 14 đã dùng "khai báo ngoài main" | thấp | Đã bổ sung: 1 đoạn giải thích, 2 câu kiểm tra, 1 lỗi hay gặp, 1 câu luyện tập (T059) |
+| B-14 | Trang chủ, điện thoại, mạng chậm | Chân trang hiện ngay dưới menu rồi bị đẩy xuống khi nội dung vẽ xong, CLS 0,617 | cao | Đã sửa: giữ chỗ cho nội dung chính, CLS về 0 (T062) |
+| B-15 | Bài 23 | Chưa có priority_queue cho các bài tham lam cần lấy nhỏ nhất/lớn nhất liên tục | vừa | Đã bổ sung (T060, T061) |
 
 ## Chốt (đợt 5)
 
@@ -32,4 +34,10 @@ Mức độ: cao (người học vấp hoặc học sai), vừa (khó dùng), th
 ## Chốt (rà soát độ đủ ý)
 
 - `tools/check-code.js`: 24 bài, 197 câu kiểm tra, 110 lỗi hay gặp, 100 bài tập, 24 thử thách, 130 câu luyện tập, 51 dòng tra cứu; 245 chương trình chạy, 0 lỗi.
+- `tools/audit.js`: 32 trang × 6 tổ hợp, 0 lỗi.
+
+## Chốt (tối ưu và priority_queue)
+
+- CLS trang chủ (điện thoại, mạng chậm, CPU chậm 4 lần): 0,617 → 0. Khối việc dài nhất khi mở bài 24: khoảng 300 → 260 ms (CPU chậm 4 lần).
+- `tools/check-code.js`: 199 câu kiểm tra, 111 lỗi hay gặp, 101 bài tập, 132 câu luyện tập, 52 dòng tra cứu; 247 chương trình chạy, 0 lỗi.
 - `tools/audit.js`: 32 trang × 6 tổ hợp, 0 lỗi.
