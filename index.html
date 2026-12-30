@@ -1044,7 +1044,8 @@ int main() {
 }`,w:"Đổi mọi thứ ra một đơn vị nhỏ nhất (phút) rồi mới tính là mẹo dùng cho mọi bài giờ, phút, giây."}},
 {id:"bai-4",t:"Toán tử và phép tính",min:25,desc:"Chia nguyên, chia dư, ép kiểu",fig:"f4",wg:"candy",
 intro:"C++ tính toán gần giống Python, trừ một bẫy lớn: dấu / giữa hai số nguyên là phép chia nguyên.",
-more:["Khi cả hai số đều nguyên, C++ chỉ giữ phần thương và bỏ phần dư. Đây chính là phép <code>//</code> của Python. Muốn có kết quả thập phân, ít nhất một số phải là số thực: <code>7.0 / 2</code> hoặc <code>(double)7 / 2</code>.","Phép <code>%</code> cho phần dư và cực kỳ hay dùng: kiểm tra chẵn lẻ (<code>n % 2</code>), lấy chữ số cuối (<code>n % 10</code>), kiểm tra chia hết. Một khác biệt nhỏ: với số âm, C++ cho <code>-7 / 2 = -3</code> còn Python <code>-7 // 2 = -4</code>.","Giống toán, C++ có <b>thứ tự ưu tiên</b>: <code>* / %</code> làm trước <code>+ -</code>, cùng mức thì làm từ trái sang phải. Vì vậy <code>2 + 3 * 4</code> bằng 14, còn <code>9 / 2 * 2</code> bằng 8 chứ không phải 9 (vì 9 / 2 = 4 làm trước). Khi không chắc, cứ thêm ngoặc tròn. Một mẹo khác: <code>x++</code> và <code>x += 1</code> giống nhau khi đứng riêng một dòng, nên người mới cứ dùng kiểu nào dễ đọc hơn."],
+more:["Khi cả hai số đều nguyên, C++ chỉ giữ phần thương và bỏ phần dư. Đây chính là phép <code>//</code> của Python. Muốn có kết quả thập phân, ít nhất một số phải là số thực: <code>7.0 / 2</code> hoặc <code>(double)7 / 2</code>.","Phép <code>%</code> cho phần dư và cực kỳ hay dùng: kiểm tra chẵn lẻ (<code>n % 2</code>), lấy chữ số cuối (<code>n % 10</code>), kiểm tra chia hết. Một khác biệt nhỏ: với số âm, C++ cho <code>-7 / 2 = -3</code> còn Python <code>-7 // 2 = -4</code>.","Giống toán, C++ có <b>thứ tự ưu tiên</b>: <code>* / %</code> làm trước <code>+ -</code>, cùng mức thì làm từ trái sang phải. Vì vậy <code>2 + 3 * 4</code> bằng 14, còn <code>9 / 2 * 2</code> bằng 8 chứ không phải 9 (vì 9 / 2 = 4 làm trước). Khi không chắc, cứ thêm ngoặc tròn. Một mẹo khác: <code>x++</code> và <code>x += 1</code> giống nhau khi đứng riêng một dòng, nên người mới cứ dùng kiểu nào dễ đọc hơn.","<b>Thư viện toán <code>&lt;cmath&gt;</code></b> có sẵn các hàm như module <code>math</code> của Python: <code>sqrt(x)</code> căn bậc hai, <code>abs(x)</code> trị tuyệt đối, <code>floor(x)</code> làm tròn xuống, <code>ceil(x)</code> làm tròn lên, <code>round(x)</code> làm tròn gần nhất. Chúng trả về số thực, muốn số nguyên thì gán vào biến <code>int</code> hoặc ép <code>(int)</code>. Hai chỗ dễ nhầm: <code>floor(-2.5)</code> là -3 chứ không phải -2, vì làm tròn xuống là đi về phía âm (Python cũng vậy); còn <code>round(2.5)</code> trong C++ ra 3, trong khi Python ra 2.",
+"<b>In số thực cho đẹp</b>: mặc định <code>cout</code> in tối đa 6 chữ số có nghĩa, nên <code>10.0 / 3</code> ra 3.33333 và 1234567.0 ra 1.23457e+06. Đề hay yêu cầu “in kết quả với 2 chữ số sau dấu phẩy”: thêm <code>#include &lt;iomanip&gt;</code> rồi viết <code>cout &lt;&lt; fixed &lt;&lt; setprecision(2) &lt;&lt; x;</code>, giống <code>f\"{x:.2f}\"</code> của Python. Thiếu <code>fixed</code> thì <code>setprecision(2)</code> lại đếm 2 chữ số có nghĩa: 3.14159 thành 3.1. Chỉ cần viết một lần, mọi số thực in sau đó đều theo cách này."],
 py:R`print(7 // 2)   # 3
 print(7 / 2)    # 3.5
 print(2 ** 3)   # 8
@@ -1057,14 +1058,17 @@ int x = 5;
 x++;                 // tang 1`,
 dif:["<code>/</code> giữa hai int trong C++ giống <code>//</code> của Python.","C++ không có <code>**</code>: dùng <code>pow(a, b)</code> trong <code>&lt;cmath&gt;</code> hoặc tự nhân.","<code>and / or / not</code> viết thành <code>&amp;&amp; / || / !</code>.","C++ có <code>x++</code> và <code>x--</code> để tăng, giảm 1."],
 ana:"Chia 17 cái kẹo cho 5 bạn: mỗi bạn được 3 cái, đó là <code>17 / 5</code>. Còn thừa 2 cái không chia được, đó là <code>17 % 5</code>. Kéo thanh trượt để thử với số khác.",
-keys:["<code>+ - * /</code>; <code>%</code> lấy phần dư.","<code>17 / 5 = 3</code> vì cả hai là int.","<code>x += 3</code> nghĩa là <code>x = x + 3</code>.","So sánh <code>== != &lt; &gt; &lt;= &gt;=</code>; logic <code>&amp;&amp; || !</code>."],
+keys:["<code>+ - * /</code>; <code>%</code> lấy phần dư.","<code>17 / 5 = 3</code> vì cả hai là int.","<code>x += 3</code> nghĩa là <code>x = x + 3</code>.","So sánh <code>== != &lt; &gt; &lt;= &gt;=</code>; logic <code>&amp;&amp; || !</code>.","<code>&lt;cmath&gt;</code>: sqrt, abs, floor (xuống), ceil (lên), round.",
+"2 chữ số thập phân: <code>cout &lt;&lt; fixed &lt;&lt; setprecision(2) &lt;&lt; x;</code> (cần <code>&lt;iomanip&gt;</code>)."],
 err:[[R`double tb = (7 + 8) / 2;`,R`double tb = (7 + 8) / 2.0;`,"15 / 2 chia nguyên ra 7 rồi mới gán, tb = 7 chứ không phải 7.5."],[R`int x = 2 ** 3;`,R`int x = 2 * 2 * 2;`,"C++ không có **."],[R`int x = 3;
 cout << x ^ 2;`,R`int x = 3;
 cout << x * x;`,"^ không phải lũy thừa mà là phép XOR trên bit. Bình phương thì nhân x * x."],
 [R`int a = 7, b = 2;
 double tb = a / b;`,R`int a = 7, b = 2;
 double tb = (double)a / b;`,"a / b chia nguyên ra 3 trước khi gán. Ép một số sang double trước khi chia."],
-[R`if (n % 2 == 1) cout << "le";  // n = -3`,R`if (n % 2 != 0) cout << "le";`,"Với số âm, -3 % 2 bằng -1 chứ không phải 1. Kiểm tra lẻ bằng != 0 thì đúng cả với số âm."]],
+[R`if (n % 2 == 1) cout << "le";  // n = -3`,R`if (n % 2 != 0) cout << "le";`,"Với số âm, -3 % 2 bằng -1 chứ không phải 1. Kiểm tra lẻ bằng != 0 thì đúng cả với số âm."],[R`double x = 3.14159;
+cout << setprecision(2) << x;`,R`double x = 3.14159;
+cout << fixed << setprecision(2) << x;`,"Thiếu fixed thì setprecision(2) đếm 2 chữ số có nghĩa và in ra 3.1. Thêm fixed mới được 2 chữ số sau dấu phẩy: 3.14."]],
 code:R`#include <iostream>
 using namespace std;
 
@@ -1088,7 +1092,9 @@ qz:[["7 / 2 (hai số int) bằng bao nhiêu?",["3.5","3","4","2"],1,"Chia nguy�
 ["(double)7 / 2 bằng bao nhiêu?",["3","3.5","4","3.0 rồi mới chia"],1,"Ép 7 thành số thực trước, nên phép chia là chia số thực, ra 3.5."],
 ["x = 10; x %= 4; thì x bằng?",["2","2.5","40","6"],0,"x %= 4 nghĩa là x = x % 4, 10 chia 4 dư 2."],
 ["Biểu thức !(5 > 3) có giá trị?",["true (1)","false (0)","5","Báo lỗi"],1,"5 > 3 đúng, dấu ! đảo lại thành sai."],
-["Python viết x ** 2. Cách nào trong C++ cho đúng số nguyên x bình phương?",["x ** 2","x ^ 2","x * x","x²"],2,"C++ không có **. Dấu ^ là phép khác (XOR), không phải lũy thừa. Tự nhân x * x là an toàn nhất."]],
+["Python viết x ** 2. Cách nào trong C++ cho đúng số nguyên x bình phương?",["x ** 2","x ^ 2","x * x","x²"],2,"C++ không có **. Dấu ^ là phép khác (XOR), không phải lũy thừa. Tự nhân x * x là an toàn nhất."],["Muốn in x = 3.14159 thành 3.14, viết thế nào?",["cout << setprecision(2) << x;","cout << fixed << setprecision(2) << x;","cout << round(x, 2);","cout << x:.2f;"],1,"Cần cả fixed: fixed bảo đếm chữ số sau dấu phẩy, setprecision(2) bảo lấy 2 chữ số."],
+["floor(-2.5) bằng bao nhiêu?",["-2","-3","-2.5","2"],1,"floor làm tròn xuống, tức là về phía âm, nên -2.5 thành -3."],
+["sqrt(25) trả về gì?",["Số nguyên 5","Số thực 5","Chuỗi \"5\"","Báo lỗi vì thiếu dấu chấm"],1,"Các hàm trong <cmath> trả về số thực. Gán vào int thì mới thành số nguyên."]],
 ex:"Nhập một số giây (ví dụ 3725), đổi ra dạng giờ:phút:giây (1:2:5).",
 sol:R`#include <iostream>
 using namespace std;
@@ -1151,6 +1157,29 @@ int main() {
     int n;
     cin >> n;
     cout << (n + 1) / 2 << endl;
+    return 0;
+}`},{t:"Nhập bán kính r (số thực) của hình tròn. In chu vi và diện tích trên một dòng, mỗi số có đúng 2 chữ số sau dấu phẩy. Lấy π = 3.14159265.",inp:"2\n",w:"Viết fixed &lt;&lt; setprecision(2) một lần trước khi in. Với r = 2 phải ra 12.57 12.57.",sol:R`#include <iostream>
+#include <iomanip>
+using namespace std;
+
+int main() {
+    double r;
+    cin >> r;
+    const double PI = 3.14159265;
+    cout << fixed << setprecision(2);
+    cout << 2 * PI * r << " " << PI * r * r << endl;
+    return 0;
+}`},
+{t:"Nhập tọa độ hai điểm (x1, y1) và (x2, y2), đều là số nguyên. In khoảng cách giữa chúng với đúng 3 chữ số sau dấu phẩy. Ví dụ 1 2 4 6 cho 5.000.",inp:"1 2 4 6\n",w:"Khoảng cách là sqrt((x2 − x1)² + (y2 − y1)²). Bình phương thì tự nhân, không dùng ^.",sol:R`#include <iostream>
+#include <iomanip>
+#include <cmath>
+using namespace std;
+
+int main() {
+    int x1, y1, x2, y2;
+    cin >> x1 >> y1 >> x2 >> y2;
+    int dx = x2 - x1, dy = y2 - y1;
+    cout << fixed << setprecision(3) << sqrt(dx * dx + dy * dy) << endl;
     return 0;
 }`}],
 ch:{t:"Nhập một số nguyên dương có đúng 4 chữ số (ví dụ <code>2026</code>). In ra số đảo ngược của nó (<code>6202</code>), chỉ dùng phép tính, chưa dùng vòng lặp.",inp:"2026\n",out:"6202\n",hints:["Tách bốn chữ số: hàng nghìn n / 1000, hàng trăm n / 100 % 10, hàng chục n / 10 % 10, hàng đơn vị n % 10.","Ghép ngược lại: đơn vị × 1000 + chục × 100 + trăm × 10 + nghìn."],sol:R`#include <iostream>
@@ -1647,7 +1676,7 @@ int main() {
 }`,w:"Chỉ một vòng lặp O(n). Ý tưởng giữ trạng thái \"đoạn tốt nhất kết thúc tại i\" sẽ quay lại ở bài Quy hoạch động."}},
 {id:"bai-8",t:"Hàm",min:25,desc:"Tham số, return, void",fig:"f8",
 intro:"Hàm gói một đoạn code thành một khối có tên, gọi lại bao nhiêu lần cũng được. Giống def trong Python, nhưng phải ghi rõ kiểu.",
-more:["Hàm nhận đầu vào (tham số), xử lý, rồi trả ra kết quả bằng <code>return</code>. Trong C++, bạn ghi rõ kiểu của từng tham số và kiểu của kết quả, như dán nhãn trên cửa vào và cửa ra của cỗ máy.","Khi gọi hàm, giá trị được <b>chép</b> vào tham số. Hàm làm việc với bản chép đó, nên sửa tham số bên trong hàm không ảnh hưởng biến bên ngoài. Bài 10 sẽ chỉ cách thay đổi điều này.","Một hàm có thể gọi một hàm khác, và <code>return</code> kết thúc hàm <b>ngay lập tức</b>, kể cả khi đang ở giữa vòng lặp. Mẹo này giúp viết hàm kiểm tra rất gọn: gặp trường hợp sai thì <code>return false;</code> luôn, đi hết vòng lặp mà không sai thì <code>return true;</code>. Chia bài toán thành nhiều hàm nhỏ, mỗi hàm làm một việc và có tên nói rõ việc đó, giúp code dễ đọc và dễ tìm lỗi hơn nhiều so với viết tất cả trong main."],
+more:["Hàm nhận đầu vào (tham số), xử lý, rồi trả ra kết quả bằng <code>return</code>. Trong C++, bạn ghi rõ kiểu của từng tham số và kiểu của kết quả, như dán nhãn trên cửa vào và cửa ra của cỗ máy.","Khi gọi hàm, giá trị được <b>chép</b> vào tham số. Hàm làm việc với bản chép đó, nên sửa tham số bên trong hàm không ảnh hưởng biến bên ngoài. Bài 10 sẽ chỉ cách thay đổi điều này.","Một hàm có thể gọi một hàm khác, và <code>return</code> kết thúc hàm <b>ngay lập tức</b>, kể cả khi đang ở giữa vòng lặp. Mẹo này giúp viết hàm kiểm tra rất gọn: gặp trường hợp sai thì <code>return false;</code> luôn, đi hết vòng lặp mà không sai thì <code>return true;</code>. Chia bài toán thành nhiều hàm nhỏ, mỗi hàm làm một việc và có tên nói rõ việc đó, giúp code dễ đọc và dễ tìm lỗi hơn nhiều so với viết tất cả trong main.","<b>Phạm vi của biến</b>: biến khai báo bên trong một cặp ngoặc nhọn chỉ sống trong cặp ngoặc đó, gọi là biến cục bộ. Biến <code>i</code> của <code>for (int i = 0; …)</code> hết vòng lặp là mất. Biến khai báo ngoài mọi hàm, thường ở ngay trên <code>main</code>, là biến toàn cục: hàm nào cũng đọc và sửa được, và nếu không gán thì tự bằng 0, khác biến cục bộ chứa giá trị rác. Python muốn sửa biến toàn cục phải viết <code>global</code>, C++ thì không cần. Trong thi, mảng lớn như <code>int a[1000005];</code> hay khai báo toàn cục vì vậy: tự bằng 0 và không bị giới hạn chỗ trong hàm. Nhưng đừng dùng tràn lan: hàm nhận tham số và trả về bằng return thì dễ đọc, dễ kiểm tra hơn."],
 py:R`def binh_phuong(x):
     return x * x
 
@@ -1662,7 +1691,7 @@ void chao(string ten) {
 }`,
 dif:["<code>def</code> được thay bằng kiểu trả về: <code>int</code>, <code>double</code>, <code>string</code>…","Hàm không trả về gì có kiểu <code>void</code>.","Mỗi tham số phải có kiểu riêng: <code>(int a, int b)</code>.","Hàm phải được viết phía trên chỗ gọi nó (hoặc khai báo trước)."],
 ana:"Hàm giống máy xay sinh tố: bỏ nguyên liệu vào (tham số), bấm nút (gọi hàm), nhận về ly sinh tố (giá trị trả về). Dùng máy không cần biết bên trong nó chạy thế nào.",
-keys:["Cú pháp: <code>kiểuTrảVề tênHàm(tham số) { ... }</code>","<code>return</code> trả kết quả và kết thúc hàm ngay.","Hàm không trả về gì có kiểu <code>void</code>.","Biến bên trong hàm biến mất khi hàm chạy xong."],
+keys:["Cú pháp: <code>kiểuTrảVề tênHàm(tham số) { ... }</code>","<code>return</code> trả kết quả và kết thúc hàm ngay.","Hàm không trả về gì có kiểu <code>void</code>.","Biến bên trong hàm biến mất khi hàm chạy xong.","Biến trong { } chỉ sống trong cặp ngoặc đó; biến ngoài mọi hàm là toàn cục và tự bằng 0."],
 err:[[R`int tong(int a, b)`,R`int tong(int a, int b)`,"Mỗi tham số phải có kiểu riêng."],[R`int gapDoi(int x) {
     x * 2;
 }`,R`int gapDoi(int x) {
@@ -1679,7 +1708,14 @@ int main() {
 }`,R`bool chan(int n) {
     if (n % 2 == 0) return true;
     return false;
-}`,"Với n lẻ, hàm chạy hết mà không có return, kết quả là rác. g++ cảnh báo control reaches end of non-void function."]],
+}`,"Với n lẻ, hàm chạy hết mà không có return, kết quả là rác. g++ cảnh báo control reaches end of non-void function."],[R`for (int i = 0; i < n; i++) {
+    if (a[i] == x) break;
+}
+cout << i;`,R`int i = 0;
+for (; i < n; i++) {
+    if (a[i] == x) break;
+}
+cout << i;`,"i khai báo trong for đã mất khi vòng lặp kết thúc, g++ báo i chưa khai báo. Muốn biết vòng lặp dừng ở đâu thì khai báo i bên ngoài."]],
 code:R`#include <iostream>
 #include <string>
 using namespace std;
@@ -1704,7 +1740,8 @@ qz:[["Hàm không trả về giá trị nào có kiểu gì?",["int","void","Non
 ["void inDong() { cout << \"-\"; } Gọi int k = inDong(); thì sao?",["k = 0","k = \"-\"","Báo lỗi vì hàm void không trả về gì","k bằng giá trị rác"],2,"Hàm void không có giá trị để gán."],
 ["Trong một hàm, câu lệnh nằm ngay sau return (cùng khối) thì sao?",["Vẫn chạy","Không bao giờ chạy","Chạy hai lần","Báo lỗi biên dịch"],1,"return kết thúc hàm ngay, các dòng phía sau bị bỏ qua."],
 ["Biến khai báo bên trong hàm f thì main có dùng được không?",["Có","Không, nó chỉ sống trong f","Có, nếu cùng tên","Chỉ khi f là void"],1,"Biến cục bộ chỉ tồn tại trong hàm chứa nó."],
-["Viết hàm ở dưới main mà không khai báo trước thì sao?",["Chạy bình thường","g++ báo lỗi chưa khai báo khi main gọi hàm","Hàm chạy chậm hơn","Chỉ lỗi với hàm void"],1,"C++ đọc từ trên xuống, nên hàm phải được viết hoặc khai báo trước chỗ gọi."]],
+["Viết hàm ở dưới main mà không khai báo trước thì sao?",["Chạy bình thường","g++ báo lỗi chưa khai báo khi main gọi hàm","Hàm chạy chậm hơn","Chỉ lỗi với hàm void"],1,"C++ đọc từ trên xuống, nên hàm phải được viết hoặc khai báo trước chỗ gọi."],["int dem; viết ngoài mọi hàm, chưa gán gì. Trong main in dem ra được gì?",["0","Một số rác","Báo lỗi","1"],0,"Biến toàn cục tự được gán 0. Chỉ biến cục bộ chưa gán mới chứa giá trị rác."],
+["for (int i = 0; i < 3; i++) {} rồi cout << i; ngay sau vòng lặp. Chuyện gì xảy ra?",["In 3","In 2","Báo lỗi vì i không còn tồn tại","In 0"],2,"i khai báo trong for chỉ sống trong vòng lặp. Muốn dùng i sau đó thì khai báo i trước vòng lặp."]],
 ex:"Viết hàm ucln(a, b) tìm ước chung lớn nhất bằng thuật toán Euclid, rồi in ucln(12, 18).",
 sol:R`#include <iostream>
 using namespace std;
@@ -5074,11 +5111,20 @@ for (char c : s) {
 }
 tong += so;
 cout << tong;`,o:["15","123","6","12"],a:0,w:"Hai số là 12 và 3."},
-{b:21,k:"mc",q:"Xâu độ dài 4 có bao nhiêu xâu con liên tiếp khác rỗng (tính cả trùng nhau)?",o:["10","4","16","6"],a:0,w:"n(n + 1) / 2 = 4 · 5 / 2 = 10."}
+{b:21,k:"mc",q:"Xâu độ dài 4 có bao nhiêu xâu con liên tiếp khác rỗng (tính cả trùng nhau)?",o:["10","4","16","6"],a:0,w:"n(n + 1) / 2 = 4 · 5 / 2 = 10."},
+{b:4,k:"out",q:"Đoạn code in ra gì?",c:R`double x = 7.0 / 3;
+cout << fixed << setprecision(3) << x;`,o:["2.333","2.33","2.3333","2"],a:0,w:"fixed và setprecision(3): đúng 3 chữ số sau dấu phẩy."},
+{b:4,k:"mc",q:"Hàm nào làm tròn lên, ví dụ 2.1 thành 3?",o:["ceil","floor","round","abs"],a:0,w:"ceil là làm tròn lên (trần), floor là làm tròn xuống (sàn)."},
+{b:8,k:"out",q:"Đoạn code in ra gì?",c:R`int dem;
+void tang() { dem++; }
+int main() {
+    tang(); tang(); tang();
+    cout << dem;
+}`,o:["3","0","Một số rác","Báo lỗi"],a:0,w:"dem là biến toàn cục nên bắt đầu bằng 0, ba lần gọi tang() cộng thành 3."}
 ];
 
 const CHEAT=[["Cơ bản"],["In ra","print(\"Hi\")","cout << \"Hi\" << endl;","Cần #include <iostream>"],["In nhiều giá trị","print(a, b)","cout << a << \" \" << b;","Tự chèn dấu cách"],["Nhập một số","n = int(input())","int n; cin >> n;","cin tự chuyển kiểu"],["Nhập cả dòng","s = input()","getline(cin, s);",""],["Ghi chú","# ghi chú","// ghi chú",""],["Khối lệnh","thụt lề","{ ... }","Mỗi lệnh kết thúc bằng ;"],
-["Biến và phép tính"],["Số nguyên","x = 5","int x = 5;","long long cho số lớn"],["Số thực","y = 1.5","double y = 1.5;",""],["Đúng / sai","True / False","true / false","Viết thường"],["Chia lấy nguyên","a // b","a / b","Khi a, b đều là int"],["Chia số thực","a / b","(double)a / b",""],["Lũy thừa","a ** b","pow(a, b)","#include <cmath>"],["Và / hoặc / không","and, or, not","&&, ||, !",""],["Tăng 1","x += 1","x++;",""],
+["Biến và phép tính"],["Số nguyên","x = 5","int x = 5;","long long cho số lớn"],["Số thực","y = 1.5","double y = 1.5;",""],["Đúng / sai","True / False","true / false","Viết thường"],["Chia lấy nguyên","a // b","a / b","Khi a, b đều là int"],["Chia số thực","a / b","(double)a / b",""],["Lũy thừa","a ** b","pow(a, b)","#include <cmath>"],["In 2 chữ số thập phân","print(f\"{x:.2f}\")","cout << fixed << setprecision(2) << x;","#include <iomanip>"],["Căn bậc hai","math.sqrt(x)","sqrt(x)","#include <cmath>"],["Làm tròn xuống / lên","math.floor(x) / math.ceil(x)","floor(x) / ceil(x)","round(2.5) của C++ ra 3, Python ra 2"],["Và / hoặc / không","and, or, not","&&, ||, !",""],["Tăng 1","x += 1","x++;",""],
 ["Điều khiển"],["Rẽ nhánh","if / elif / else","if / else if / else","Điều kiện trong ( )"],["Lặp n lần","for i in range(n):","for (int i = 0; i < n; i++)",""],["Lặp từ a đến b-1","for i in range(a, b):","for (int i = a; i < b; i++)",""],["Duyệt danh sách","for x in a:","for (int x : a)",""],["Lặp có điều kiện","while n > 0:","while (n > 0) { }",""],
 ["Danh sách và chuỗi"],["Tạo danh sách","a = []","vector<int> a;","#include <vector>"],["Thêm vào cuối","a.append(x)","a.push_back(x);",""],["Độ dài","len(a)","a.size()","Chuỗi: s.length()"],["Phần tử cuối","a[-1]","a.back()","Không có chỉ số âm"],["Sắp xếp","a.sort()","sort(a.begin(), a.end());","#include <algorithm>"],["Lớn nhất của hai số","max(a, b)","max(a, b)","#include <algorithm>"],["Cắt chuỗi","s[i:j]","s.substr(i, j - i)","Tham số 2 là độ dài"],
 ["Hàm"],["Hàm trả về","def f(x): return x * 2","int f(int x) { return x * 2; }","Ghi rõ kiểu"],["Hàm không trả về","def chao(): print(\"Hi\")","void chao() { cout << \"Hi\"; }",""],["Sửa biến qua hàm","(không làm được với số)","void f(int &x)","Dùng tham chiếu"],

@@ -117,3 +117,11 @@ Rà soát bằng mắt 128 ảnh chụp (điện thoại 390 px và máy tính 1
 - [X] T054 Thêm từ khóa chữ bay cho bài 11–24 vào `KEYW` trong `index.html` (mỗi từ nằm trong tên bài) để hiệu ứng chữ bay ở phần Hình dung chạy như bài 1–10 per Constitution II (contradicts)
 - [X] T055 Thêm vào `tools/check-code.js` bước báo lỗi khi bài thiếu từ khóa chữ bay per Constitution II (partial)
 - [X] T056 Cho `tools/audit.js` chờ đủ thời gian hiệu ứng hiện dần (1,5 s) trước khi đo, tránh báo nhầm "còn ẩn sau khi cuộn" per SC-001 (partial)
+
+## Phase 9: Convergence
+
+Rà soát độ đủ ý của 24 bài theo yêu cầu "kiểm tra lại toàn bộ bài học xem đã đủ ý chưa". Cấu trúc mọi bài đã đủ FR-010…FR-014, FR-020a; khoảng trống nằm ở nội dung bài nền tảng.
+
+- [X] T057 Bổ sung bài 4 trong `index.html`: thư viện `<cmath>` (sqrt, abs, floor, ceil, round, khác biệt round của Python) và in số thực với `fixed << setprecision(k)` (giống f"{x:.2f}"), kèm 2 bài tập, 3 câu kiểm tra, 1 lỗi hay gặp, 2 câu luyện tập; hiện cả trang chưa dạy định dạng số thực dù đề thi rất hay yêu cầu per FR-013, FR-033 (missing)
+- [X] T058 Thêm vào Tra cứu Python → C++ (nhóm Biến và phép tính) các dòng: in 2 chữ số thập phân, căn bậc hai, làm tròn xuống/lên per FR-023 (missing)
+- [X] T059 Bổ sung bài 8 trong `index.html`: phạm vi biến (cục bộ, toàn cục, biến toàn cục tự bằng 0, vì sao mảng lớn khai báo ngoài main), kèm 2 câu kiểm tra, 1 lỗi hay gặp, 1 câu luyện tập; các bài 7, 11, 14 đã dùng "ngoài main/toàn cục" mà chưa bài nào giải thích per FR-013 (partial)

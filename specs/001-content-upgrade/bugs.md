@@ -15,6 +15,8 @@ Mức độ: cao (người học vấp hoặc học sai), vừa (khó dùng), th
 | B-09 | Thanh chọn bài (mọi bài, luyện tập) | Tên bài dưới vòng tròn chồng lên nhau ("ChuẩnChương"), tên dài xếp thành cột 6–7 dòng, bị cắt ở mép; điện thoại và máy tính | cao | Đã sửa (T051); máy kiểm tra cũ không bắt được vì không có tràn ngang, đã thêm bước kiểm tra (T053) |
 | B-10 | Kiểm tra trong bài, máy tính | 4 đáp án xếp 3 + 1, lẻ một ô | thấp | Đã sửa: 2 × 2 (T052) |
 | B-11 | Bài 11–24 | Mất hiệu ứng chữ bay vì danh sách từ khóa chỉ có cho bài 1–10 (chủ dự án phát hiện) | cao | Đã sửa (T054), thêm bước kiểm tra (T055) |
+| B-12 | Bài 4 | Cả trang chưa dạy in số thực với số chữ số thập phân cố định (fixed, setprecision) và các hàm <cmath>, dù đề thi rất hay yêu cầu | vừa | Đã bổ sung: 2 đoạn giải thích, 2 bài tập, 3 câu kiểm tra, 1 lỗi hay gặp, 2 câu luyện tập, 3 dòng tra cứu (T057, T058) |
+| B-13 | Bài 8 | Chưa giải thích phạm vi biến (cục bộ, toàn cục) dù bài 7, 11, 14 đã dùng "khai báo ngoài main" | thấp | Đã bổ sung: 1 đoạn giải thích, 2 câu kiểm tra, 1 lỗi hay gặp, 1 câu luyện tập (T059) |
 
 ## Chốt (đợt 5)
 
@@ -25,4 +27,9 @@ Mức độ: cao (người học vấp hoặc học sai), vừa (khó dùng), th
 ## Chốt (sau rà soát hội tụ)
 
 - `tools/check-code.js`: 24 bài, 192 câu kiểm tra, 108 lỗi hay gặp, 98 bài tập, 24 thử thách, 127 câu luyện tập; 241 chương trình chạy, 0 lỗi.
+- `tools/audit.js`: 32 trang × 6 tổ hợp, 0 lỗi.
+
+## Chốt (rà soát độ đủ ý)
+
+- `tools/check-code.js`: 24 bài, 197 câu kiểm tra, 110 lỗi hay gặp, 100 bài tập, 24 thử thách, 130 câu luyện tập, 51 dòng tra cứu; 245 chương trình chạy, 0 lỗi.
 - `tools/audit.js`: 32 trang × 6 tổ hợp, 0 lỗi.
