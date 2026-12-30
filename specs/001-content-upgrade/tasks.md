@@ -152,3 +152,11 @@ Theo yêu cầu "Xong nhớ tối ưu lại". Đo trên điện thoại giả l�
 - [X] T069 Tạm dừng hiệu ứng lặp vô hạn khi phần tử ra khỏi tầm nhìn (lề 150 px) hoặc trong suốt, chạy lại khi quay vào, trong `index.html`; không bỏ hiệu ứng nào per Constitution II, V (partial)
 - [X] T070 Cho các bản sao chữ bay (`.kfly2`) chỉ chạy hiệu ứng màu khi đang bay per Constitution II, V (partial)
 - [X] T071 Đo lại trước/sau: CPU khi đứng yên, khối việc dài nhất lúc mở, khung hình khi cuộn, CLS; chạy `tools/audit.js`, `tools/check-code.js` per SC-001
+
+## Phase 13: Convergence (thanh cuộn thanh mục)
+
+Mintoo báo trên Windows: dưới thanh mục của bài (Hình dung … Thử thách) hiện thanh cuộn ngang xám to, xấu. Tái hiện khi bật thanh cuộn kiểu cổ điển: cao 10 px.
+
+- [X] T072 Ẩn thanh cuộn của `.toc` trong `index.html` (Chrome/Edge/Firefox), giữ vuốt trên điện thoại per Constitution I, V (contradicts)
+- [X] T073 Báo còn mục bằng mờ dần ở mép, cho cuộn ngang bằng bánh xe chuột (hết mục thì trả lại cuộn trang) và kéo chuột, bấm mục vẫn nhảy đúng per Constitution V (missing)
+- [X] T074 Kiểm tra: thanh cuộn 0 px (trước 10 px) ở 390/900 px, sáng/tối; `tools/audit.js`, `tools/check-code.js` per SC-001

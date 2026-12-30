@@ -177,6 +177,8 @@ nav.side a.done i{background:var(--ok);border-color:var(--ok);color:light-dark(#
 .side h4{font-size:13px;color:var(--mute);margin:4px 12px;font-weight:500}
 .reset{margin:14px 12px;background:none;border:0;color:var(--mute);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;text-align:left;padding:0}
 .toc{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+.toc{scrollbar-width:none;overscroll-behavior-x:contain}.toc::-webkit-scrollbar{display:none}.toc.drag{cursor:grabbing}.toc.drag button{pointer-events:none}
+.toc.fl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px);mask-image:linear-gradient(90deg,transparent,#000 40px)}.toc.fr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}.toc.fl.fr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
 .toc button{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:38px;transition:border-color .15s}
 .toc button:hover{border-color:var(--blue);color:var(--lk)}
 article section{scroll-margin-top:84px}
@@ -5327,6 +5329,14 @@ const fitRail=()=>document.querySelectorAll(".routeW").forEach(w=>{const r=w.que
 const upd=()=>{w.classList.toggle("fl",r.scrollLeft>4);w.classList.toggle("fr",r.scrollLeft+r.clientWidth<r.scrollWidth-4)};
 if(on){r.style.scrollBehavior="auto";r.scrollLeft=on.offsetLeft-r.clientWidth/2+on.offsetWidth/2;r.style.scrollBehavior=""}
 upd();r.onscroll=upd;w.querySelector(".l").onclick=()=>r.scrollBy({left:-r.clientWidth*.7});w.querySelector(".r").onclick=()=>r.scrollBy({left:r.clientWidth*.7})});
+// Thanh mục trong bài: ẩn thanh cuộn, mờ mép báo còn mục, cuộn ngang bằng bánh xe chuột hoặc kéo chuột
+const fitToc=()=>document.querySelectorAll(".toc").forEach(t=>{const upd=()=>{t.classList.toggle("fl",t.scrollLeft>4);t.classList.toggle("fr",t.scrollLeft+t.clientWidth<t.scrollWidth-4)};upd();t.onscroll=upd;
+if(t.dataset.w)return;t.dataset.w=1;
+t.addEventListener("wheel",e=>{if(e.ctrlKey||Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;const max=t.scrollWidth-t.clientWidth;if(max<=0)return;const d=e.deltaMode===1?e.deltaY*16:e.deltaY;if((d<0&&t.scrollLeft<=0)||(d>0&&t.scrollLeft>=max-1))return;e.preventDefault();t.scrollLeft+=d},{passive:false});
+let x0=null,s0=0,moved=0;t.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button!==0||t.scrollWidth<=t.clientWidth)return;x0=e.clientX;s0=t.scrollLeft;moved=0});
+addEventListener("pointermove",e=>{if(x0===null)return;const dx=e.clientX-x0;if(!moved&&Math.abs(dx)>6){moved=1;t.classList.add("drag")}if(moved)t.scrollLeft=s0-dx});
+addEventListener("pointerup",()=>{if(x0===null)return;x0=null;if(moved)setTimeout(()=>t.classList.remove("drag"),0)})});
+addEventListener("resize",()=>fitToc());
 let railW=innerWidth;addEventListener("resize",()=>{if(innerWidth===railW)return;railW=innerWidth;fitRail()});
 const sideHtml=cur=>`<nav class="side" aria-label="Danh sách bài học"><h4>Bài học</h4>${L.map((l,i)=>`<a href="#${l.id}" style="${hs(i)}" class="${i===cur?"on":""} ${done[l.id]?"done":""}"><i>${done[l.id]?"✓":i||"•"}</i>${l.t}</a>`).join("")}<a href="#luyen-tap"><i>★</i>Luyện tập</a><a href="#tra-cuu"><i>⇄</i>Tra cứu</a><button class="reset" id="reset">Xóa tiến độ</button></nav>`;
 
@@ -5469,7 +5479,7 @@ else if(li>0){cur={r:"learn",i:li};const l=L[li];app.innerHTML=lessonPg(li);moun
 else{cur={r:"",i:-1};app.innerHTML=notFound()}
 setHue(pm?11:li>=0?li:-1);fxMount(li>=0&&!pm||!!pm);kwMount(pm?"Luyện tập":li===0?"công cụ":li>0?KEYW[li]:"",pm?app.querySelector("#pz h3"):li===0?app.querySelector("article h3"):li>0?app.querySelector("#s-hinh h3"):null);
 document.title=li>0?`Bài ${li}: ${L[li].t} · Cream`:li===0?"Chuẩn bị công cụ · Cream":pm?"Luyện tập · Cream":h==="bai-hoc"?"Lộ trình "+NL()+" bài · Cream":h==="tra-cuu"?"Tra cứu Python → C++ · Cream":h==="trang-chu"?"Cream · Học C++ từng dòng một":"Không tìm thấy trang · Cream";
-app.classList.remove("in");void app.offsetWidth;app.classList.add("in");chrome();scrollTo(0,0);fitRail();app.querySelectorAll("p code,li code,td code,small code,.fb code,.sub code").forEach(c=>{if(!c.closest("pre")&&c.textContent.length<=26)c.classList.add("nwr")});requestAnimationFrame(reveal)};
+app.classList.remove("in");void app.offsetWidth;app.classList.add("in");chrome();scrollTo(0,0);fitRail();fitToc();app.querySelectorAll("p code,li code,td code,small code,.fb code,.sub code").forEach(c=>{if(!c.closest("pre")&&c.textContent.length<=26)c.classList.add("nwr")});requestAnimationFrame(reveal)};
 
 burger.onclick=()=>{const o=links.classList.toggle("open");burger.setAttribute("aria-expanded",o)};
 links.addEventListener("click",e=>{if(e.target.closest("a")){links.classList.remove("open");burger.setAttribute("aria-expanded","false")}});

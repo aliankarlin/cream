@@ -54,3 +54,8 @@ Mức độ: cao (người học vấp hoặc học sai), vừa (khó dùng), th
 - Điện thoại giả lập CPU chậm 4 lần, đứng yên 5 s ở giữa trang (3 lượt): trang chủ 872–965 → 215–249 ms; bài 12 824–894 → 4–5 ms; luyện tập 648–715 → 4–5 ms.
 - Hiệu ứng bầy con trỏ: 457 khung, không khung nào quá 17 ms; CLS 0.
 - `tools/check-code.js` 0 lỗi; `tools/audit.js` 32 trang × 6 tổ hợp, 0 lỗi.
+
+## Chốt (thanh cuộn thanh mục)
+
+- B-17 (Mintoo tìm ra trên Windows): thanh mục trong bài hiện thanh cuộn ngang xám 10 px. Sửa: ẩn thanh cuộn, mờ mép báo còn mục, cuộn bằng bánh xe chuột/kéo chuột/vuốt. Bật thanh cuộn kiểu cổ điển để đo: 10 px → 0 px.
+- `tools/check-code.js` 0 lỗi. `tools/audit.js` lần đầu báo 4 lỗi, trong đó có "còn ẩn sau khi cuộn" ở bài 12 (máy tính, tối); 3 lỗi còn lại không lưu được vì chỉ giữ dòng cuối. Chạy riêng 18 lượt không lặp lại; chạy lại toàn bộ: 0 lỗi.
