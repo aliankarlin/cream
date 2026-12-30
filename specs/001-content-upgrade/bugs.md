@@ -59,3 +59,9 @@ Mức độ: cao (người học vấp hoặc học sai), vừa (khó dùng), th
 
 - B-17 (Mintoo tìm ra trên Windows): thanh mục trong bài hiện thanh cuộn ngang xám 10 px. Sửa: ẩn thanh cuộn, mờ mép báo còn mục, cuộn bằng bánh xe chuột/kéo chuột/vuốt. Bật thanh cuộn kiểu cổ điển để đo: 10 px → 0 px.
 - `tools/check-code.js` 0 lỗi. `tools/audit.js` lần đầu báo 4 lỗi, trong đó có "còn ẩn sau khi cuộn" ở bài 12 (máy tính, tối); 3 lỗi còn lại không lưu được vì chỉ giữ dòng cuối. Chạy riêng 18 lượt không lặp lại; chạy lại toàn bộ: 0 lỗi.
+
+## Chốt (nút bầy con trỏ, đoạn còn ẩn)
+
+- B-18 (Mintoo tìm ra trên Windows): không thấy nút "Xem bầy dựng bài". Nguyên nhân: Windows tắt "Hiệu ứng hoạt ảnh" → trình duyệt báo giảm chuyển động → trang ẩn nút. Sửa: luôn hiện nút; ở chế độ giảm chuyển động con trỏ hiện sẵn, nhảy thẳng tới chỗ, không bay lượn. Chạy xong 5,2–5,5 s, trang trả lại nguyên vẹn.
+- B-19: báo "còn ẩn sau khi cuộn" lặp lại không phải báo nhầm. Cuộn quá nhanh hoặc nhảy thẳng xuống thì đoạn bị lướt qua không bao giờ được hiện. Sửa: đoạn đã nằm trên màn hình thì hiện luôn. Cuộn nhanh qua 4 bài: 47 → 0 đoạn ẩn.
+- `tools/check-code.js` 0 lỗi; `tools/audit.js` 32 trang × 6 tổ hợp: 0 lỗi.

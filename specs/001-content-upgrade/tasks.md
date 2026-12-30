@@ -160,3 +160,12 @@ Mintoo báo trên Windows: dưới thanh mục của bài (Hình dung … Thử 
 - [X] T072 Ẩn thanh cuộn của `.toc` trong `index.html` (Chrome/Edge/Firefox), giữ vuốt trên điện thoại per Constitution I, V (contradicts)
 - [X] T073 Báo còn mục bằng mờ dần ở mép, cho cuộn ngang bằng bánh xe chuột (hết mục thì trả lại cuộn trang) và kéo chuột, bấm mục vẫn nhảy đúng per Constitution V (missing)
 - [X] T074 Kiểm tra: thanh cuộn 0 px (trước 10 px) ở 390/900 px, sáng/tối; `tools/audit.js`, `tools/check-code.js` per SC-001
+
+## Phase 14: Convergence (nút bầy con trỏ không hiện)
+
+Mintoo mở trên Windows không thấy nút "Xem bầy dựng bài". Nguyên nhân: Windows tắt "Hiệu ứng hoạt ảnh" thì trình duyệt báo giảm chuyển động, và trang đang ẩn hẳn nút trong trường hợp này.
+
+- [X] T075 Luôn hiện nút "Xem bầy dựng bài" trong `index.html`, kể cả khi bật giảm chuyển động per US/FR nút bầy (contradicts)
+- [X] T076 Khi giảm chuyển động: con trỏ hiện sẵn gần chỗ làm, không bay từ ngoài vào, không lượn lờ, không lò xo; vẫn kẻ khung, gõ chữ, quét hiện per Constitution II (partial)
+- [X] T077 Kiểm tra cả hai chế độ ở 390/1280 px, sáng/tối: nút hiện, chạy xong, trang trả lại nguyên vẹn, không lỗi; `tools/audit.js`, `tools/check-code.js` per SC-001
+- [X] T078 Hiện luôn các đoạn hiện-dần bị lướt qua khi cuộn quá nhanh hoặc nhảy thẳng xuống (trước: 47 đoạn còn ẩn ở 4 bài, sau: 0) — nguyên nhân thật của báo "còn ẩn sau khi cuộn" lặp lại per Constitution VI (contradicts)
