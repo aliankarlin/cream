@@ -527,9 +527,6 @@ nav.side a.on i{background:var(--sf,var(--ink));color:#fff;border-color:var(--sf
 @keyframes halo{0%{box-shadow:0 0 0 2px var(--card),0 0 0 3px color-mix(in srgb,var(--sf) 40%,transparent)}100%{box-shadow:0 0 0 2px var(--card),0 0 0 10px transparent}}
 .route{padding:20px 16px 8px}
 #app:empty{min-height:100vh}
-.chipsW .swb{font:inherit;font-size:14px;color:inherit;cursor:pointer;padding:4px 12px;border-radius:999px;background:var(--card);border:1px dashed color-mix(in srgb,var(--sf,var(--ink)) 60%,transparent);display:inline-flex;align-items:center;gap:6px}
-.chipsW .swb:hover{border-style:solid}
-.chipsW .swb svg{width:13px;height:13px}
 .swo{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
 .swo .swx{pointer-events:auto;position:absolute;top:78px;right:16px;font-weight:600;font-size:14px;line-height:1;font-family:inherit;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .swc{position:absolute;left:0;top:0;will-change:transform}
@@ -5357,7 +5354,7 @@ const setupPg=()=>head(`<a href="#trang-chu">Trang chủ</a> / <a href="#bai-hoc
 <ul class="keys"><li><b>Hình minh họa:</b> đọc sơ đồ trước, rồi mới đọc code.</li><li><b>So với Python:</b> nếu đã biết Python, xem chỗ nào khác là học nhanh gấp đôi.</li><li><b>Chạy từng dòng:</b> bấm Bước tiếp (hoặc phím →) để xem bộ nhớ thay đổi.</li><li><b>Lỗi hay gặp:</b> đọc trước để khỏi mất công tìm lỗi sau này.</li></ul>
 <div class="nav2"><a class="btn ghost" href="#bai-hoc">← Lộ trình</a><a class="btn hot" href="#bai-1">Vào bài 1 →</a></div></article></div></section>`;
 
-const lessonPg=i=>{const l=L[i];return head(`<a href="#trang-chu">Trang chủ</a> / <a href="#bai-hoc">Bài học</a> / Bài ${i}`,l.t,l.intro,`<div class="chipsW"><span>Bài ${i}/${NL()}</span><span>${l.min} phút</span><span>${l.steps.length} bước chạy thử</span><span>${l.qz.length} câu hỏi</span>${`<button class="swb" type="button"><svg viewBox="0 0 18 20" aria-hidden="true"><path d="M1.5 1.5v15l4.2-3.8 2.7 6 2.6-1.2-2.7-5.8h5.9z" fill="currentColor"/></svg>Xem bầy dựng bài</button>`}</div>`+railHtml(i))+`<section class="band"><div class="wrap main">${sideHtml(i)}<article>
+const lessonPg=i=>{const l=L[i];return head(`<a href="#trang-chu">Trang chủ</a> / <a href="#bai-hoc">Bài học</a> / Bài ${i}`,l.t,l.intro,`<div class="chipsW"><span>Bài ${i}/${NL()}</span><span>${l.min} phút</span><span>${l.steps.length} bước chạy thử</span><span>${l.qz.length} câu hỏi</span></div>`+railHtml(i))+`<section class="band"><div class="wrap main">${sideHtml(i)}<article>
 <div class="toc">${[["s-hinh","Hình dung"],l.sig&&["s-nhan","Khi nào nhận ra"],["s-py","So với Python"],["s-chay","Chạy từng dòng"],["s-vd","Ví dụ"],l.cx&&["s-dpt","Độ phức tạp"],["s-loi","Lỗi hay gặp"],["s-kt","Kiểm tra"],["s-bt","Bài tập"],l.ch&&["s-tt","Thử thách"]].filter(Boolean).map(s=>`<button data-go="${s[0]}">${s[1]}</button>`).join("")}</div>
 <section id="s-hinh"><h3 style="margin-top:8px">Hình dung</h3><div class="explain"><div>${l.more.map(p=>`<p>${p}</p>`).join("")}</div><figure class="figbox rv">${FIG[l.fig]()}</figure></div></section>
 ${l.sig?`<section id="s-nhan"><h3>Khi nào nhận ra</h3><p class="sub">Đọc đề thấy những dấu hiệu này thì nghĩ ngay tới bài hôm nay.</p><ul class="keys sig">${l.sig.map(k=>`<li>${k}</li>`).join("")}</ul></section>`:""}
@@ -5580,7 +5577,6 @@ if(btn)ov.querySelector(".swx").focus({preventScroll:true});
 (async()=>{try{await wait(300);const ps=[];for(let i=0;i<T.length;i++){ps.push(build(i,T[i]).catch(e=>{if(e!==STOP)console.error(e)}));if(i<T.length-1)await wait(900)}await Promise.all(ps);chk();
 C.forEach((c,k)=>{c.busy=true;c.gx=k%2?W+60:-60;c.gy=c.y+(Math.random()-.5)*200});await wait(700)}catch(e){if(e!==STOP)console.error(e)}
 finally{end()}})()};
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".swb");if(b)swarm(b)});
 // Tạm dừng hiệu ứng lặp vô hạn khi không ai nhìn thấy (khuất khỏi màn hình hoặc trong suốt), chạy lại khi thấy
 const animGate=()=>{if(document.hidden)return;const H=innerHeight;document.getAnimations().forEach(a=>{const ef=a.effect;if(!ef||ef.getTiming().iterations!==Infinity)return;const t=ef.target;if(!t||!t.isConnected||t.closest(".kfly2,.swo"))return;
 const r=t.getBoundingClientRect(),see=r.bottom>-150&&r.top<H+150&&r.width+r.height>0&&(t.checkVisibility?t.checkVisibility({opacityProperty:true,visibilityProperty:true}):parseFloat(getComputedStyle(t).opacity)>0);

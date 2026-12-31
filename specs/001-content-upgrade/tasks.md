@@ -187,3 +187,10 @@ Mintoo: "Animation hơi chậm á với cái kia kh cần cancel hoạt ảnh đ
 - [X] T084 Bỏ kiểu cắt ngang khi cuộn/chạm/phím/Xong: phần chưa dựng hiện mờ dần, bầy bay ra, lớp phủ mờ đi trong khoảng 0,4 s; đổi trang thì dọn ngay per yêu cầu Mintoo (contradicts)
 - [X] T085 Máy bật giảm chuyển động vẫn tự chạy bản nhẹ: con trỏ chỉ hiện mờ dần tại chỗ đang làm rồi ẩn, không bay, không lượn per Constitution II + yêu cầu Mintoo (partial)
 - [X] T086 Kiểm tra mọi trang ở 390/1280 px, sáng/tối, cả hai chế độ; đo lại trên điện thoại giả lập chậm; `tools/audit.js`, `tools/check-code.js` per SC-001
+
+## Phase 17: Bỏ nút xem bầy
+
+Mintoo: "Bỏ cái nút xem bầy dựng bài đi".
+
+- [X] T087 Gỡ nút "Xem bầy dựng bài" khỏi hàng thẻ đầu bài, cùng CSS và đoạn bắt sự kiện của nút, trong `index.html`; hiệu ứng vẫn tự chạy mỗi lần mở trang per yêu cầu Mintoo (unrequested)
+- [X] T088 Kiểm tra: không còn nút, hiệu ứng vẫn chạy trên mọi trang ở 390/1280 px, sáng/tối, cả chế độ giảm chuyển động; `tools/audit.js`, `tools/check-code.js` per SC-001
