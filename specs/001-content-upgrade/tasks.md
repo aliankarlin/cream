@@ -178,3 +178,12 @@ Mintoo: "ý mình muốn là hiệu ứng này là mặc định mỗi lần m�
 - [X] T080 Áp dụng cho mọi trang: trang chủ (tiêu đề, đoạn dẫn, nút, số liệu, khung ví dụ), Bài học, Chuẩn bị, các bài, Tra cứu, Luyện tập; chỉ dựng phần đang thấy trên màn hình per yêu cầu Mintoo (missing)
 - [X] T081 Không khóa trang: cuộn, chạm, bấm hoặc gõ phím là bỏ qua ngay; giữ nút Xong/Esc; đổi trang giữa chừng thì dừng bản cũ; bật giảm chuyển động thì không tự chạy (vẫn có nút) per Constitution II (partial)
 - [X] T082 Rút thời gian còn khoảng 0,65 lần; đo trước/sau trên điện thoại giả lập chậm: vẽ đầu, lúc tiêu đề hiện đủ, khối việc dài nhất, CLS, khung hình; `tools/audit.js`, `tools/check-code.js` per SC-001
+
+## Phase 16: Bầy con trỏ nhanh hơn, kết thúc êm
+
+Mintoo: "Animation hơi chậm á với cái kia kh cần cancel hoạt ảnh đâu nghĩ ra cách nào tinh tế hơn á".
+
+- [X] T083 Tăng tốc trong `index.html`: các phần dựng gối nhau (phần sau bắt đầu khi phần trước còn đang gõ), nhịp chung còn 0,45 lần; mỗi màn còn khoảng 2,4–3,8 s per yêu cầu Mintoo (partial)
+- [X] T084 Bỏ kiểu cắt ngang khi cuộn/chạm/phím/Xong: phần chưa dựng hiện mờ dần, bầy bay ra, lớp phủ mờ đi trong khoảng 0,4 s; đổi trang thì dọn ngay per yêu cầu Mintoo (contradicts)
+- [X] T085 Máy bật giảm chuyển động vẫn tự chạy bản nhẹ: con trỏ chỉ hiện mờ dần tại chỗ đang làm rồi ẩn, không bay, không lượn per Constitution II + yêu cầu Mintoo (partial)
+- [X] T086 Kiểm tra mọi trang ở 390/1280 px, sáng/tối, cả hai chế độ; đo lại trên điện thoại giả lập chậm; `tools/audit.js`, `tools/check-code.js` per SC-001

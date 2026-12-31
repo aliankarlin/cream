@@ -71,3 +71,10 @@ Mức độ: cao (người học vấp hoặc học sai), vừa (khó dùng), th
 - Thời gian cả màn: điện thoại 3,0–6,4 s, máy tính 3,1–7,3 s (Tra cứu ngắn nhất, Trang chủ dài nhất). Cuộn/chạm/bấm/phím bỏ qua ngay.
 - Điện thoại giả lập CPU chậm 4 lần + mạng chậm, trung vị 3 lượt, trước → sau: vẽ đầu ~580 → ~560 ms (không đổi); khối việc dài nhất 137–262 → 146–253 ms (không đổi); CLS 0 → 0; khung p95 16,8 ms; tiêu đề hiện đủ chậm thêm 4–6 s (đúng bằng thời lượng hiệu ứng, phần dưới vẫn đọc được ngay).
 - `tools/check-code.js` 0 lỗi; `tools/audit.js` 32 trang × 6 tổ hợp: 0 lỗi.
+
+## Chốt (bầy nhanh hơn, kết thúc êm)
+
+- Thời gian cả màn (máy thường): 3,0–7,3 s → 2,4–3,8 s. Giảm chuyển động: khoảng 2,3 s.
+- Điện thoại giả lập chậm 4 lần + mạng chậm (trung vị 3 lượt), tiêu đề hiện đủ sớm hơn: Trang chủ 10,8 → 7,6 s; Bài 5 10,2 → 8,0 s; Luyện tập 7,9 → 6,8 s (tính từ lúc mở, gồm cả tải chữ). CLS 0; vẽ đầu không đổi.
+- Kết thúc êm: lớp phủ mờ hết trong khoảng 0,45 s, không còn phần bị che.
+- `tools/check-code.js` 0 lỗi; `tools/audit.js` 32 trang × 6 tổ hợp: 0 lỗi.

@@ -5470,7 +5470,7 @@ els.forEach(el=>el.classList.add("fx"));
 fxio=new IntersectionObserver(es=>{let n=0;es.forEach(e=>{if(e.isIntersecting){e.target.style.transitionDelay=Math.min(n++,6)*80+"ms";e.target.classList.add("in");fxio.unobserve(e.target);setTimeout(()=>{e.target.style.transitionDelay=""},1400)}})},{rootMargin:"0px 0px -10% 0px"});
 els.forEach(el=>fxio.observe(el))};
 document.addEventListener("click",e=>{const h=e.target.closest&&e.target.closest("[data-shint]");if(h){const t=app.querySelector("article,#pz");if(t)scrollTo({top:t.getBoundingClientRect().top+scrollY-80,behavior:"smooth"})}const c=e.target.closest&&e.target.closest("[data-cg]");if(c){const g=document.querySelector(`.cgrp[data-g="${c.dataset.cg}"]`);if(g)g.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"})}});
-const route=()=>{if(swRun)swRun.end();if(stp)stp.stop();stp=null;timers.forEach(clearTimeout);timers=[];links.classList.remove("open");burger.setAttribute("aria-expanded","false");
+const route=()=>{if(swRun)swRun.end(false);if(stp)stp.stop();stp=null;timers.forEach(clearTimeout);timers=[];links.classList.remove("open");burger.setAttribute("aria-expanded","false");
 const h0=location.hash.slice(1)||"trang-chu";const h=({"lo-trinh":"bai-hoc","bai-0":"chuan-bi"})[h0]||h0;const pm=h.match(/^luyen-tap(?:-(\d+))?$/);const li=L.findIndex(l=>l.id===h);
 if(h==="trang-chu"){cur={r:"home",i:-1};app.innerHTML=home();mountHome()}
 else if(h==="bai-hoc"){cur={r:"learn",i:-1};app.innerHTML=learn()}
@@ -5481,7 +5481,7 @@ else if(li>0){cur={r:"learn",i:li};const l=L[li];app.innerHTML=lessonPg(li);moun
 else{cur={r:"",i:-1};app.innerHTML=notFound()}
 setHue(pm?11:li>=0?li:-1);fxMount(li>=0&&!pm||!!pm);kwMount(pm?"Luyện tập":li===0?"công cụ":li>0?KEYW[li]:"",pm?app.querySelector("#pz h3"):li===0?app.querySelector("article h3"):li>0?app.querySelector("#s-hinh h3"):null);
 document.title=li>0?`Bài ${li}: ${L[li].t} · Cream`:li===0?"Chuẩn bị công cụ · Cream":pm?"Luyện tập · Cream":h==="bai-hoc"?"Lộ trình "+NL()+" bài · Cream":h==="tra-cuu"?"Tra cứu Python → C++ · Cream":h==="trang-chu"?"Cream · Học C++ từng dòng một":"Không tìm thấy trang · Cream";
-app.classList.remove("in");void app.offsetWidth;app.classList.add("in");chrome();scrollTo(0,0);fitRail();fitToc();if(!RM)swarm(null);app.querySelectorAll("p code,li code,td code,small code,.fb code,.sub code").forEach(c=>{if(!c.closest("pre")&&c.textContent.length<=26)c.classList.add("nwr")});requestAnimationFrame(reveal)};
+app.classList.remove("in");void app.offsetWidth;app.classList.add("in");chrome();scrollTo(0,0);fitRail();fitToc();swarm(null);app.querySelectorAll("p code,li code,td code,small code,.fb code,.sub code").forEach(c=>{if(!c.closest("pre")&&c.textContent.length<=26)c.classList.add("nwr")});requestAnimationFrame(reveal)};
 
 burger.onclick=()=>{const o=links.classList.toggle("open");burger.setAttribute("aria-expanded",o)};
 links.addEventListener("click",e=>{if(e.target.closest("a")){links.classList.remove("open");burger.setAttribute("aria-expanded","false")}});
@@ -5531,24 +5531,24 @@ const ov=document.createElement("div");ov.className="swo";ov.innerHTML='<button 
 const ROLE=["Bố cục","Chữ","Lưới","Màu","Khoảng cách","Nút","Kiểm tra","Căn lề","Biểu tượng","Tiêu đề"];
 const W=innerWidth,H=innerHeight,N=W<700?8:10;
 const C=Array.from({length:N},(_,k)=>{const col=RB[k%6][0];const e=document.createElement("div");e.className="swc";
-e.innerHTML=`<svg viewBox="0 0 18 20" aria-hidden="true"><path d="M1.5 1.5v15l4.2-3.8 2.7 6 2.6-1.2-2.7-5.8h5.9z" fill="${col}" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><i style="background:${col}">${ROLE[k]}</i>`;ov.append(e);
+e.innerHTML=`<svg viewBox="0 0 18 20" aria-hidden="true"><path d="M1.5 1.5v15l4.2-3.8 2.7 6 2.6-1.2-2.7-5.8h5.9z" fill="${col}" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><i style="background:${col}">${ROLE[k]}</i>`;if(RM)e.style.opacity=0;ov.append(e);
 const side=k%4,x=RM?20+Math.random()*(W-120):side===1?W+30:side===3?-40:Math.random()*W,y=RM?H*.55+Math.random()*H*.3:side===0?-40:side===2?H+30:Math.random()*H;
-return {e,col,x,y,gx:x,gy:y,vx:0,vy:0,busy:false,next:0}});
+return {e,col,x,y,gx:x,gy:y,vx:0,vy:0,busy:false,next:0,o:0}});
 const box=(el)=>el.getBoundingClientRect();
 let raf=0,last=0;
 const loop=now=>{const dt=Math.min(.033,last?(now-last)/1000:.016);last=now;
-C.forEach(c=>{if(RM){c.x=c.gx;c.y=c.gy;c.e.style.transform=`translate3d(${c.x.toFixed(1)}px,${c.y.toFixed(1)}px,0)`;return}if(!c.busy&&now>c.next){const r=box(T[Math.floor(Math.random()*T.length)][1]);c.gx=Math.max(10,Math.min(W-90,r.left+Math.random()*Math.min(r.width,W-100)));c.gy=Math.max(10,Math.min(H-40,r.top+r.height+20+Math.random()*90));c.next=now+900+Math.random()*1400}
+C.forEach(c=>{if(RM){const o=c.busy?1:0;if(c.o!==o){c.o=o;c.e.animate([{opacity:1-o},{opacity:o}],{duration:220,fill:"forwards"})}c.x=c.gx;c.y=c.gy;c.e.style.transform=`translate3d(${c.x.toFixed(1)}px,${c.y.toFixed(1)}px,0)`;return}if(!c.busy&&now>c.next){const r=box(T[Math.floor(Math.random()*T.length)][1]);c.gx=Math.max(10,Math.min(W-90,r.left+Math.random()*Math.min(r.width,W-100)));c.gy=Math.max(10,Math.min(H-40,r.top+r.height+20+Math.random()*90));c.next=now+900+Math.random()*1400}
 const k=c.busy?170:60,d=c.busy?26:15;c.vx+=(k*(c.gx-c.x)-d*c.vx)*dt;c.vy+=(k*(c.gy-c.y)-d*c.vy)*dt;c.x+=c.vx*dt;c.y+=c.vy*dt;c.e.style.transform=`translate3d(${c.x.toFixed(1)}px,${c.y.toFixed(1)}px,0)`});
 raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop);
 const chk=()=>{if(!run.alive)throw STOP};
-const SPD=.65,wait=ms=>new Promise(r=>setTimeout(r,ms*SPD)).then(chk);
+const SPD=.45,wait=ms=>new Promise(r=>setTimeout(r,ms*SPD)).then(chk);
 const tween=(ms,f)=>new Promise(res=>{const t0=performance.now();const st=n=>{if(!run.alive)return res();const t=Math.min(1,(n-t0)/(ms*SPD));f(t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,t);t<1?requestAnimationFrame(st):res()};requestAnimationFrame(st)}).then(chk);
 const goTo=async(c,x,y)=>{c.busy=true;c.gx=x;c.gy=y;for(let n=0;n<40&&Math.hypot(c.x-x,c.y-y)>14;n++)await wait(16)};
 const mk=(cls,col)=>{const e=document.createElement("div");e.className=cls;e.style.color=col;ov.append(e);return e};
 const lines=el=>{const R=document.createRange();R.selectNodeContents(el);const r0=box(el),out=[];
 [...R.getClientRects()].forEach(q=>{if(q.width<1)return;const t=q.top-r0.top,b=q.bottom-r0.top,L0=out.find(o=>Math.abs(o.t-t)<q.height*.5);if(L0){L0.l=Math.min(L0.l,q.left-r0.left);L0.r=Math.max(L0.r,q.right-r0.left);L0.t=Math.min(L0.t,t);L0.b=Math.max(L0.b,b)}else out.push({t,b,l:q.left-r0.left,r:q.right-r0.left})});
 return out.sort((a,b)=>a.t-b.t)};
-const build=async(i,[kind,el])=>{const r0=box(el),ls0=kind==="box"?null:lines(el),r=ls0&&ls0.length?{left:r0.left+Math.min(...ls0.map(q=>q.l)),top:r0.top,width:Math.max(...ls0.map(q=>q.r))-Math.min(...ls0.map(q=>q.l)),height:r0.height}:r0,c=C[i%N],g=C[(i+3)%N],col=c.col;
+const build=async(i,[kind,el])=>{const r0=box(el),ls0=kind==="box"?null:lines(el),r=ls0&&ls0.length?{left:r0.left+Math.min(...ls0.map(q=>q.l)),top:r0.top,width:Math.max(...ls0.map(q=>q.r))-Math.min(...ls0.map(q=>q.l)),height:r0.height}:r0,c=C[i%N],g=C[(i+N/2)%N],col=c.col;
 // kéo khung kèm nhãn kích thước, cùng lúc một con trỏ khác kẻ đường gióng
 await goTo(c,r.left,r.top);
 const f=mk("swf",col);f.innerHTML=`<em style="background:${col}"></em>`;f.style.cssText+=`;width:${r.width}px;height:${r.height}px;transform:translate3d(${r.left}px,${r.top}px,0);clip-path:inset(-30px 100% 100% -6px)`;const lab=f.querySelector("em");
@@ -5566,13 +5566,18 @@ await tween(Math.max(120,(L1.r-L1.l)/sp),e=>{const x=L1.l+(L1.r-L1.l)*e;el.style
 k.remove()}
 el.style.clipPath="";c.busy=false;
 tween(260,e=>{f.style.opacity=gv.style.opacity=gh.style.opacity=h1e.style.opacity=h2e.style.opacity=String(1-e)}).catch(()=>{}).finally(()=>{f.remove();gv.remove();gh.remove();h1e.remove();h2e.remove()})};
-let fin=0;const end=()=>{if(fin)return;fin=1;run.alive=false;cancelAnimationFrame(raf);T.forEach(([,el])=>{el.style.clipPath=""});ov.remove();UE.forEach(t=>removeEventListener(t,stop,true));removeEventListener("keydown",onKey,true);if(swRun===run)swRun=null;if(btn&&btn.isConnected)btn.focus({preventScroll:true})};run.end=end;
+// kết thúc êm: phần chưa dựng xong hiện mờ dần, bầy bay ra rồi cả lớp phủ mờ đi (đổi trang thì dọn ngay)
+let fin=0;const end=(soft=true)=>{if(fin)return;fin=1;run.alive=false;UE.forEach(t=>removeEventListener(t,stop,true));removeEventListener("keydown",onKey,true);if(swRun===run)swRun=null;
+const hid=T.filter(([,el])=>el.style.clipPath).map(t=>t[1]);T.forEach(([,el])=>{el.style.clipPath=""});
+const gone=()=>{cancelAnimationFrame(raf);ov.remove()};
+if(soft&&ov.isConnected){hid.forEach(el=>el.animate([{opacity:0},{opacity:1}],{duration:360,easing:"ease-out"}));if(!RM)C.forEach((c,k)=>{c.busy=true;c.gx=k%2?W+60:-60});ov.querySelectorAll(".swf,.swg,.swh,.swk").forEach(e=>e.remove());ov.animate([{opacity:1},{opacity:0}],{duration:420,easing:"ease-in",fill:"forwards"}).finished.then(gone,gone)}else gone();
+if(btn&&btn.isConnected)btn.focus({preventScroll:true})};run.end=end;
 const stop=()=>{if(run.alive){run.alive=false;end()}};
 // người học cuộn, chạm, bấm hay gõ phím là bỏ qua ngay, trang hiện đủ
 const UE=["wheel","touchstart","pointerdown"],onKey=e=>{if(!e.repeat)stop()};
 ov.querySelector(".swx").onclick=stop;UE.forEach(t=>addEventListener(t,stop,{capture:true,passive:true}));addEventListener("keydown",onKey,true);
 if(btn)ov.querySelector(".swx").focus({preventScroll:true});
-(async()=>{try{await wait(300);for(let i=0;i<T.length;i++)await build(i,T[i]);
+(async()=>{try{await wait(300);const ps=[];for(let i=0;i<T.length;i++){ps.push(build(i,T[i]).catch(e=>{if(e!==STOP)console.error(e)}));if(i<T.length-1)await wait(900)}await Promise.all(ps);chk();
 C.forEach((c,k)=>{c.busy=true;c.gx=k%2?W+60:-60;c.gy=c.y+(Math.random()-.5)*200});await wait(700)}catch(e){if(e!==STOP)console.error(e)}
 finally{end()}})()};
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".swb");if(b)swarm(b)});
